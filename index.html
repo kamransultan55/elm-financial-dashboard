@@ -370,6 +370,27 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
 #tipbox .gl i{display:block;font-style:normal;font-weight:700;opacity:.75;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-bottom:3px}
 #tipbox .gl span{display:block;margin-top:3px}
 font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:.3px;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f16845}
+
+/* ===== header v2: aligned to content grid, clearer hierarchy, buttons over price, larger ===== */
+header.top{padding:18px 0 0}
+header.top .wrap,.disc .wrap{padding-inline:16px}
+.logo svg{height:58px}
+.brand{align-items:flex-start;gap:18px}
+.brandL{align-items:center;gap:18px}
+.brand h1{font-size:clamp(21px,2.1vw,29px);font-weight:800;letter-spacing:.2px;color:#fff;line-height:1.15;margin-bottom:4px}
+:root[data-theme="light"] .brand h1{color:var(--hdr-ink)}
+.brand .tagline{font-size:clamp(14px,1.2vw,16.5px);font-weight:600;letter-spacing:.2px;margin:0 0 3px;background:none;-webkit-text-fill-color:initial;color:color-mix(in srgb,var(--hdr-ink) 78%,var(--hdr-bg))}
+.brand .tagline .tk{color:#f16845;font-weight:800}
+.brand .sub{font-size:13px}
+.tickerbox{flex-direction:row;flex-wrap:wrap!important;justify-content:flex-end;align-items:center;gap:10px;max-width:460px}
+.tickerbox .btn{order:1;height:38px;font-size:13px;padding:0 14px}
+.tickerbox .btn.ib{width:38px;height:38px;padding:0}
+.tickerbox .tick{order:2;flex:0 0 100%;text-align:end;margin:2px 0 0;margin-inline-end:0}
+.tick b{font-size:32px}
+.tick .cur{font-size:26px}
+nav.tabs{margin-top:14px;padding-inline:0}
+nav.tabs button{font-size:15px;padding:12px 14px}
+@media(max-width:1000px){.tickerbox{max-width:none;justify-content:flex-start}.tickerbox .tick{text-align:start}}
 </style>
 </head>
 <body>
@@ -395,7 +416,7 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
   </g></svg></div>
         <div>
           <h1>Elm Financial Analysis Portal</h1>
-          <div class="tagline">Tadawul: 7203 · Independent analysis of public disclosures</div>
+          <div class="tagline" id="tagline"></div>
           <div class="sub" id="subline"></div>
         </div>
       </div>
@@ -788,6 +809,7 @@ function renderHeader(){
   $("#hdrChg").textContent = sg(ch, 2) + " day";
   $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
   $("#gen").textContent = D.generated;
+  { const a2 = window.I18N && I18N.lang === "ar"; $("#tagline").innerHTML = `<span class="tk">${a2 ? "تداول" : "Tadawul"}: ${D.company.symbol}</span> · ${a2 ? "تحليل مستقل للإفصاحات العامة" : "Independent analysis of public disclosures"}`; }
   const ar = window.I18N && I18N.lang === "ar", dd = new Date(D.pulled || D.built);
   $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
 }
