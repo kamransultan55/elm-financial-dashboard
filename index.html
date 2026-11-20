@@ -450,6 +450,27 @@ html[dir=rtl] .tickerbox .tick{padding:8px 16px 8px 6px}
 .tick b#hdrPrice{font-size:26px}.tick .cur{font-size:20px}
 .tick .meta .mr{padding:0 11px}.tick .meta .mr b{font-size:12.5px}
 html[dir=rtl] .tickerbox .tick{padding:7px 14px 7px 4px}
+
+/* ===== header v6: five two-line cells + dashboard-tile corners ===== */
+.tickerbox .tick{padding:8px 0;gap:0;align-items:stretch;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+html[dir=rtl] .tickerbox .tick{padding:8px 0;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.tick .mr{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:0 16px;border-inline-start:1px solid var(--btn-bd);font-size:11px;line-height:1.2;white-space:nowrap;color:var(--hdr-muted)}
+.tick .mr:first-child{border-inline-start:0}
+.tick .mr .ml{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;opacity:.9}
+.tick .mr .mv,.tick .mr b{font-size:14px;font-weight:700;color:var(--hdr-ink);line-height:24px}
+.tick b#hdrPrice{font-size:22px;line-height:24px}
+.tick .cur{font-size:18px;line-height:24px}
+.tick .chg{display:inline-block;margin:0;font-size:13px;font-weight:700;line-height:20px;padding:0 9px;margin-block:2px}
+.tick .meta{display:contents}
+.tick .mr,.tick .meta .mr,.tick #hdrAsOf,.tick #hdrCap,.tick #hdrUpd{display:flex!important;flex-direction:column!important;align-items:flex-start;padding:0 11px!important}
+.tick .mr:first-child{padding-inline-start:0!important}
+.tick .mr:last-child{padding-inline-end:4px!important}
+.tick .mr .ml{text-transform:none!important;letter-spacing:.2px!important;font-size:11px!important;font-weight:600}
+.tick .mr .mv,.tick .mr b{font-size:13.5px}
+.tick b#hdrPrice{font-size:21px}
+.tickerbox .tick{padding:8px 14px 8px 16px}
+html[dir=rtl] .tickerbox .tick{padding:8px 16px 8px 14px}
 </style>
 </head>
 <body>
@@ -487,7 +508,7 @@ html[dir=rtl] .tickerbox .tick{padding:7px 14px 7px 4px}
         <button class="btn ib" id="themeBtn" title="Theme — light / dark" aria-label="Theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <button class="btn ib" onclick="window.print()" title="Print / save as PDF" aria-label="Print"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg></button>
       </div>
-        <div class="tick"><div class="pl"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span></div><div class="meta"><div class="mr" id="hdrAsOf"></div><div class="mr" id="hdrCap"></div><div class="mr" id="hdrUpd"></div></div></div>
+        <div class="tick"><div class="mr"><span class="ml" id="lblPx"></span><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span></div><div class="mr"><span class="ml" id="lblChg"></span><span class="chg" id="hdrChg"></span></div><div class="mr" id="hdrAsOf"></div><div class="mr" id="hdrCap"></div><div class="mr" id="hdrUpd"></div></div>
       </div>
     </div>
     <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -868,7 +889,7 @@ function renderHeader(){
   $("#subline").textContent = `${D.company.exchange.replace(/^Saudi Exchange \(Tadawul\) - /, "")} · ${D.company.sector} · ISIN ${D.company.isin} · FY ends ${D.company.fiscal_year_end}`;
   $("#hdrPrice").textContent = fm(s.price, 2);
   const ch = s.price / s.prev_close - 1;
-  $("#hdrChg").textContent = sg(ch, 2) + " day";
+  $("#hdrChg").textContent = sg(ch, 2);
   $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
   $("#gen").textContent = D.generated;
   { const A3 = window.I18N && I18N.lang === "ar", T3 = (e, a) => A3 ? a : e, up = ch >= 0, pc2 = Math.abs(ch * 100).toFixed(2), sh = (D.company.issued_shares_m || 80);
@@ -891,9 +912,10 @@ function renderHeader(){
   $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
   { const A4 = window.I18N && I18N.lang === "ar", T4 = (e, a) => A4 ? a : e, d4 = new Date(D.pulled || D.built), bn = fm(s.market_cap_m / 1000, 1);
     const row = (id, l, v) => { $(id).innerHTML = `<span class="ml">${l}</span><b class="mv">${v}</b>`; };
-    row("#hdrAsOf", T4("Close", "الإغلاق"), s.asof);
+    $("#lblPx").textContent = T4("Closing price", "سعر الإغلاق"); $("#lblChg").textContent = T4("Today", "اليوم");
+    row("#hdrAsOf", T4("Market day", "يوم التداول"), s.asof);
     row("#hdrCap", T4("Market cap", "القيمة السوقية"), `${I18N.riyal("SAR " + bn)}${A4 ? " " + "مليار" : "bn"}`);
-    row("#hdrUpd", T4("Updated", "آخر تحديث"), d4.toLocaleDateString(A4 ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"}));
+    row("#hdrUpd", T4("Data updated", "تحديث البيانات"), d4.toLocaleDateString(A4 ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"}));
     const tc = $("#hdrAsOf").getAttribute("data-tip"); if(tc){ const c = $("#hdrCap"); c.dataset.ttl = $("#hdrAsOf").dataset.ttl; c.setAttribute("data-tip", tc); c.style.cursor = "help"; } }
 }
 
