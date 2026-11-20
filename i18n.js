@@ -6,9 +6,9 @@ const ORD = {1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرا
 /* ---- numbers in an English string are replaced by '#', translations use {1},{2}.. for them ---- */
 const AR = {
 /* ===== header / chrome ===== */
-"Elm Company (Tadawul: #)": "شركة علم (تداول: {1})",
-"Consolidated Executive Financial Analysis Platform": "منصة التحليل المالي التنفيذي الموحّد",
-"Elm Co. (#) – Consolidated Executive Financial Analysis Platform": "شركة علم ({1}) – منصة التحليل المالي التنفيذي الموحّد",
+"Elm Financial Analysis Portal": "بوابة علم للتحليل المالي",
+"Tadawul: # · Independent analysis of public disclosures": "تداول: {1} · تحليل مستقل للإفصاحات العامة",
+"Elm (#) – Financial Analysis Portal": "علم ({1}) – بوابة التحليل المالي",
 "Saudi Exchange (Tadawul) - Main Market · Software & Services · ISIN SA#GG#GHH# · FY ends # Dec": "السوق المالية السعودية (تداول) - السوق الرئيسية · التطبيقات وخدمات التقنية · الرمز الدولي SA{1}GG{2}GHH{3} · نهاية السنة المالية {4} ديسمبر",
 "SAR": "ر.س",
 "+#% day": "+{1}% اليوم",
@@ -756,7 +756,7 @@ function setDocLang(l){
   LANG = l;
   document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   if(!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
-  document.title = l === "ar" ? (trStr("Elm Co. (7203) – Consolidated Executive Financial Analysis Platform") || document.title) : document.documentElement.dataset.enTitle;
+  document.title = l === "ar" ? (trStr("Elm (7203) – Financial Analysis Portal") || document.title) : document.documentElement.dataset.enTitle;
 }
 window.I18N = {riyal, riyalC, T, trCh, trCat, tipFor, ctipFor, apply, setDocLang, get lang(){ return LANG; }};
 })();
