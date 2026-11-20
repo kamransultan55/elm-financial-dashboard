@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<title>Elm Co. (7203) – Executive & Board Financial Dashboard</title>
+<title>Elm Co. (7203) – Consolidated Financial Analysis</title>
 <meta name="description" content="Executive and Board financial dashboard for Elm Company (Tadawul 7203): 2022–2026 quarterly & annual results, balance sheet, cash flow, dividends, share price, forecast and scenario lab.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3A5F'/%3E%3Cpath d='M8 22V10h4l4 7 4-7h4v12h-3v-7l-4 7h-2l-4-7v7z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -362,6 +362,14 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
 .tick{white-space:nowrap}
 @media(max-width:1000px){.brand{flex-wrap:wrap}.tickerbox{flex-wrap:wrap!important}.brand .sub{white-space:normal}}
 #updBtn{display:none}body.owner #updBtn{display:inline-block}
+
+#tipbox{max-width:350px;padding:12px 14px}
+#tipbox .tt{display:block;font-weight:800;font-size:13.5px;letter-spacing:.2px;margin-bottom:5px}
+#tipbox .tb{display:block}
+#tipbox .gl{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(127,127,127,.35);font-size:12px;line-height:1.5}
+#tipbox .gl i{display:block;font-style:normal;font-weight:700;opacity:.75;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-bottom:3px}
+#tipbox .gl span{display:block;margin-top:3px}
+.brand .tagline{color:var(--c4);font-size:12.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -386,8 +394,9 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
     <path id="Path_1264" data-name="Path 1264" d="M1577.961,2297.791l9.411-5.41,9.411,5.41-9.411,5.454Z" fill="#2e9fda"/>
   </g></svg></div>
         <div>
-          <h1>Elm Company (Tadawul: 7203) — Executive Financial Dashboard</h1>
+          <h1>Elm Company (Tadawul: 7203)</h1>
           <div class="sub" id="subline"></div>
+          <div class="tagline">Consolidated executive financial analysis — results, dividends, share price &amp; forecasts in one place</div>
         </div>
       </div>
       <div class="tickerbox">
@@ -642,15 +651,74 @@ function baseOpts(extra){
   }, extra || {});
 }
 
-/* ------------------------------------------------------------------ floating tooltip */
+/* ------------------------------------------------------------------ floating tooltip (title + plain-language text + glossary) */
+const GLOSS = [
+ [/\bTTM\b/, "TTM", "Trailing Twelve Months", "the last four reported quarters added together, so seasonal ups and downs cancel out.", "آخر 12 شهرًا", "مجموع آخر أربعة أرباع سنوية مُعلنة، فتتلاشى تأثيرات الموسمية."],
+ [/\bYoY\b/, "YoY", "Year-on-Year", "the change compared with the same period one year earlier.", "سنوي مقارن", "التغيّر مقارنةً بالفترة نفسها من العام السابق."],
+ [/\bQoQ\b/, "QoQ", "Quarter-on-Quarter", "the change compared with the previous quarter.", "ربعي مقارن", "التغيّر مقارنةً بالربع السابق مباشرةً."],
+ [/\bYTD\b/, "YTD", "Year-to-Date", "from 1 January up to the latest date.", "منذ بداية العام", "من 1 يناير حتى أحدث تاريخ."],
+ [/\bEPS\b/, "EPS", "Earnings Per Share", "company profit divided by the number of shares, i.e. how much profit each share earned.", "ربحية السهم", "ربح الشركة مقسومًا على عدد الأسهم، أي ما حققه كل سهم من ربح."],
+ [/\bROE\b/, "ROE", "Return on Equity", "yearly profit as a % of the shareholders' money in the company. Shows how efficiently that money is used.", "العائد على حقوق المساهمين", "الربح السنوي كنسبة من أموال المساهمين في الشركة، ويبيّن كفاءة استخدامها."],
+ [/P\/E/, "P/E", "Price-to-Earnings", "share price divided by yearly profit per share. 20x means you pay SAR 20 for each SAR 1 of yearly profit. Higher means the market expects more growth, or the share is pricier.", "مكرر الربحية", "سعر السهم مقسومًا على ربح السهم السنوي. 20 مرة تعني دفع 20 ريالًا مقابل كل ريال ربح سنوي. الرقم الأعلى يعني توقع نمو أكبر أو سهمًا أغلى."],
+ [/\bDPS\b/, "DPS", "Dividend Per Share", "the cash paid to shareholders for each share they own.", "التوزيع للسهم", "المبلغ النقدي المدفوع للمساهمين عن كل سهم."],
+ [/[Pp]ayout/, "Payout ratio", "", "the share of profit paid out to shareholders as dividends. The rest is kept for growth.", "نسبة التوزيع", "حصة الأرباح الموزّعة على المساهمين، والباقي يُحتفظ به للنمو."],
+ [/[Yy]ield/, "Dividend yield", "", "yearly dividends divided by the share price. It is the cash return you receive on what you pay.", "عائد التوزيعات", "التوزيعات السنوية مقسومة على سعر السهم، أي العائد النقدي على ما تدفعه."],
+ [/[Mm]arket cap/, "Market cap", "Market capitalisation", "share price × number of shares: the market's price tag for the whole company.", "القيمة السوقية", "سعر السهم × عدد الأسهم: ثمن الشركة كاملةً في السوق."],
+ [/\bEBITDA\b/, "EBITDA", "", "profit from operations before interest, tax, depreciation and amortisation, a rough measure of operating cash profit.", "الأرباح التشغيلية قبل الفوائد والضرائب والإهلاك", "ربح العمليات قبل الفوائد والضرائب والإهلاك والإطفاء، وهو مقياس تقريبي للربح النقدي التشغيلي."],
+ [/Opex|[Oo]perating expenses/, "Opex", "Operating expenses", "everyday running costs (staff, offices, marketing) after the direct cost of delivering services.", "المصروفات التشغيلية", "تكاليف التشغيل اليومية (الموظفون والمكاتب والتسويق) بعد التكلفة المباشرة لتقديم الخدمات."],
+ [/[Gg]ross (margin|profit)|Gross\b/, "Gross margin", "", "profit left after the direct cost of delivering services, as a % of revenue.", "هامش الربح الإجمالي", "ما يتبقى من الإيرادات بعد التكلفة المباشرة لتقديم الخدمات، كنسبة مئوية."],
+ [/[Oo]perating (margin|profit)/, "Operating margin", "", "profit after running costs, as a % of revenue. Shows how profitable the core business is.", "هامش الربح التشغيلي", "الربح بعد مصروفات التشغيل كنسبة من الإيرادات، ويعكس ربحية النشاط الأساسي."],
+ [/[Nn]et (margin|profit)|\bNP\b|\bNet\b/, "Net profit", "", "what is left for shareholders after all costs, financing and zakat/tax. Net margin = net profit as a % of revenue.", "صافي الربح", "ما يتبقى للمساهمين بعد جميع التكاليف والتمويل والزكاة والضريبة. هامش الصافي هو صافي الربح كنسبة من الإيرادات."],
+ [/[Zz]akat/, "Zakat", "", "the yearly religious levy / tax that Saudi companies pay on their profit.", "الزكاة", "الفريضة/الضريبة السنوية التي تدفعها الشركات السعودية على أرباحها."],
+ [/[Rr]evenue/, "Revenue", "", "total income from selling services, before any costs.", "الإيرادات", "إجمالي الدخل من بيع الخدمات قبل خصم أي تكاليف."],
+ [/[Ll]iabilities|[Ll]everage/, "Liabilities ÷ equity", "", "how much the company owes for each riyal of its own money. Lower means lower debt risk.", "الالتزامات ÷ حقوق الملكية", "ما تدين به الشركة مقابل كل ريال من أموالها الخاصة. كلما انخفض قلّ خطر الدين."],
+ [/52w|52-week/, "52-week high", "", "the highest share price in the last year. It shows how far today's price sits below it.", "أعلى سعر في 52 أسبوعًا", "أعلى سعر للسهم خلال السنة الأخيرة، ويُظهر بُعد السعر الحالي عنه."],
+ [/\b(\d{1,2})M-(\d\d)\b/, null, null, null, null, null],
+ [/\bQ([1-4])-(\d\d)\b/, null, null, null, null, null],
+ [/\bFY ?\d{2,4}\b|\bFY\b/, "FY", "Fiscal Year", "Elm's financial year runs from 1 January to 31 December.", "السنة المالية", "تبدأ السنة المالية لعلم من 1 يناير وتنتهي في 31 ديسمبر."]
+];
+const QN = ["", "first quarter (Jan–Mar)", "second quarter (Apr–Jun)", "third quarter (Jul–Sep)", "fourth quarter (Oct–Dec)"], QNA = ["", "الربع الأول (يناير–مارس)", "الربع الثاني (أبريل–يونيو)", "الربع الثالث (يوليو–سبتمبر)", "الربع الرابع (أكتوبر–ديسمبر)"];
+function glossFor(text, ar){
+  const out = [];
+  GLOSS.forEach(g => {
+    const m = text.match(g[0]); if(!m || out.length >= 4) return;
+    if(g[1] === null){
+      const isM = /M-/.test(g[0].source);
+      if(isM){ const n = +m[1]; out.push(ar ? [m[0], `أول ${n} أشهر من عام 20${m[2]}`, ""] : [m[0], `first ${n} months of 20${m[2]}`, ""]); }
+      else { const q = +m[1]; out.push(ar ? [m[0], `${QNA[q]} من عام 20${m[2]}`, ""] : [m[0], `${QN[q]} of 20${m[2]}`, ""]); }
+    } else out.push(ar ? [g[1], g[4], g[5]] : [g[1], g[2], g[3]]);
+  });
+  return out;
+}
 (function(){
   const tb = document.createElement("div"); tb.id = "tipbox"; document.body.appendChild(tb);
+  const esc = x => String(x).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+  const titleOf = el => {
+    const k = el.closest(".kpi"); if(k && k.querySelector(".l")) return k.querySelector(".l").textContent.trim();
+    const h = el.closest("h3"); if(h){ const c = h.cloneNode(true); c.querySelectorAll(".info").forEach(x => x.remove()); return c.textContent.trim(); }
+    return "";
+  };
+  const build = el => {
+    const ar = window.I18N && I18N.lang === "ar", body = I18N.riyal(el.getAttribute("data-tip") || ""), title = titleOf(el);
+    const kk = el.closest(".kpi"), key = (kk && kk.dataset.k) || el.dataset.k || "", enTip = (typeof TIPS !== "undefined" && TIPS[key]) || ((typeof CTIPS !== "undefined" && (CTIPS.find(c => c[0] === key) || [])[1]) || "");
+    const scan = (title + " " + key + " " + enTip + " " + (el.classList.contains("kpi") ? el.textContent : "") + " " + body);
+    const g = glossFor(scan, ar);
+    let h = (title ? `<span class="tt">${esc(title)}</span>` : "") + `<span class="tb">${esc(body)}</span>`;
+    if(g.length) h += `<span class="gl"><i>${ar ? "مصطلحات بلغة بسيطة" : "In plain words"}</i>` + g.map(x => `<span><b>${esc(x[0])}</b>${x[1] ? " — " + esc(x[1]) : ""}${x[2] ? ": " + esc(x[2]) : ""}</span>`).join("") + `</span>`;
+    return I18N.riyal(h);
+  };
   const place = (x, y) => { const w = tb.offsetWidth, h = tb.offsetHeight; let l = x + 16, t = y + 20; if(l + w > innerWidth - 10) l = Math.max(10, x - w - 12); if(t + h > innerHeight - 10) t = Math.max(10, y - h - 14); tb.style.left = l + "px"; tb.style.top = t + "px"; };
-  document.addEventListener("mouseover", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if(!el){ tb.style.display = "none"; return; } tb.textContent = I18N.riyal(el.getAttribute("data-tip")); tb.style.display = "block"; place(e.clientX, e.clientY); });
-  document.addEventListener("mousemove", e => { if(tb.style.display === "block") place(e.clientX, e.clientY); });
-  document.addEventListener("mouseout", e => { if(!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest("[data-tip]"))) tb.style.display = "none"; });
-  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if(el){ tb.textContent = I18N.riyal(el.getAttribute("data-tip")); tb.style.display = "block"; const r = el.getBoundingClientRect(); place(r.left, r.bottom - 20); } });
+  const inSrc = n => n && n.closest && n.closest(".sbox, #srcpop");
+  document.addEventListener("mouseover", e => {
+    if(inSrc(e.target)){ tb.style.display = "none"; return; }
+    const el = e.target.closest && e.target.closest("[data-tip]"); if(!el){ tb.style.display = "none"; return; }
+    tb.innerHTML = build(el); tb.style.display = "block"; place(e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", e => { if(inSrc(e.target)){ tb.style.display = "none"; return; } if(tb.style.display === "block") place(e.clientX, e.clientY); });
+  document.addEventListener("mouseout", e => { if(!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest("[data-tip]")) || inSrc(e.relatedTarget)) tb.style.display = "none"; });
+  document.addEventListener("focusin", e => { if(inSrc(e.target)) return; const el = e.target.closest && e.target.closest("[data-tip]"); if(el){ tb.innerHTML = build(el); tb.style.display = "block"; const r = el.getBoundingClientRect(); place(r.left, r.bottom - 20); } });
   document.addEventListener("focusout", () => { tb.style.display = "none"; });
+  window.hideTip = () => { tb.style.display = "none"; };
 })();
 /* ------------------------------------------------------------------ disclaimer show / hide */
 (function(){
@@ -1344,7 +1412,7 @@ $("#updBtn").onclick = openUpd;
   const hide = () => { pop.style.display = "none"; cur = null; };
   const later = () => { clearTimeout(t); t = setTimeout(hide, 280); };
   const show = btn => {
-    clearTimeout(t); if(cur === btn) return; cur = btn;
+    clearTimeout(t); if(window.hideTip) window.hideTip(); if(cur === btn) return; cur = btn;
     pop.innerHTML = btn.parentNode.querySelector(".spd").innerHTML; pop.style.display = "flex";
     const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
     let x = document.documentElement.dir === "rtl" ? r.right - w : r.left; x = Math.max(8, Math.min(x, innerWidth - w - 8));
