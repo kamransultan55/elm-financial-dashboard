@@ -471,6 +471,11 @@ html[dir=rtl] .tickerbox .tick{padding:8px 0;clip-path:polygon(16px 0,100% 0,100
 .tick b#hdrPrice{font-size:21px}
 .tickerbox .tick{padding:8px 14px 8px 16px}
 html[dir=rtl] .tickerbox .tick{padding:8px 16px 8px 14px}
+#tipbox{border-left-color:var(--tc,var(--c3))}
+html[dir=rtl] #tipbox{border-right-color:var(--tc,var(--c3))}
+.tickerbox,html[dir=rtl] .tickerbox{align-items:stretch!important}
+.tbtns{justify-content:flex-end}
+html[dir=rtl] .tbtns{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -809,6 +814,8 @@ function glossFor(text, ar){
     const g = glossFor(scan, ar);
     let h = (title ? `<span class="tt">${esc(title)}</span>` : "") + `<span class="tb">${esc(body)}</span>`;
     if(g.length) h += `<span class="gl"><i>${ar ? "مصطلحات بلغة بسيطة" : "In plain words"}</i>` + g.map(x => `<span><b>${esc(x[0])}</b>${x[1] ? " — " + esc(x[1]) : ""}${x[2] ? ": " + esc(x[2]) : ""}</span>`).join("") + `</span>`;
+    const host = el.closest(".kpi,.ins"), col = host ? getComputedStyle(host).getPropertyValue("--ic").trim() : "";
+    if(col) tb.style.setProperty("--tc", col); else tb.style.removeProperty("--tc");
     return I18N.riyal(h);
   };
   const place = (x, y) => { const w = tb.offsetWidth, h = tb.offsetHeight; let l = x + 16, t = y + 20; if(l + w > innerWidth - 10) l = Math.max(10, x - w - 12); if(t + h > innerHeight - 10) t = Math.max(10, y - h - 14); tb.style.left = l + "px"; tb.style.top = t + "px"; };
