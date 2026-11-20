@@ -406,6 +406,32 @@ header.top{padding-top:14px}
 .tick{display:block}.tick .meta{display:block;margin-top:2px;white-space:nowrap}
 .tick .meta #hdrAsOf,.tick .meta #hdrUpd{display:inline}
 .tickerbox .tick{flex:0 0 100%}
+
+/* ===== header v4: horizontal price tile, matched columns ===== */
+.brand{align-items:stretch}
+.brandL{align-items:center}
+.logo svg{height:64px}
+.brand h1{font-size:clamp(22px,2.2vw,31px)}
+.brand .tagline{font-size:clamp(15px,1.3vw,18px)}
+.brand .sub{font-size:14px}
+.tickerbox{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:nowrap!important;max-width:none}
+.tbtns{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.tbtns .btn{height:38px;font-size:13px;padding:0 14px}
+.tbtns .btn.ib{width:38px;padding:0}
+.tickerbox .tick{flex:0 0 auto;display:flex;align-items:center;gap:22px;padding:11px 20px 11px 18px;margin:0;text-align:start;position:relative;
+  background:var(--btn-bg);box-shadow:inset 0 0 0 1px var(--btn-bd);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.tickerbox .tick::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#f16845}
+.tick .pl{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tick b#hdrPrice{font-size:30px;line-height:1.05}
+.tick .cur{font-size:24px}
+.tick .chg{margin:0}
+.tick .meta{display:flex;flex-direction:column;gap:3px;padding-inline-start:20px;border-inline-start:1px solid var(--btn-bd);min-width:230px;white-space:nowrap}
+.tick .meta .mr{display:flex;justify-content:space-between;gap:18px;font-size:12.5px;color:var(--hdr-muted)}
+.tick .meta .mr b{color:var(--hdr-ink);font-weight:700;font-size:13px}.tick .meta .mr .cur{font-size:inherit}
+.tick #hdrUpd::before{content:none}
+html[dir=rtl] .tickerbox{align-items:flex-start}
+html[dir=rtl] .tickerbox .tick{clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
+@media(max-width:1000px){.tickerbox{align-items:flex-start}.tbtns{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -436,12 +462,14 @@ header.top{padding-top:14px}
         </div>
       </div>
       <div class="tickerbox">
-        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div class="meta" style="font-size:11.5px;color:var(--hdr-muted)"><div id="hdrAsOf"></div><div id="hdrUpd"></div></div></div>
+      <div class="tbtns">
         <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
         <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">عربي</button>
         <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
         <button class="btn ib" id="themeBtn" title="Theme — light / dark" aria-label="Theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <button class="btn ib" onclick="window.print()" title="Print / save as PDF" aria-label="Print"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg></button>
+      </div>
+        <div class="tick"><div class="pl"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span></div><div class="meta"><div class="mr" id="hdrAsOf"></div><div class="mr" id="hdrCap"></div><div class="mr" id="hdrUpd"></div></div></div>
       </div>
     </div>
     <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -843,6 +871,12 @@ function renderHeader(){
   { const a2 = window.I18N && I18N.lang === "ar"; $("#tagline").innerHTML = `<span class="tk">${a2 ? "تداول" : "Tadawul"}: ${D.company.symbol}</span> · ${a2 ? "تحليل مستقل للإفصاحات العامة" : "Independent analysis of public disclosures"}`; }
   const ar = window.I18N && I18N.lang === "ar", dd = new Date(D.pulled || D.built);
   $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
+  { const A4 = window.I18N && I18N.lang === "ar", T4 = (e, a) => A4 ? a : e, d4 = new Date(D.pulled || D.built), bn = fm(s.market_cap_m / 1000, 1);
+    const row = (id, l, v) => { $(id).innerHTML = `<span class="ml">${l}</span><b class="mv">${v}</b>`; };
+    row("#hdrAsOf", T4("Close date", "تاريخ الإغلاق"), s.asof);
+    row("#hdrCap", T4("Market cap", "القيمة السوقية"), `${I18N.riyal("SAR " + bn)}${A4 ? " " + "مليار" : "bn"}`);
+    row("#hdrUpd", T4("Data updated", "تحديث البيانات"), d4.toLocaleDateString(A4 ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"}));
+    const tc = $("#hdrAsOf").getAttribute("data-tip"); if(tc){ const c = $("#hdrCap"); c.dataset.ttl = $("#hdrAsOf").dataset.ttl; c.setAttribute("data-tip", tc); c.style.cursor = "help"; } }
 }
 
 /* ================================================================== SUMMARY */
