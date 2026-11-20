@@ -554,9 +554,12 @@ footer#foot{display:block;padding:26px 16px 30px;max-width:1360px;margin:0 auto;
 .notice .nmeta .fmeta{opacity:.8}
 footer#foot{padding-top:30px}
 @media(max-width:760px){.notice .nfoot{flex-direction:column;align-items:flex-start}.notice .nmeta,.notice .nmeta .symnote,.notice .nmeta .fmeta{text-align:start}}
+.disc{padding-block:7px}
+.disc .wrap{min-height:30px}
 </style>
 </head>
 <body>
+<div class="disc" id="disc"><div class="wrap"><span style="display:flex;gap:12px;align-items:center"><span class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span id="discTxt"></span></span><button class="x" id="discX" title="Hide (reopen from the Disclaimer button in the header)">Hide ✕</button></div></div>
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -597,7 +600,7 @@ footer#foot{padding-top:30px}
     <nav class="tabs" id="tabs" role="tablist"></nav>
   </div>
 </header>
-<div class="disc" id="disc"><div class="wrap"><span style="display:flex;gap:12px;align-items:center"><span class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span id="discTxt"></span></span><button class="x" id="discX" title="Hide (reopen from the Disclaimer button in the header)">Hide ✕</button></div></div>
+
 
 <main>
 <!-- ============ 1. EXECUTIVE SUMMARY ============ -->
