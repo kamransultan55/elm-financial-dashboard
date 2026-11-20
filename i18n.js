@@ -9,6 +9,7 @@ const AR = {
 "Elm Financial Analysis Portal": "بوابة علم للتحليل المالي",
 "Tadawul: # · Independent analysis of public disclosures": "تداول: {1} · تحليل مستقل للإفصاحات العامة",
 "Elm (#) – Financial Analysis Portal": "علم ({1}) – بوابة التحليل المالي",
+"Main Market · Software & Services · ISIN SA#GG#GHH# · FY ends # Dec": "السوق الرئيسية · التطبيقات وخدمات التقنية · الرمز الدولي SA{1}GG{2}GHH{3} · نهاية السنة المالية {4} ديسمبر",
 "Saudi Exchange (Tadawul) - Main Market · Software & Services · ISIN SA#GG#GHH# · FY ends # Dec": "السوق المالية السعودية (تداول) - السوق الرئيسية · التطبيقات وخدمات التقنية · الرمز الدولي SA{1}GG{2}GHH{3} · نهاية السنة المالية {4} ديسمبر",
 "SAR": "ر.س",
 "+#% day": "+{1}% اليوم",

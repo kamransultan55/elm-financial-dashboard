@@ -432,6 +432,24 @@ header.top{padding-top:14px}
 html[dir=rtl] .tickerbox{align-items:flex-start}
 html[dir=rtl] .tickerbox .tick{clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
 @media(max-width:1000px){.tickerbox{align-items:flex-start}.tbtns{justify-content:flex-start}}
+
+/* ===== header v5: thin price tile (label-over-value columns) ===== */
+.tickerbox{gap:8px;justify-content:center}
+.tbtns .btn{height:34px}.tbtns .btn.ib{width:34px}
+.tickerbox .tick{padding:8px 6px 8px 16px;gap:14px}
+.tick .pl{flex-direction:row;align-items:center;gap:10px}
+.tick b#hdrPrice{font-size:28px}
+.tick .cur{font-size:22px}
+.tick .chg{font-size:11.5px;padding:2px 8px;white-space:nowrap}
+.tick .meta{flex-direction:row;gap:0;padding:0;border:0;min-width:0}
+.tick .meta .mr{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 14px;border-inline-start:1px solid var(--btn-bd);font-size:11px;line-height:1.2}
+.tick .meta .mr .ml{opacity:.85}
+.tick .meta .mr b{font-size:13.5px}
+html[dir=rtl] .tickerbox .tick{padding:8px 16px 8px 6px}
+.tickerbox .tick{gap:10px;padding:7px 4px 7px 14px}
+.tick b#hdrPrice{font-size:26px}.tick .cur{font-size:20px}
+.tick .meta .mr{padding:0 11px}.tick .meta .mr b{font-size:12.5px}
+html[dir=rtl] .tickerbox .tick{padding:7px 14px 7px 4px}
 </style>
 </head>
 <body>
@@ -847,7 +865,7 @@ const gcol = (k, h, f, cf) => ({h, k, f, c: cf});
 /* ------------------------------------------------------------------ header */
 function renderHeader(){
   const s = D.snapshot, p = D.price_stats;
-  $("#subline").textContent = `${D.company.exchange} · ${D.company.sector} · ISIN ${D.company.isin} · FY ends ${D.company.fiscal_year_end}`;
+  $("#subline").textContent = `${D.company.exchange.replace(/^Saudi Exchange \(Tadawul\) - /, "")} · ${D.company.sector} · ISIN ${D.company.isin} · FY ends ${D.company.fiscal_year_end}`;
   $("#hdrPrice").textContent = fm(s.price, 2);
   const ch = s.price / s.prev_close - 1;
   $("#hdrChg").textContent = sg(ch, 2) + " day";
@@ -873,9 +891,9 @@ function renderHeader(){
   $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
   { const A4 = window.I18N && I18N.lang === "ar", T4 = (e, a) => A4 ? a : e, d4 = new Date(D.pulled || D.built), bn = fm(s.market_cap_m / 1000, 1);
     const row = (id, l, v) => { $(id).innerHTML = `<span class="ml">${l}</span><b class="mv">${v}</b>`; };
-    row("#hdrAsOf", T4("Close date", "تاريخ الإغلاق"), s.asof);
+    row("#hdrAsOf", T4("Close", "الإغلاق"), s.asof);
     row("#hdrCap", T4("Market cap", "القيمة السوقية"), `${I18N.riyal("SAR " + bn)}${A4 ? " " + "مليار" : "bn"}`);
-    row("#hdrUpd", T4("Data updated", "تحديث البيانات"), d4.toLocaleDateString(A4 ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"}));
+    row("#hdrUpd", T4("Updated", "آخر تحديث"), d4.toLocaleDateString(A4 ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"}));
     const tc = $("#hdrAsOf").getAttribute("data-tip"); if(tc){ const c = $("#hdrCap"); c.dataset.ttl = $("#hdrAsOf").dataset.ttl; c.setAttribute("data-tip", tc); c.style.cursor = "help"; } }
 }
 
