@@ -715,6 +715,7 @@ function glossFor(text, ar){
   const tb = document.createElement("div"); tb.id = "tipbox"; document.body.appendChild(tb);
   const esc = x => String(x).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
   const titleOf = el => {
+    if(el.dataset && el.dataset.ttl) return el.dataset.ttl;
     const k = el.closest(".kpi"); if(k && k.querySelector(".l")) return k.querySelector(".l").textContent.trim();
     const h = el.closest("h3"); if(h){ const c = h.cloneNode(true); c.querySelectorAll(".info").forEach(x => x.remove()); return c.textContent.trim(); }
     return "";
@@ -809,6 +810,21 @@ function renderHeader(){
   $("#hdrChg").textContent = sg(ch, 2) + " day";
   $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
   $("#gen").textContent = D.generated;
+  { const A3 = window.I18N && I18N.lang === "ar", T3 = (e, a) => A3 ? a : e, up = ch >= 0, pc2 = Math.abs(ch * 100).toFixed(2), sh = (D.company.issued_shares_m || 80);
+    const setTip = (sel, ttl, txt) => { const e = typeof sel === "string" ? $(sel) : sel; if(!e) return; e.dataset.ttl = ttl; e.setAttribute("data-tip", txt); e.style.cursor = "help"; };
+    setTip($("#hdrPrice").parentNode, T3("Latest share price", "آخر سعر للسهم"),
+      T3(`Elm's closing price on Tadawul on ${s.asof}: SAR ${fm(s.price, 2)} per share. It is an end-of-day closing price, not a live quote. The data is refreshed after the market closes, so it can be a few days old; the date is shown underneath.`,
+         `سعر إغلاق سهم علم في تداول بتاريخ ${s.asof}: ${fm(s.price, 2)} ريال للسهم. هو سعر نهاية اليوم وليس سعرًا لحظيًا. تُحدَّث البيانات بعد إغلاق السوق، فقد يكون عمرها عدة أيام، ويظهر التاريخ تحته.`));
+    setTip("#hdrChg", T3("Daily change", "التغيّر اليومي"),
+      T3(`${up ? "+" : "−"}${pc2}% means the share closed ${pc2}% ${up ? "higher" : "lower"} than the previous trading day (SAR ${fm(s.prev_close, 2)} → SAR ${fm(s.price, 2)}). Green = up, red = down. It is a one-day move only and says nothing about the longer trend; see the Share price tab for year-to-date and 52-week figures.`,
+         `${up ? "+" : "−"}${pc2}% تعني أن السهم أغلق ${up ? "أعلى" : "أدنى"} بنسبة ${pc2}% من يوم التداول السابق (${fm(s.prev_close, 2)} ← ${fm(s.price, 2)} ريال). الأخضر = ارتفاع والأحمر = انخفاض. هو تغيّر ليوم واحد فقط ولا يعكس الاتجاه الأطول؛ راجع تبويب سعر السهم للأداء منذ بداية العام وأعلى سعر في 52 أسبوعًا.`));
+    setTip("#hdrAsOf", T3("Close date & market cap", "تاريخ الإغلاق والقيمة السوقية"),
+      T3(`Close ${s.asof} is the date of the latest closing price. Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn = share price × about ${fm(sh, 0)} million shares: what the market currently values the whole company at.`,
+         `إغلاق ${s.asof} هو تاريخ آخر سعر إغلاق. القيمة السوقية ${fm(s.market_cap_m / 1000, 1)} مليار ريال = سعر السهم × نحو ${fm(sh, 0)} مليون سهم: ما يقدّره السوق حاليًا للشركة بأكملها.`));
+    setTip("#hdrUpd", T3("Data updated", "تحديث البيانات"),
+      T3("The date this dashboard last pulled fresh data from Tadawul. Prices are end-of-day; the financial statements only change when Elm publishes new results.",
+         "تاريخ آخر مرة جلبت فيها اللوحة بيانات جديدة من تداول. الأسعار نهاية اليوم، ولا تتغير القوائم المالية إلا عند نشر علم لنتائج جديدة."));
+  }
   { const a2 = window.I18N && I18N.lang === "ar"; $("#tagline").innerHTML = `<span class="tk">${a2 ? "تداول" : "Tadawul"}: ${D.company.symbol}</span> · ${a2 ? "تحليل مستقل للإفصاحات العامة" : "Independent analysis of public disclosures"}`; }
   const ar = window.I18N && I18N.lang === "ar", dd = new Date(D.pulled || D.built);
   $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
