@@ -391,6 +391,21 @@ header.top .wrap,.disc .wrap{padding-inline:16px}
 nav.tabs{margin-top:14px;padding-inline:0}
 nav.tabs button{font-size:15px;padding:12px 14px}
 @media(max-width:1000px){.tickerbox{max-width:none;justify-content:flex-start}.tickerbox .tick{text-align:start}}
+
+/* header v3: compact right column, vertically balanced */
+.brand{align-items:center}
+.tick #hdrAsOf,.tick #hdrUpd{display:inline}
+.tick #hdrUpd::before{content:" · "}
+.tick .pxl{display:inline-block}
+.tickerbox{gap:8px}
+.tickerbox .tick{margin:0}
+.brand .tagline{font-size:clamp(15px,1.3vw,18px)}
+.brand .sub{font-size:13.5px;margin-top:2px}
+nav.tabs{margin-top:10px}
+header.top{padding-top:14px}
+.tick{display:block}.tick .meta{display:block;margin-top:2px;white-space:nowrap}
+.tick .meta #hdrAsOf,.tick .meta #hdrUpd{display:inline}
+.tickerbox .tick{flex:0 0 100%}
 </style>
 </head>
 <body>
@@ -421,7 +436,7 @@ nav.tabs button{font-size:15px;padding:12px 14px}
         </div>
       </div>
       <div class="tickerbox">
-        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div style="font-size:11px;color:var(--hdr-muted)" id="hdrAsOf"></div><div style="font-size:11px;color:var(--hdr-muted)" id="hdrUpd"></div></div>
+        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div class="meta" style="font-size:11.5px;color:var(--hdr-muted)"><div id="hdrAsOf"></div><div id="hdrUpd"></div></div></div>
         <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
         <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">عربي</button>
         <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
