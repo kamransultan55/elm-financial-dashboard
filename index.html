@@ -504,6 +504,32 @@ h2.sec{font-size:22px;font-weight:800;margin:10px 0 6px;padding-inline-start:12p
 .cmdl .cbody{flex:1;min-height:0;padding:14px 20px 8px;position:relative}
 .cmdl .cbody canvas{width:100%!important;height:100%!important}
 .cmdl .cfoot{padding:6px 20px 12px;font-size:12px;color:var(--muted)}
+
+/* ===== top disclaimer hierarchy + footer notice ===== */
+.disc{color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.disc .di{color:#f7a573;flex:0 0 auto;display:grid;place-items:center}
+.disc .dl{display:inline-block;padding:1px 10px;margin-inline-end:6px;border-radius:999px;background:#f16845;color:#fff;font-weight:800;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+.disc b.hl{color:#f7a573;font-weight:700}
+:root[data-theme="light"] .disc b.hl{color:#c24a2a}
+footer#foot{display:block;padding:26px 16px 30px;max-width:1360px;margin:0 auto;font-size:12.5px;color:var(--muted)}
+.notice{border:1px solid var(--line);background:var(--panel);padding:18px 26px 22px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));margin-bottom:18px;position:relative}
+.notice::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#f16845}
+.notice .nh{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.notice .nh span{flex:1;height:1px;background:var(--line)}
+.notice .nh b{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#f16845;font-weight:800}
+.notice .ncols{display:grid;grid-template-columns:1fr 1fr}
+.notice .ncol{display:flex;gap:14px;align-items:flex-start;padding:0 26px}
+.notice .ncol:first-child{padding-inline-start:0;border-inline-end:1px solid var(--line)}
+.notice .ncol:last-child{padding-inline-end:0}
+.notice .ni{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;color:#fff;background:var(--c4);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.notice .ni.o{background:#f16845}
+.notice .ni svg{width:20px;height:20px}
+.notice h4{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.notice p{margin:0;line-height:1.65;font-size:13px}
+.frow{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.frow .credit{margin:0}.frow .symnote{margin:0}
+.fmeta{margin-top:16px;text-align:center;font-size:12px;opacity:.85}
+@media(max-width:760px){.notice .ncols{grid-template-columns:1fr}.notice .ncol{padding:0 0 14px!important;border:0!important}}
 </style>
 </head>
 <body>
@@ -547,7 +573,7 @@ h2.sec{font-size:22px;font-weight:800;margin:10px 0 6px;padding-inline-start:12p
     <nav class="tabs" id="tabs" role="tablist"></nav>
   </div>
 </header>
-<div class="disc" id="disc"><div class="wrap"><span style="display:flex;gap:10px;align-items:center"><span>ⓘ</span><span><b>Disclaimer:</b> This dashboard is built <b>solely on public information</b> published on the Saudi Exchange (Tadawul) — company profile, issuer announcements, dividends calendar and historical prices. <b>No confidential, internal or non-public Elm data has been used.</b> Figures are not audited statements, forecasts are illustrative model outputs, and nothing here is company guidance or investment advice.</span></span><button class="x" id="discX" title="Hide (reopen from the Disclaimer button in the header)">Hide ✕</button></div></div>
+<div class="disc" id="disc"><div class="wrap"><span style="display:flex;gap:12px;align-items:center"><span class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span id="discTxt"></span></span><button class="x" id="discX" title="Hide (reopen from the Disclaimer button in the header)">Hide ✕</button></div></div>
 
 <main>
 <!-- ============ 1. EXECUTIVE SUMMARY ============ -->
@@ -722,9 +748,7 @@ h2.sec{font-size:22px;font-weight:800;margin:10px 0 6px;padding-inline-start:12p
 <section class="view" id="v-about"><h2 class="sec">About the author</h2><div id="aboutBody"></div></section>
 </main>
 <div class="mdl" id="updMdl"><div class="box" id="updBox"></div></div>
-<footer>
-<div class="symnote">Official Saudi Riyal symbol <span class="rs">⃁</span> published by the Saudi Central Bank (SAMA), used per its <a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx" target="_blank" rel="noopener">symbol guidelines ↗</a></div>
-<div class="credit"><span class="av">KA</span><div><div class="c1">Developed by <a class="nm" href="https://www.linkedin.com/in/kamran-ahmed-ab81ab17/" target="_blank" rel="noopener"><b>Kamran Ahmed</b></a></div><div class="c2">Senior Principal Consultant — Data &amp; Analytics · Data Architect<a class="ln" href="https://www.linkedin.com/in/kamran-ahmed-ab81ab17/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div></div></div><b>Public-information disclaimer:</b> built only from information publicly available on Saudi Exchange (Tadawul); no confidential or internal data used. · Built from Saudi Exchange public disclosures · generated <span id="gen"></span> · Elm Co. 7203</footer>
+<footer id="foot"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data.js"></script>
@@ -919,6 +943,26 @@ function table(el, cols, rows, opt){
 const gcol = (k, h, f, cf) => ({h, k, f, c: cf});
 
 /* ------------------------------------------------------------------ header */
+
+/* ================================================================== disclaimer + footer (bilingual, built in JS) */
+function renderNotices(){
+  const ar = window.I18N && I18N.lang === "ar", T2 = (e, a) => ar ? a : e, LI = "https://www.linkedin.com/in/kamran-ahmed-ab81ab17/";
+  const dt = document.getElementById("discTxt");
+  if(dt) dt.innerHTML = `<span class="dl">${T2("Disclaimer", "إخلاء مسؤولية")}</span> ` + T2(
+    `Built <b class="hl">solely on public information</b> from the Saudi Exchange (Tadawul): company profile, issuer announcements, dividends and historical prices. <b class="hl">No confidential, internal or non-public Elm data is used.</b> Figures are not audited statements, forecasts are illustrative, and nothing here is company guidance or investment advice.`,
+    `مبنية <b class="hl">حصريًا على معلومات عامة</b> منشورة في السوق المالية السعودية (تداول): ملف الشركة وإعلانات المصدر والتوزيعات والأسعار التاريخية. <b class="hl">لا تُستخدم أي بيانات سرية أو داخلية أو غير عامة لدى علم.</b> الأرقام ليست قوائم مالية مدققة، والتوقعات توضيحية، ولا يُعد أي مما هنا توجيهًا من الشركة أو نصيحة استثمارية.`);
+  const f = document.getElementById("foot"); if(!f) return;
+  const ic1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>';
+  const ic2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
+  f.innerHTML = `<div class="notice"><div class="nh"><span></span><b>${T2("Important notice", "إشعار مهم")}</b><span></span></div><div class="ncols">
+      <div class="ncol"><span class="ni">${ic1}</span><div><h4>${T2("Public information only", "معلومات عامة فقط")}</h4><p>${T2("Everything here comes from information publicly available on the Saudi Exchange (Tadawul). No confidential, internal or non-public Elm data has been used.", "كل ما هنا مأخوذ من معلومات متاحة للعموم في السوق المالية السعودية (تداول). لم تُستخدم أي بيانات سرية أو داخلية أو غير عامة لدى علم.")}</p></div></div>
+      <div class="ncol"><span class="ni o">${ic2}</span><div><h4>${T2("Independent · not advice", "مستقل · وليس نصيحة")}</h4><p>${T2("An independent analytical aid, not an official Elm publication. Figures are not audited statements; forecasts are illustrative and are not company guidance or investment advice.", "أداة تحليلية مستقلة وليست منشورًا رسميًا لشركة علم. الأرقام ليست قوائم مالية مدققة، والتوقعات توضيحية وليست توجيهًا من الشركة أو نصيحة استثمارية.")}</p></div></div>
+    </div></div>
+    <div class="frow"><div class="credit"><span class="av">KA</span><div><div class="c1">${T2("Analysis &amp; design by", "التحليل والتصميم:")} <a class="nm" href="${LI}" target="_blank" rel="noopener"><b>${T2("Kamran Ahmed", "كامران أحمد")}</b></a></div><div class="c2">${T2("Senior Principal Consultant — Data &amp; Analytics · Data Architect", "مستشار أول رئيسي — البيانات والتحليلات · مهندس بيانات")}<a class="ln" href="${LI}" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div>
+      <div class="symnote">${T2('Official Saudi Riyal symbol <span class="rs">⃁</span> published by the Saudi Central Bank (SAMA), used per its <a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx" target="_blank" rel="noopener">symbol guidelines ↗</a>', 'رمز الريال السعودي الرسمي <span class="rs">⃁</span> الصادر عن البنك المركزي السعودي (ساما)، مستخدم وفق <a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx" target="_blank" rel="noopener">إرشادات الرمز ↗</a>')}</div></div>
+    <div class="fmeta">${T2("Built from Saudi Exchange public disclosures", "مبني على الإفصاحات العامة للسوق المالية السعودية")} · ${T2("generated", "أُنشئ في")} <span id="gen">${D.generated}</span> · ${T2("Elm Co.", "شركة علم")} 7203</div>`;
+}
+
 function renderHeader(){
   const s = D.snapshot, p = D.price_stats;
   $("#subline").textContent = `${D.company.exchange.replace(/^Saudi Exchange \(Tadawul\) - /, "")} · ${D.company.sector} · ISIN ${D.company.isin} · FY ends ${D.company.fiscal_year_end}`;
@@ -926,7 +970,7 @@ function renderHeader(){
   const ch = s.price / s.prev_close - 1;
   $("#hdrChg").textContent = sg(ch, 2);
   $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
-  $("#gen").textContent = D.generated;
+  renderNotices();
   { const A3 = window.I18N && I18N.lang === "ar", T3 = (e, a) => A3 ? a : e, up = ch >= 0, pc2 = Math.abs(ch * 100).toFixed(2), sh = (D.company.issued_shares_m || 80);
     const setTip = (sel, ttl, txt) => { const e = typeof sel === "string" ? $(sel) : sel; if(!e) return; e.dataset.ttl = ttl; e.setAttribute("data-tip", txt); e.style.cursor = "help"; };
     setTip($("#hdrPrice").parentNode, T3("Latest share price", "آخر سعر للسهم"),
