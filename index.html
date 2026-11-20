@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Elm Co. (7203) – Executive & Board Financial Dashboard</title>
+<meta name="description" content="Executive and Board financial dashboard for Elm Company (Tadawul 7203): 2022–2026 quarterly & annual results, balance sheet, cash flow, dividends, share price, forecast and scenario lab.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3A5F'/%3E%3Cpath d='M8 22V10h4l4 7 4-7h4v12h-3v-7l-4 7h-2l-4-7v7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"SARSymbol";src:url("assets/saudi-riyal.woff") format("woff");unicode-range:U+20C1;font-display:block}
+
+
+:root{
+  --bg:#F5F7FC; --panel:#FFFFFF; --ink:#0C1D46; --muted:#5B6891; --line:#E3E8F4; --navy:#0C1D46; --accent:#2E9FDA;
+  --pos:#12905A; --neg:#D2384C; --warn:#B87A00; --c1:#0A6CD6; --c2:#6E43B5; --c3:#F16845; --c4:#2E9FDA; --c5:#C18FD6; --c6:#9AA7CC;
+  --chip-pos:#E0F4EA; --chip-warn:#FFF3DD; --chip-neg:#FCE4E8; --shadow:0 1px 2px rgba(12,29,70,.05),0 8px 24px rgba(12,29,70,.06); --grid:rgba(91,104,145,.15);
+  --hdr-bg:#FFFFFF; --hdr-ink:#0C1D46; --hdr-muted:#5B6891; --btn-bg:#F1F4FB; --btn-bd:#D9E0F0; --logo-ink:#0C1D46; --disc-bg:#FFF6EA;
+  --card-bg:#FFFFFF; --tile-glow:transparent;
+}
+:root[data-theme="dark"]{
+  --bg:#08122B; --panel:#0E1C40; --ink:#EAF0FB; --muted:#9DB0D3; --line:#1B2E5C; --navy:#2E9FDA; --accent:#4DB4EA;
+  --pos:#34D399; --neg:#FF7A8C; --warn:#FFB454; --c1:#3B9BFF; --c2:#A77BF0; --c3:#FF8460; --c4:#35C0F2; --c5:#D3A5EE; --c6:#8193BC;
+  --chip-pos:#0E3A33; --chip-warn:#3B2F17; --chip-neg:#431F33; --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.28); --grid:rgba(157,176,211,.12);
+  --hdr-bg:#0C1D46; --hdr-ink:#FFFFFF; --hdr-muted:#9DB0D3; --btn-bg:#13285C; --btn-bd:#24407F; --logo-ink:#FFFFFF; --disc-bg:#10213F;
+  --card-bg:linear-gradient(180deg,#112248 0%,#0E1C40 100%); --tile-glow:rgba(77,180,234,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08122B; --panel:#0E1C40; --ink:#EAF0FB; --muted:#9DB0D3; --line:#1B2E5C; --navy:#2E9FDA; --accent:#4DB4EA;
+    --pos:#34D399; --neg:#FF7A8C; --warn:#FFB454; --c1:#3B9BFF; --c2:#A77BF0; --c3:#FF8460; --c4:#35C0F2; --c5:#D3A5EE; --c6:#8193BC;
+    --chip-pos:#0E3A33; --chip-warn:#3B2F17; --chip-neg:#431F33; --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.28); --grid:rgba(157,176,211,.12);
+    --hdr-bg:#0C1D46; --hdr-ink:#FFFFFF; --hdr-muted:#9DB0D3; --btn-bg:#13285C; --btn-bd:#24407F; --logo-ink:#FFFFFF; --disc-bg:#10213F;
+    --card-bg:linear-gradient(180deg,#112248 0%,#0E1C40 100%); --tile-glow:rgba(77,180,234,.06);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "SARSymbol","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{background:var(--hdr-bg);color:var(--hdr-ink);padding:14px 16px 0;border-bottom:1px solid var(--line);position:relative}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(90deg,#7F3FD0 0%,#3366F2 33%,#00A3E0 66%,#FF5B35 100%)}
+.wrap{max-width:1360px;margin:0 auto}
+.brand{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brandL{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;background:#fff;border-radius:10px;padding:6px 12px;border:1px solid var(--line);height:52px}
+.logo img,.logo svg{height:36px;width:auto;display:block}
+.brand h1{margin:0;font-size:20px;font-weight:650;letter-spacing:.2px;color:var(--hdr-ink)}
+.brand .sub{color:var(--hdr-muted);font-size:12.5px}
+.tickerbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.tick{font-variant-numeric:tabular-nums}
+.tick b{font-size:26px;font-weight:650}
+.tick .chg{margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--chip-pos);color:var(--pos)}
+.btn{background:var(--btn-bg);color:var(--hdr-ink);border:1px solid var(--btn-bd);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px}
+.btn:hover{border-color:var(--c4)}
+.btn.ib{width:34px;height:32px;padding:0;display:inline-grid;place-items:center}
+.tickerbox{flex-wrap:nowrap;gap:10px}
+.tickerbox .tick{margin-inline-end:8px}
+@media(max-width:900px){.tickerbox{flex-wrap:wrap}}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav.tabs button{background:transparent;border:0;color:var(--hdr-muted);padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button:hover{color:var(--hdr-ink)}
+nav.tabs button.on{color:var(--hdr-ink);border-bottom-color:var(--c3)}
+.disc{background:var(--chip-warn);color:var(--ink);border-bottom:1px solid var(--line);padding:8px 16px;font-size:12.5px;margin-top:4px}
+.disc .wrap{display:flex;gap:10px;align-items:flex-start}
+.disc b{color:var(--c3)}
+.tip{position:relative;cursor:help}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:8px;top:calc(100% - 4px);z-index:50;width:max-content;max-width:290px;background:var(--ink);color:var(--bg);padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.45;font-weight:400;text-transform:none;letter-spacing:0;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:normal;text-align:left}
+.tip:hover,.tip:focus{outline:none}
+.info{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;background:var(--line);color:var(--muted);font-size:10px;font-weight:700;margin-left:6px;vertical-align:middle;position:relative;cursor:help}
+.info:hover::after,.info:focus::after{content:attr(data-tip);position:absolute;left:0;top:20px;z-index:60;width:max-content;max-width:300px;background:var(--ink);color:var(--bg);padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.45;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:normal;text-align:left}
+.info:focus{outline:none}
+main{max-width:1360px;margin:0 auto;padding:18px 16px 40px}
+section.view{display:none}
+section.view.on{display:block}
+h2.sec{font-size:18px;margin:6px 0 2px}
+p.lede{color:var(--muted);margin:0 0 14px;max-width:980px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.kpi .v{font-size:26px;font-weight:650;margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;margin-right:4px}
+.pill.pos{background:var(--chip-pos);color:var(--pos)} .pill.neg{background:var(--chip-neg);color:var(--neg)} .pill.warn{background:var(--chip-warn);color:var(--warn)}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.cols3{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.card h3{margin:0 0 2px;font-size:15px}
+.card .note{font-size:12px;color:var(--muted);margin:0 0 8px}
+.chart{position:relative;height:300px}
+.chart.tall{height:380px}
+.chart.short{height:230px}
+.insights{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.ins{border-left:4px solid var(--c6);padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:10px}
+.ins.pos{border-left-color:var(--pos)} .ins.watch{border-left-color:var(--warn)} .ins.neg{border-left-color:var(--neg)}
+.ins .a{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+.ins h4{margin:2px 0 4px;font-size:14.5px}
+.ins p{margin:0;color:var(--muted);font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-height:540px}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:12.5px}
+table.t th,table.t td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.t th{position:sticky;top:0;background:var(--panel);z-index:2;font-weight:650;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+table.t th:first-child,table.t td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;font-weight:600}
+table.t th:first-child{z-index:3}
+table.t tr:hover td{background:rgba(14,143,156,.07)}
+table.t tr.fc td{background:rgba(227,160,8,.10)}
+.up{color:var(--pos)} .dn{color:var(--neg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer;font-size:12.5px}
+.seg button.on{background:var(--c4);color:#fff}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.toolbar label{font-size:12px;color:var(--muted)}
+.lab{display:grid;gap:16px;grid-template-columns:minmax(280px,340px) 1fr;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.ctrl{margin:0 0 12px}
+.ctrl .row{display:flex;justify-content:space-between;font-size:12.5px}
+.ctrl .row b{font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.ctrl .hint{font-size:11px;color:var(--muted)}
+input[type=number],select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+.disclaimer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.heat td{text-align:center!important;font-weight:600}
+.dl a{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);margin-bottom:6px;background:var(--panel)}
+.dl a:hover{border-color:var(--accent)}
+.dl a span{color:var(--muted);font-size:12px}
+footer{max-width:1360px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+.badge-fc{background:var(--chip-warn);color:var(--warn);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+@media print{
+  header.top .btn,nav.tabs,.toolbar,.lab .ctrlcol{display:none!important}
+  section.view{display:block!important;page-break-after:always}
+  body{background:#fff} .card{box-shadow:none}
+}
+
+.logo{background:transparent!important;border:0!important;padding:0!important;height:auto!important}
+.logo svg{height:46px;width:auto;display:block}
+.logo .lw{fill:var(--logo-ink)}
+.card{background:var(--card-bg);border-radius:14px}
+.kpi{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 16px 14px;position:relative;overflow:visible}
+.kpi .kt{min-width:0;flex:1}
+.kpi .l{font-size:11.5px;letter-spacing:.6px}
+.kpi .v{font-size:clamp(20px,1.9vw,27px);line-height:1.15;margin:5px 0 4px;letter-spacing:-.3px;white-space:nowrap}
+.kpi .d{font-size:12px;line-height:1.5}
+.ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ic,var(--c2));background:color-mix(in srgb,var(--ic,var(--c2)) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,var(--c2)) 28%,transparent)}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--ic,var(--c2));opacity:.85}
+.kpi:hover{border-color:color-mix(in srgb,var(--ic,var(--c2)) 55%,var(--line));transform:translateY(-1px);transition:.15s}
+.ins{display:flex;gap:12px;align-items:flex-start}
+.ins .ico{width:34px;height:34px;border-radius:10px}
+.ins .ico svg{width:18px;height:18px}
+.ins .it{min-width:0}
+.disc{background:var(--disc-bg)!important;border:0!important;border-left:4px solid var(--c3)!important;border-bottom:1px solid var(--line)!important;margin:0}
+.disc b{color:var(--ink)!important;font-weight:700}
+.disc .wrap{align-items:center}
+header.top::after{height:3px}
+.card h3{font-size:14.5px}
+.tablewrap,.ins{background:var(--panel)}
+:root[data-theme="dark"] .tablewrap{background:#0E1C40}
+.tip:hover::after,.tip:focus::after,.info:hover::after,.info:focus::after{background:#EAF0FB;color:#0C1D46}
+:root[data-theme="dark"] .seg button.on{color:#fff}
+
+/* ===== v3 tiles: chamfered corners (Elm tile shape), hex icon chip, watermark ===== */
+.kpis{filter:drop-shadow(0 8px 12px rgba(12,29,70,.11));gap:16px}
+:root[data-theme="dark"] .kpis{filter:drop-shadow(0 8px 12px rgba(0,0,0,.38))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpis{filter:drop-shadow(0 8px 12px rgba(0,0,0,.38))}}
+.card.kpi{display:block;position:relative;overflow:hidden;border:0;border-radius:0;padding:16px 18px 14px;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));background:var(--card-bg);transform:none!important}
+.card.kpi::before{content:"";position:absolute;left:0;top:0;right:0;bottom:auto;width:auto;height:4px;border-radius:0;opacity:1;
+  background:linear-gradient(90deg,var(--ic),color-mix(in srgb,var(--ic) 25%,transparent))}
+.kpi .top{display:flex;align-items:center;gap:10px;margin-top:3px}
+.chip{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;color:#fff;background:var(--ic,var(--c2));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.chip svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi .l{font-size:11.5px;letter-spacing:.7px;line-height:1.25;font-weight:700;color:var(--muted)}
+.kpi .v{font-size:clamp(21px,1.9vw,28px);line-height:1.15;margin:10px 0 5px;letter-spacing:-.4px;white-space:nowrap;position:relative;z-index:1}
+.kpi .d{position:relative;z-index:1}
+.kpi .wm{position:absolute;right:-8px;bottom:-14px;width:104px;height:104px;color:var(--ic);opacity:.10;pointer-events:none}
+.kpi .wm svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.kpi:hover{filter:brightness(1.05)}
+.ins{position:relative;display:flex;gap:12px;align-items:flex-start;border-radius:12px}
+.ins .chip{width:34px;height:34px;margin-top:2px}
+.ins .chip svg{width:17px;height:17px}
+/* ===== v3.1 larger tiles, lighter icons ===== */
+.grid.kpis{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card.kpi{padding:22px 22px 20px;min-height:150px}
+.kpi .top{gap:11px;margin-top:4px}
+.chip{width:28px;height:28px}
+.chip svg{width:14px;height:14px}
+.kpi .l{font-size:12px}
+.kpi .v{font-size:clamp(26px,2.3vw,34px);margin:14px 0 8px}
+.kpi .d{font-size:12.5px;line-height:1.55}
+.kpi .wm{width:76px;height:76px;right:6px;bottom:4px;opacity:.07}
+.kpi .wm svg{stroke-width:1}
+.card.kpi{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}
+/* ===== floating tooltip (always on top, never clipped) ===== */
+.tip::after,.info::after{content:none!important;display:none!important}
+#tipbox{position:fixed;z-index:99999;display:none;max-width:310px;padding:10px 13px;border-radius:10px;font-size:12.5px;line-height:1.5;pointer-events:none;
+  background:var(--ink);color:var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.35);border-left:4px solid var(--c3)}
+/* ===== disclaimer toggle ===== */
+.disc .wrap{justify-content:space-between}
+.disc .x{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 9px;cursor:pointer;font:inherit;font-size:12px;margin-left:12px}
+.disc .x:hover{color:var(--ink);border-color:var(--c3)}
+#discBtn.on{border-color:var(--c3)}
+@media print{.disc{display:block!important}}
+.insHead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.insHead .sec{margin:0}
+.aiNote{background:var(--disc-bg);border-left:4px solid var(--c3);border-radius:10px;padding:11px 14px;font-size:12.5px;color:var(--ink)}
+.lst{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+.lst li{margin:0 0 8px}.lst b{color:var(--ink)}
+
+.lab>*,.grid>*{min-width:0}
+.tablewrap{max-width:100%}
+/* ===== Arabic / RTL ===== */
+html[dir=rtl] body{font-family:"SARSymbol","Tajawal","Segoe UI",Tahoma,sans-serif}
+html[dir=rtl] .chart{direction:ltr}
+html[dir=rtl] input[type=range]{direction:ltr}
+html[dir=rtl] .kpi .v,html[dir=rtl] .pill,html[dir=rtl] .tick b,html[dir=rtl] table.t td:not(:first-child){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .kpi .v{text-align:right}
+html[dir=rtl] table.t th:first-child,html[dir=rtl] table.t td:first-child{text-align:right;left:auto;right:0}
+html[dir=rtl] .card.kpi .wm{right:auto;left:6px}
+html[dir=rtl] .disc{border-left:0!important;border-right:4px solid var(--c3)!important}
+html[dir=rtl] .aiNote{border-left:0;border-right:4px solid var(--c3)}
+html[dir=rtl] .ins{border-left-width:1px!important;border-right-width:4px!important;border-right-style:solid}
+html[dir=rtl] .ins.pos{border-left-color:var(--line)!important;border-right-color:var(--pos)}
+html[dir=rtl] .ins.watch{border-left-color:var(--line)!important;border-right-color:var(--warn)}
+html[dir=rtl] .ins.neg{border-left-color:var(--line)!important;border-right-color:var(--neg)}
+html[dir=rtl] .info{margin-left:0;margin-right:6px}
+html[dir=rtl] #tipbox{border-left:0;border-right:4px solid var(--c3);text-align:right}
+html[dir=rtl] .lst{padding-left:0;padding-right:18px}
+html[dir=rtl] .disc .x{margin-left:0;margin-right:12px}
+html[dir=rtl] .tick .chg{margin-left:0;margin-right:8px}
+html[dir=rtl] ul[style]{margin-left:0!important;margin-right:18px!important}
+html[dir=rtl] .dl a span{text-align:left}
+html[dir=rtl] .chart canvas{direction:ltr}
+
+/* ===== v4: cut-corner insight cards, refined badge, taller tiles ===== */
+.chip{width:40px;height:40px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ic,var(--c2)) 78%,#fff) 0%,var(--ic,var(--c2)) 48%,color-mix(in srgb,var(--ic,var(--c2)) 62%,#000) 100%);
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.18)}
+.chip svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.card.kpi{min-height:196px;padding:24px 24px 22px}
+.kpi .top{gap:12px;margin-top:2px}
+.kpi .l{font-size:12.5px;letter-spacing:.7px}
+.kpi .v{font-size:clamp(28px,2.5vw,38px);margin:18px 0 10px}
+.kpi .d{font-size:13px;line-height:1.6}
+.kpi .wm{width:96px;height:96px;right:8px;bottom:6px}
+.insights{filter:drop-shadow(0 8px 12px rgba(12,29,70,.11));gap:18px}
+:root[data-theme="dark"] .insights{filter:drop-shadow(0 8px 12px rgba(0,0,0,.38))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .insights{filter:drop-shadow(0 8px 12px rgba(0,0,0,.38))}}
+.ins{display:block!important;position:relative;overflow:hidden;border:0!important;border-radius:0!important;padding:22px 24px 20px!important;
+  box-shadow:inset 0 0 0 1px var(--line);background:var(--card-bg);
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}
+.ins::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--tone,var(--c6)),color-mix(in srgb,var(--tone,var(--c6)) 25%,transparent))}
+.ins.pos{--tone:var(--pos)}.ins.watch{--tone:var(--warn)}.ins.neg{--tone:var(--neg)}
+.ins .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ins .chip{width:38px;height:38px;margin:0}
+.ins .a{font-size:11.5px;letter-spacing:.7px;font-weight:700;text-transform:uppercase;color:var(--tone,var(--muted))}
+.ins h4{margin:0 0 8px;font-size:15.5px;line-height:1.35}
+.ins p{font-size:13px;line-height:1.6}
+html[dir=rtl] .ins{border:0!important;border-right-width:0!important}
+
+/* ===== source links + credit ===== */
+.srcline{display:flex;flex-wrap:wrap;gap:8px 8px;align-items:center;margin:0 0 16px;font-size:12px;color:var(--muted)}
+.srcline .sl{font-weight:700;color:var(--ink)}
+.srcline .sn{margin-inline-start:6px}
+a.src{color:var(--c4);text-decoration:none;font-weight:600;font-size:11.5px}
+a.src:hover{text-decoration:underline}
+a.pill-l{padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink)}
+a.pill-l:hover{border-color:var(--c4);text-decoration:none}
+a.src.inl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;font-weight:inherit;font-size:inherit}
+a.src.inl:hover{color:var(--c4)}
+a.tsrc{position:relative;z-index:2;display:inline-block;margin-top:10px}
+.ins a.tsrc{margin-top:12px}
+a.chartsrc{position:absolute;top:12px;right:14px;z-index:3}
+html[dir=rtl] a.chartsrc{right:auto;left:14px}
+.card{position:relative}
+footer .credit{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:8px 0 16px;border:1px solid var(--line);background:var(--panel);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+footer .credit .av{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;font-weight:800;color:#fff;letter-spacing:.5px;
+  background:linear-gradient(135deg,#6E43B5,#2E9FDA 60%,#F16845);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+footer .credit .c1{font-size:14px;color:var(--ink)}
+footer .credit .c2{font-size:12.5px;color:var(--muted)}
+@media print{a.src{color:inherit}}
+.tick .cur{font-weight:650;font-size:22px;margin-right:2px;opacity:.9}
+.symnote{font-size:12px;color:var(--muted);margin:0 0 10px}.symnote a{color:var(--c4);text-decoration:none;font-weight:600}.symnote .rs{font-size:15px;color:var(--ink);margin:0 4px}
+.credit a.ln{color:var(--c4);text-decoration:none;font-weight:600;font-size:12px;margin-inline-start:10px}
+.credit .c1 a.nm{color:var(--ink);text-decoration:none}.credit .c1 a.nm:hover{text-decoration:underline}
+
+/* ===== exact-source boxes ===== */
+.sbox{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11.5px;position:relative;z-index:2}
+.sbox .sl{color:var(--muted);font-weight:600}
+.sbox a{padding:1px 8px;border:1px solid color-mix(in srgb,var(--c4) 40%,var(--line));border-radius:999px;color:var(--c4);text-decoration:none;font-weight:600;background:color-mix(in srgb,var(--c4) 8%,transparent)}
+.sbox a:hover{background:color-mix(in srgb,var(--c4) 20%,transparent)}
+.sbox.tsrc{margin-top:12px}
+.sbox.chartsrc{position:absolute;top:10px;right:14px;z-index:3;max-width:60%;justify-content:flex-end}
+html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
+.tg{display:inline-block;padding:0 7px;margin:0 3px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700}
+
+/* ===== update modal / about / owner ===== */
+.card.dl{display:none}body.owner .card.dl{display:block}
+#updBtn{font-weight:700}
+.mdl{position:fixed;inset:0;z-index:9000;background:rgba(10,12,24,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.mdl.on{display:flex}
+.mdl .box{background:var(--panel);color:var(--ink);border:1px solid var(--line);width:min(680px,100%);max-height:88vh;overflow:auto;padding:22px 24px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mdl h3{margin:0 0 4px;font-size:18px}.mdl .x{float:inline-end;cursor:pointer;border:0;background:none;color:var(--muted);font-size:20px}
+.mdl ol{margin:12px 0;padding-inline-start:20px;color:var(--ink);font-size:13.5px;line-height:1.6}.mdl li{margin:0 0 10px}
+.mdl .act{display:inline-block;margin:4px 6px 0 0;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+.mdl .act.pri{background:linear-gradient(135deg,var(--c3),var(--c4));color:#fff;border-color:transparent}
+.mdl .act[disabled]{opacity:.5;cursor:wait}
+.mdl .bm{cursor:grab;border-style:dashed}
+.mdl .msg{margin-top:10px;padding:9px 12px;border-radius:8px;font-size:13px;background:var(--bg2,rgba(127,127,127,.12));white-space:pre-wrap}
+.mdl .msg.ok{border-inline-start:4px solid #22a06b}.mdl .msg.er{border-inline-start:4px solid #d64550}
+.mdl .fine{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
+.ab{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+@media(max-width:760px){.ab{grid-template-columns:1fr}}
+.ab .pf{text-align:center;padding:22px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+.ab .pf .av2{width:104px;height:104px;margin:0 auto 12px;display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;letter-spacing:1px;background:linear-gradient(135deg,var(--c3),var(--c4));clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
+.ab .pf b{font-size:17px;display:block}.ab .pf span{display:block;color:var(--muted);font-size:12.5px;margin:4px 0 12px;line-height:1.5}
+.ab .pf a{display:inline-block;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--c3),var(--c4))}
+.ab h3{margin:0 0 8px;font-size:20px}.ab p{color:var(--muted);line-height:1.75;font-size:14.5px;margin:0 0 12px}
+.ab .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.ab .hl div{padding:13px 15px;border:1px solid var(--line);background:var(--panel);border-radius:10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.ab .hl b{display:block;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--c4);margin-bottom:3px}.ab .hl span{font-size:13.5px;color:var(--ink);line-height:1.5}
+
+.card.kpi .sbox,.ins .sbox{flex-wrap:nowrap}
+.sbox .sm{font:inherit;font-weight:700;padding:1px 9px;border:1px solid color-mix(in srgb,var(--c4) 55%,var(--line));border-radius:999px;color:var(--c4);background:color-mix(in srgb,var(--c4) 10%,transparent);cursor:pointer}
+.sbox .sm:hover,.sbox .sm:focus{background:color-mix(in srgb,var(--c4) 22%,transparent)}
+#srcpop{position:fixed;z-index:99998;display:none;max-width:300px;padding:10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);gap:6px;flex-wrap:wrap}
+#srcpop a{padding:2px 9px;border:1px solid color-mix(in srgb,var(--c4) 40%,var(--line));border-radius:999px;color:var(--c4);text-decoration:none;font-weight:600;font-size:11.5px;background:color-mix(in srgb,var(--c4) 8%,transparent)}
+#srcpop a:hover{background:color-mix(in srgb,var(--c4) 22%,transparent)}
+
+@media(max-width:760px){.abbox{grid-template-columns:1fr}}
+.abbox .ph{text-align:center}
+.abbox .ph img{width:190px;height:190px;object-fit:cover;display:block;margin:0 auto 12px;clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
+.abbox .av2{width:150px;height:150px;margin:0 auto 12px;place-items:center;font-size:44px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c3),var(--c4));clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
+.abbox .ph b{font-size:17px;display:block}.abbox .ph span{display:block;color:var(--muted);font-size:12.5px;margin:4px 0 12px;line-height:1.5}
+.abbox .ph a{display:inline-block;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--c3),var(--c4))}
+.abbox h3{margin:0 0 10px;font-size:20px}.abbox p{color:var(--muted);line-height:1.75;font-size:14.5px;margin:0 0 12px}
+.abn{font-size:13px;color:var(--muted);line-height:1.7}
+
+.abbox{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:center;padding:30px 34px;border:1px solid var(--line);background:var(--panel);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);margin:14px 0 18px}
+.hlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 18px;filter:drop-shadow(0 8px 12px rgba(12,29,70,.11))}
+@media(max-width:1100px){.hlg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hlg{grid-template-columns:1fr}}
+.hlg .card.kpi{min-height:158px}
+.hlg .card.kpi .d{font-size:13px;line-height:1.55;color:var(--ink);margin-top:12px}
+.abbox .ph img{width:210px;height:210px;object-position:center 18%}
+.abbox{grid-template-columns:170px 1fr;gap:28px;align-items:start;padding:22px 28px}
+.abbox .ph img{width:140px;height:140px;margin-bottom:10px}
+.abbox .tx h3{margin-top:0}
+.abbox .tx p:last-child{margin-bottom:0}
+@media(max-width:760px){.abbox{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brandL">
+        <div class="logo" id="logoBox"><svg viewBox="0 0 137.338 54.141" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elm"><g transform="translate(-1531.042 -2265.334)">
+    <path id="Path_1251" data-name="Path 1251" d="M1630.693,2319.474h5v-24.418l-5,2.883Z" class="lw"/>
+    <path id="Path_1252" data-name="Path 1252" d="M1618.987,2300.907h-5.5a6.711,6.711,0,0,0-6.711,6.711v5.146a6.71,6.71,0,0,0,6.711,6.711h12.21v-4.419h-12.583a1.341,1.341,0,0,1-1.341-1.341v-1.452H1625.7v-4.645a6.71,6.71,0,0,0-6.709-6.711m1.714,7.956h-8.93v-2.2a1.342,1.342,0,0,1,1.342-1.341h6.245a1.342,1.342,0,0,1,1.342,1.341v2.2Z" class="lw"/>
+    <path id="Path_1253" data-name="Path 1253" d="M1661.67,2300.908h-4.164l-2.81,1.622a6.688,6.688,0,0,0-4.371-1.622h-9.63v18.566h4.995v-14.148h5.005a1.344,1.344,0,0,1,1.341,1.341v12.807h5v-11.856a6.721,6.721,0,0,0-.4-2.292h5.409a1.342,1.342,0,0,1,1.342,1.341v12.8h4.995v-11.856a6.711,6.711,0,0,0-6.711-6.711" class="lw"/>
+    <path id="Path_1254" data-name="Path 1254" d="M1655.69,2288.017v-7.155a1.342,1.342,0,0,1,1.341-1.342h6.354V2275.1H1657.4a6.709,6.709,0,0,0-6.709,6.711v6.21h-3.662a1.347,1.347,0,0,1-1.342-1.342V2268.02l-5,2.883v14.826a6.679,6.679,0,0,0,.4,2.288h-5.406V2275.1h-9.649a6.71,6.71,0,0,0-6.711,6.709v6.206h-10.336l-2.554,4.422h33.784l2.808-1.623a6.684,6.684,0,0,0,4.372,1.623h20.976v-4.419h-12.692Zm-31.362,0v-7.152a1.342,1.342,0,0,1,1.342-1.342h5.021v8.494Z" class="lw"/>
+    <path id="Path_1255" data-name="Path 1255" d="M1559.185,2308.655v-10.864l9.411,5.454v10.819Z" fill="#f16845"/>
+    <path id="Path_1256" data-name="Path 1256" d="M1559.185,2286.972l9.411-5.409v10.819l-9.411,5.41Z" fill="#6e43b5"/>
+    <path id="Path_1257" data-name="Path 1257" d="M1578.006,2276.153l-9.411,5.409v-10.819l9.411-5.409Z" fill="#6e43b5"/>
+    <path id="Path_1258" data-name="Path 1258" d="M1540.408,2286.972l9.411-5.409v10.819l-9.411,5.41Z" fill="#6e43b5"/>
+    <path id="Path_1259" data-name="Path 1259" d="M1549.819,2292.381v-10.819l9.366,5.409v10.819Z" fill="#c18fd6"/>
+    <path id="Path_1260" data-name="Path 1260" d="M1587.372,2292.381v-10.819l9.411,5.409v10.819Z" fill="#0070c7"/>
+    <path id="Path_1261" data-name="Path 1261" d="M1531.042,2314.064l9.366-5.409,9.411,5.409-9.411,5.41Z" fill="#f7a573"/>
+    <path id="Path_1262" data-name="Path 1262" d="M1549.819,2314.064l9.366-5.409,9.411,5.409-9.411,5.41Z" fill="#f7a573"/>
+    <path id="Path_1263" data-name="Path 1263" d="M1559.185,2297.791l9.411-5.41,9.366,5.41-9.366,5.454Z" fill="#2e9fda"/>
+    <path id="Path_1264" data-name="Path 1264" d="M1577.961,2297.791l9.411-5.41,9.411,5.41-9.411,5.454Z" fill="#2e9fda"/>
+  </g></svg></div>
+        <div>
+          <h1>Elm Company (Tadawul: 7203) — Executive Financial Dashboard</h1>
+          <div class="sub" id="subline"></div>
+        </div>
+      </div>
+      <div class="tickerbox">
+        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div style="font-size:11px;color:var(--hdr-muted)" id="hdrAsOf"></div></div>
+        <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
+        <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">العربية</button>
+        <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+        <button class="btn ib" id="themeBtn" title="Theme — light / dark" aria-label="Theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button class="btn ib" onclick="window.print()" title="Print / save as PDF" aria-label="Print"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+  </div>
+</header>
+<div class="disc" id="disc"><div class="wrap"><span style="display:flex;gap:10px;align-items:center"><span>ⓘ</span><span><b>Disclaimer:</b> This dashboard is built <b>solely on public information</b> published on the Saudi Exchange (Tadawul) — company profile, issuer announcements, dividends calendar and historical prices. <b>No confidential, internal or non-public Elm data has been used.</b> Figures are not audited statements, forecasts are illustrative model outputs, and nothing here is company guidance or investment advice.</span></span><button class="x" id="discX" title="Hide (reopen from the Disclaimer button in the header)">Hide ✕</button></div></div>
+
+<main>
+<!-- ============ 1. EXECUTIVE SUMMARY ============ -->
+<section class="view" id="v-summary">
+  <h2 class="sec">Executive summary</h2>
+  <p class="lede" id="ledeSummary"></p>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid cols2">
+    <div class="card"><h3>Quarterly revenue &amp; YoY growth</h3><p class="note">SAR m (bars) · YoY % (line)</p><div class="chart"><canvas id="cRevQ"></canvas></div></div>
+    <div class="card"><h3>Quarterly net profit &amp; net margin</h3><p class="note">SAR m (bars) · net margin % (line) — attributable to shareholders</p><div class="chart"><canvas id="cNpQ"></canvas></div></div>
+    <div class="card"><h3>Annual revenue, EBITDA &amp; net profit</h3><p class="note" id="noteAnn"></p><div class="chart"><canvas id="cAnn"></canvas></div></div>
+    <div class="card"><h3>Trailing-12-month earnings power</h3><p class="note">TTM net profit (SAR m, bars) · TTM EPS (SAR, line)</p><div class="chart"><canvas id="cTtm"></canvas></div></div>
+  </div>
+  <div class="insHead" style="margin-top:24px">
+    <h2 class="sec" id="insTitle">Key insights for executive management &amp; the Board</h2>
+    <div class="seg" id="insSeg"><button data-p="exec" class="on">Executive &amp; Board insights</button><button data-p="inv">Investor analysis · AI-assisted</button><button data-p="mg">Management commentary</button></div>
+  </div>
+  <div id="pExec">
+    <p class="lede">Generated directly from the reported figures (management commentary quoted from Saudi Exchange results announcements).</p>
+    <div class="insights" id="insights"></div>
+  </div>
+  <div id="pInv" style="display:none">
+    <div class="aiNote"><b>AI-assisted · not official advice.</b> A neutral read of the public numbers for investors — strengths, risks, valuation context and what to watch. Not an Elm communication and not investment advice.</div>
+    <div id="invBody" style="margin-top:16px"></div>
+  </div>
+  <div id="pMg" style="display:none">
+    <div id="mgBody" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<!-- ============ 2. INCOME STATEMENT ============ -->
+<section class="view" id="v-income">
+  <h2 class="sec">Income statement &amp; growth</h2>
+  <p class="lede" id="ledeIncome"></p>
+  <div class="toolbar"><div class="seg" id="isMode"><button data-m="Q" class="on">Quarterly</button><button data-m="A">Annual</button></div>
+    <label>Metrics <select id="isMetric"><option value="main">Revenue / Gross / Operating / Net</option><option value="growth">YoY growth rates</option></select></label></div>
+  <div class="grid cols2">
+    <div class="card"><h3 id="isT1">Revenue, gross, operating &amp; net profit</h3><p class="note">SAR m</p><div class="chart tall"><canvas id="cIs1"></canvas></div></div>
+    <div class="card"><h3>Year-over-year growth</h3><p class="note">Revenue, gross profit, operating profit, net profit, EPS — % YoY</p><div class="chart tall"><canvas id="cIs2"></canvas></div></div>
+  </div>
+  <div class="grid cols2" style="margin-top:14px">
+    <div class="card"><h3>Year-to-date vs prior year</h3><p class="note">Cumulative within the fiscal year, SAR m — compares like-for-like periods</p>
+      <div class="toolbar"><label>Period <select id="ytdSel"></select></label></div><div class="chart short"><canvas id="cYtd"></canvas></div></div>
+    <div class="card"><h3>Quarter-on-quarter momentum</h3><p class="note">Sequential change in revenue and net profit, %</p><div class="chart short"><canvas id="cQoq"></canvas></div></div>
+  </div>
+  <h3 style="margin:18px 0 8px" id="isTblTitle">Quarterly income statement (SAR m)</h3>
+  <div class="tablewrap"><table class="t" id="isTable"></table></div>
+  <h3 style="margin:18px 0 8px">Year-to-date comparison table</h3>
+  <div class="tablewrap"><table class="t" id="ytdTable"></table></div>
+</section>
+
+<!-- ============ 3. MARGINS & COST ============ -->
+<section class="view" id="v-cost">
+  <h2 class="sec">Margins, cost structure &amp; revenue mix</h2>
+  <p class="lede" id="ledeCost"></p>
+  <div class="grid cols2">
+    <div class="card"><h3>Margin trends</h3><p class="note">% of revenue, quarterly</p><div class="chart tall"><canvas id="cMargins"></canvas></div></div>
+    <div class="card"><h3>Gross profit vs operating expenses</h3><p class="note">SAR m (bars) · opex as % of revenue (line)</p><div class="chart tall"><canvas id="cOpex"></canvas></div></div>
+    <div class="card"><h3>Seasonality — gross margin by quarter of year</h3><p class="note">Each line is a fiscal year; Q4 is structurally the weakest margin quarter</p><div class="chart"><canvas id="cSeas"></canvas></div></div>
+    <div class="card"><h3>Revenue mix drivers (management commentary)</h3><p class="note">YoY revenue growth by business line, % — from results announcements</p><div class="chart"><canvas id="cSeg"></canvas></div></div>
+  </div>
+  <h3 style="margin:18px 0 8px">Margin &amp; cost table</h3>
+  <div class="tablewrap"><table class="t" id="costTable"></table></div>
+</section>
+
+<!-- ============ 4. BALANCE SHEET & CASH ============ -->
+<section class="view" id="v-bs">
+  <h2 class="sec">Balance sheet, returns &amp; cash flow</h2>
+  <p class="lede" id="ledeBs">Balance sheet detail is published on the exchange for fiscal years and for the most recent quarters. Cash-flow figures for quarters are cumulative year-to-date.</p>
+  <div class="grid cols2">
+    <div class="card"><h3>Assets, liabilities &amp; equity</h3><p class="note">SAR m</p><div class="chart tall"><canvas id="cBs"></canvas></div></div>
+    <div class="card"><h3>Leverage &amp; returns</h3><p class="note">Liabilities ÷ equity (x, bars) · ROE and ROA % (lines, annual)</p><div class="chart tall"><canvas id="cLev"></canvas></div></div>
+    <div class="card"><h3>Annual cash flow by activity</h3><p class="note">SAR m</p><div class="chart"><canvas id="cCf"></canvas></div></div>
+    <div class="card"><h3>Cash conversion &amp; closing cash</h3><p class="note">Operating cash flow ÷ net profit (%, line) · closing cash (SAR m, bars)</p><div class="chart"><canvas id="cCash"></canvas></div></div>
+  </div>
+  <h3 style="margin:18px 0 8px">Balance sheet snapshots (SAR m)</h3>
+  <div class="tablewrap"><table class="t" id="bsTable"></table></div>
+  <h3 style="margin:18px 0 8px">Cash flow (SAR m)</h3>
+  <div class="tablewrap"><table class="t" id="cfTable"></table></div>
+</section>
+
+<!-- ============ 5. DIVIDENDS ============ -->
+<section class="view" id="v-div">
+  <h2 class="sec">Dividends &amp; shareholder returns</h2>
+  <p class="lede" id="ledeDiv"></p>
+  <div class="grid kpis" id="divKpis"></div>
+  <div class="grid cols2">
+    <div class="card"><h3>Dividend per share by declaration</h3><p class="note">SAR per share, by announcement date</p><div class="chart"><canvas id="cDiv1"></canvas></div></div>
+    <div class="card"><h3>EPS vs DPS &amp; payout ratio</h3><p class="note">SAR per share (bars) · payout % of EPS (line)</p><div class="chart"><canvas id="cDiv2"></canvas></div></div>
+  </div>
+  <h3 style="margin:18px 0 8px">Dividend history</h3>
+  <div class="tablewrap"><table class="t" id="divTable"></table></div>
+</section>
+
+<!-- ============ 6. SHARE PRICE ============ -->
+<section class="view" id="v-px">
+  <h2 class="sec">Share price &amp; valuation</h2>
+  <p class="lede" id="ledePx"></p>
+  <div class="grid kpis" id="pxKpis"></div>
+  <div class="toolbar"><div class="seg" id="rng"></div></div>
+  <div class="grid cols2">
+    <div class="card"><h3>Closing price with 50- &amp; 200-day averages</h3><p class="note">SAR</p><div class="chart tall"><canvas id="cPx"></canvas></div></div>
+    <div class="card"><h3>Volume &amp; drawdown from peak</h3><p class="note">Shares traded (bars) · drawdown % (line)</p><div class="chart tall"><canvas id="cVol"></canvas></div></div>
+    <div class="card"><h3>Valuation: P/E (TTM) and P/B</h3><p class="note">Point-in-time multiples, starting once four quarters of EPS were published</p><div class="chart"><canvas id="cPe"></canvas></div></div>
+    <div class="card"><h3>Calendar-year price return</h3><p class="note">% change in closing price (price only, excl. dividends)</p><div class="chart"><canvas id="cYr"></canvas></div></div>
+  </div>
+  <h3 style="margin:18px 0 8px">Annual share-price statistics</h3>
+  <div class="tablewrap"><table class="t" id="pxTable"></table></div>
+</section>
+
+<!-- ============ 7. FORECAST ============ -->
+<section class="view" id="v-fc">
+  <h2 class="sec">Forecast &amp; scenario lab <span class="badge-fc">Predictive</span></h2>
+  <p class="lede">Driver-based quarterly model through Q4 2028: revenue = same quarter last year × (1 + growth); margins use annual targets plus Elm's own quarterly seasonality; zakat applied on pre-tax profit; DPS from payout ratio; implied price from next-12-month EPS × P/E. Move the sliders or pick a scenario — everything recalculates instantly.</p>
+  <div class="lab">
+    <div class="card ctrlcol" id="ctrl">
+      <h3 style="margin-bottom:8px">Assumptions</h3>
+      <div class="toolbar"><div class="seg" id="scSeg"><button data-s="Bear">Bear</button><button data-s="Base" class="on">Base</button><button data-s="Bull">Bull</button></div></div>
+      <div id="sliders"></div>
+      <button class="btn" style="background:var(--c4);border-color:var(--c4);color:#fff" id="resetSc">Reset to scenario</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h3 style="margin-bottom:6px">Target seek</h3>
+      <p class="note" id="noteSeek"></p>
+      <div class="toolbar"><input type="number" id="tgtNp" value="3000" step="50" style="width:110px"> <span style="font-size:12px;color:var(--muted)">SAR m</span> <button class="btn" style="background:var(--c4);border-color:var(--c4);color:#fff" id="seekBtn">Solve</button></div>
+      <div id="seekOut" style="font-size:13px"></div>
+    </div>
+    <div>
+      <div class="grid kpis" id="fcKpis" style="margin-bottom:14px"></div>
+      <div class="grid cols2">
+        <div class="card"><h3>Revenue — actual vs forecast</h3><p class="note">SAR m per quarter · shaded band = ±4 pt growth sensitivity</p><div class="chart"><canvas id="cFcRev"></canvas></div></div>
+        <div class="card"><h3>Net profit &amp; EPS — actual vs forecast</h3><p class="note">SAR m (bars) · EPS SAR (line)</p><div class="chart"><canvas id="cFcNp"></canvas></div></div>
+      </div>
+      <h3 style="margin:16px 0 8px">Annual outlook</h3>
+      <div class="tablewrap"><table class="t" id="fcAnn"></table></div>
+      <h3 style="margin:16px 0 8px">Scenario comparison (preset assumptions)</h3>
+      <div class="tablewrap"><table class="t" id="fcScen"></table></div>
+      <div class="grid cols2" style="margin-top:14px">
+        <div class="card"><h3 id="sensT">Sensitivity — FY2027E EPS</h3><p class="note">Revenue growth shift (rows, pts) × gross margin (columns) at the current other assumptions</p><div class="tablewrap" style="border:0"><table class="t heat" id="sens"></table></div></div>
+        <div class="card"><h3>Model accuracy (back-test)</h3><p class="note" id="btNote"></p><div class="chart short"><canvas id="cBt"></canvas></div></div>
+      </div>
+      <h3 style="margin:16px 0 8px">Quarterly forecast detail</h3>
+      <div class="tablewrap"><table class="t" id="fcQ"></table></div>
+    </div>
+  </div>
+  <div class="disclaimer"><b>Important:</b> forecasts are model outputs driven by the assumptions shown, not company guidance and not investment advice. Elm has not issued public quantitative guidance in the sources used. The implied price is a simple P/E-based illustration and should be read alongside market conditions and the company's own plans. Use this tool to test sensitivities and stress cases with the planning team.</div>
+</section>
+
+<!-- ============ 8. DATA ============ -->
+<section class="view" id="v-data">
+  <h2 class="sec">Data, downloads &amp; methodology</h2>
+  <div class="grid cols2">
+    <div class="card dl"><h3>Downloads</h3><p class="note">Excel workbook (formulas + scenario model) and Tableau-ready CSV files</p><div id="dlList"></div></div>
+    <div class="card" id="methCard"><h3>Methodology &amp; data notes</h3>
+      <ul style="margin:6px 0 0 18px;padding:0;color:var(--muted);font-size:13px">
+        <li><b>Public information only:</b> no confidential or internal Elm data is used anywhere in this dashboard.</li>
+        <li><b>Source:</b> <span id="srcLine"></span></li>
+        <li><b>Quarterly series:</b> Q1–Q3 from interim results; Q4 = full year − nine months. Latest restated comparatives are used so quarters add to reported annual totals (rounding ±SAR 1m).</li>
+        <li><b>Restatements:</b> <span id="restLine"></span></li>
+        <li><b>Opex</b> = gross profit − operating profit. <b>Net profit</b> is attributable to shareholders. <b>EPS</b> <span id="sharesLine"></span></li>
+        <li><b>Balance sheet / cash flow</b> quarterly detail is only published on the profile for recent periods; older quarters are not available from the exchange profile.</li>
+        <li><b>Forecast:</b> see the Forecast tab; assumptions are editable. Back-test uses the same momentum-seasonal logic on past quarters.</li>
+      </ul></div>
+  </div>
+  <div class="card" id="srcRegCard" data-srcd="1" style="margin-top:16px"><h3>Source register — results announcements</h3>
+    <p class="note">Every quarterly and annual figure in this dashboard traces to one of these Saudi Exchange (Tadawul) announcements, and each link opens that exact Elm announcement. Q4 figures are the annual release less nine months. Elm later restated some comparatives (for example gross profit), so the dashboard follows the latest comparatives; an original release can show slightly different prior-period figures.</p>
+    <div class="tablewrap" style="margin-top:8px"><table class="t" id="srcReg"></table></div></div>
+  <div class="card" id="divRegCard" data-srcd="1" style="margin-top:16px"><h3>Dividend register — dividend announcements</h3>
+    <p class="note">One announcement per dividend declaration; each link opens that exact Elm dividend announcement on Tadawul.</p>
+    <div class="tablewrap" style="margin-top:8px"><table class="t" id="divReg"></table></div></div>
+  <div class="disclaimer">The Capital Market Authority and Saudi Exchange take no responsibility for the contents of the underlying disclosures. This dashboard is an analytical aid for internal executive use and does not replace the audited financial statements.</div>
+</section>
+<section class="view" id="v-about"><h2 class="sec">About the author</h2><div id="aboutBody"></div></section>
+</main>
+<div class="mdl" id="updMdl"><div class="box" id="updBox"></div></div>
+<footer>
+<div class="symnote">Official Saudi Riyal symbol <span class="rs">⃁</span> published by the Saudi Central Bank (SAMA), used per its <a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx" target="_blank" rel="noopener">symbol guidelines ↗</a></div>
+<div class="credit"><span class="av">KA</span><div><div class="c1">Developed by <a class="nm" href="https://www.linkedin.com/in/kamran-ahmed-ab81ab17/" target="_blank" rel="noopener"><b>Kamran Ahmed</b></a></div><div class="c2">Senior Principal Consultant — Data &amp; Analytics · Data Architect<a class="ln" href="https://www.linkedin.com/in/kamran-ahmed-ab81ab17/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div></div></div><b>Public-information disclaimer:</b> built only from information publicly available on Saudi Exchange (Tadawul); no confidential or internal data used. · Built from Saudi Exchange public disclosures · generated <span id="gen"></span> · Elm Co. 7203</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script>
+"use strict";
+const D = window.ELM;
+const Q = D.quarterly.filter(r => r.fy >= 2022);
+const QALL = D.quarterly;
+const A = D.annual;
+const X = D.ctx, LQ = X.last.period, TAG = X.ytd.tag, FYD = X.fy_done;
+const LASTQ = D.quarterly[D.quarterly.length - 1];
+const YTDN = D.ytd.find(r => r.fy === X.last.fy && r.q === X.last.q), YTDP = D.ytd.find(r => r.fy === X.last.fy - 1 && r.q === X.last.q);
+const fyRow = fy => D.annual.find(r => r.fy === fy);
+const f2 = n => String(n % 100).padStart(2, "0");
+const MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const tg = x => `<span class="tg">${x}</span>`;
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fm = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const sg = (v, d = 1) => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const cls = v => v == null ? "" : (v >= 0 ? "up" : "dn");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const charts = {};
+
+/* ------------------------------------------------------------------ theme & tabs */
+const TABS = [["summary","Executive summary"],["income","Income statement"],["cost","Margins & costs"],["bs","Balance sheet & cash"],["div","Dividends"],["px","Share price"],["fc","Forecast & scenarios"],["data","Data & methodology"],["about","About the author"]];
+const rendered = {};
+function setTheme(t){ if(t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); try{localStorage.setItem("elm-theme", t||"")}catch(e){} }
+(function(){ let t=""; try{t=localStorage.getItem("elm-theme")||""}catch(e){} if(t) setTheme(t); })();
+$("#themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  setTheme(cur === "dark" ? "light" : "dark");
+  Object.keys(rendered).forEach(k => delete rendered[k]); show(current);
+};
+let current = "summary";
+function buildTabs(){
+  const n = $("#tabs");
+  TABS.forEach(([id, label]) => { const b = document.createElement("button"); b.textContent = label; b.dataset.id = id; b.onclick = () => { location.hash = id; }; n.appendChild(b); });
+}
+function show(id){
+  if(!TABS.find(t => t[0] === id)) id = "summary";
+  current = id;
+  $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + id));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  if(!rendered[id]){ rendered[id] = true; RENDER[id](); applySources(); if(window.I18N){ applyTips(document); I18N.apply(document.body); } }
+  window.scrollTo({top: 0});
+}
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+/* ------------------------------------------------------------------ chart helpers */
+function baseOpts(extra){
+  const ink = css("--muted"), grid = css("--grid");
+  return Object.assign({
+    responsive: true, maintainAspectRatio: false, interaction: {mode: "index", intersect: false},
+    plugins: {legend: {position: "bottom", labels: {color: ink, boxWidth: 12, usePointStyle: true}}, tooltip: {itemSort: (a, b) => b.datasetIndex - a.datasetIndex}},
+    scales: {x: {ticks: {color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 14}, grid: {display: false}}, y: {ticks: {color: ink}, grid: {color: grid}}}
+  }, extra || {});
+}
+
+/* ------------------------------------------------------------------ floating tooltip */
+(function(){
+  const tb = document.createElement("div"); tb.id = "tipbox"; document.body.appendChild(tb);
+  const place = (x, y) => { const w = tb.offsetWidth, h = tb.offsetHeight; let l = x + 16, t = y + 20; if(l + w > innerWidth - 10) l = Math.max(10, x - w - 12); if(t + h > innerHeight - 10) t = Math.max(10, y - h - 14); tb.style.left = l + "px"; tb.style.top = t + "px"; };
+  document.addEventListener("mouseover", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if(!el){ tb.style.display = "none"; return; } tb.textContent = I18N.riyal(el.getAttribute("data-tip")); tb.style.display = "block"; place(e.clientX, e.clientY); });
+  document.addEventListener("mousemove", e => { if(tb.style.display === "block") place(e.clientX, e.clientY); });
+  document.addEventListener("mouseout", e => { if(!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest("[data-tip]"))) tb.style.display = "none"; });
+  document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if(el){ tb.textContent = I18N.riyal(el.getAttribute("data-tip")); tb.style.display = "block"; const r = el.getBoundingClientRect(); place(r.left, r.bottom - 20); } });
+  document.addEventListener("focusout", () => { tb.style.display = "none"; });
+})();
+/* ------------------------------------------------------------------ disclaimer show / hide */
+(function(){
+  const box = document.getElementById("disc"), btn = document.getElementById("discBtn");
+  function set(open){ box.style.display = open ? "" : "none"; btn.classList.toggle("on", open); try{ localStorage.setItem("elm-disc", open ? "1" : "0"); }catch(e){} }
+  let open = true; try{ open = localStorage.getItem("elm-disc") !== "0"; }catch(e){}
+  set(open);
+  btn.onclick = () => set(box.style.display === "none");
+  document.getElementById("discX").onclick = () => set(false);
+})();
+/* ------------------------------------------------------------------ chart styling: palette-aware tooltips, gradient bars */
+function styleChart(cfg){
+  (cfg.data.datasets || []).forEach(ds => { if(ds.label) ds.label = I18N.trCh(ds.label); });
+  const sc0 = (cfg.options && cfg.options.scales) || {}; Object.values(sc0).forEach(x => { if(x && x.title && x.title.text) x.title.text = I18N.trCh(x.title.text); });
+  const tcb = cfg.options && cfg.options.plugins && cfg.options.plugins.tooltip && cfg.options.plugins.tooltip.callbacks;
+  if(tcb && !tcb._r){ tcb._r = 1; ["title", "label", "afterLabel"].forEach(k => { const f = tcb[k]; if(typeof f === "function") tcb[k] = function(){ return I18N.riyalC(f.apply(this, arguments)); }; }); }
+  if(window.I18N && I18N.lang === "ar"){
+    if(cfg.data.labels) cfg.data.labels = cfg.data.labels.map(I18N.trCat);
+    (cfg.data.datasets || []).forEach(ds => { if(ds.label) ds.label = I18N.trCh(ds.label); });
+    const sc = (cfg.options && cfg.options.scales) || {}; Object.values(sc).forEach(x => { if(x && x.title && x.title.text) x.title.text = I18N.trCh(x.title.text); });
+  }
+  const D0 = Chart.defaults; D0.font.family = '"SARSymbol","Segoe UI",system-ui,sans-serif';
+  D0.elements.line.borderWidth = 2.5; D0.elements.point.hoverRadius = 5;
+  const tt = D0.plugins.tooltip; tt.backgroundColor = css("--ink"); tt.titleColor = css("--bg"); tt.bodyColor = css("--bg"); tt.padding = 10; tt.cornerRadius = 8; tt.boxPadding = 4; tt.usePointStyle = true;
+  (cfg.data.datasets || []).forEach(ds => {
+    const t = ds.type || cfg.type;
+    if(t === "bar" && typeof ds.backgroundColor === "string" && /^#[0-9a-f]{6}$/i.test(ds.backgroundColor)){
+      const col = ds.backgroundColor;
+      ds.backgroundColor = ctx => { const a = ctx.chart.chartArea; if(!a) return col; const g = ctx.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, col); g.addColorStop(1, col + "55"); return g; };
+      ds.borderColor = col; ds.borderWidth = {top: 2, right: 0, bottom: 0, left: 0}; ds.borderSkipped = false;
+    }
+  });
+}
+function mk(id, cfg){
+  if(charts[id]) charts[id].destroy();
+  cfg.options = cfg.options || baseOpts();
+  styleChart(cfg);
+  charts[id] = new Chart(document.getElementById(id), cfg);
+  return charts[id];
+}
+function ax(id, title, fmt, opts){ return Object.assign({position: id === "y" ? "left" : "right", title: {display: !!title, text: title, color: css("--muted")}, ticks: {color: css("--muted"), callback: fmt}, grid: {color: id === "y" ? css("--grid") : "transparent", drawOnChartArea: id === "y"}}, opts || {}); }
+const pcTick = v => (v * 100).toFixed(0) + "%";
+const C = () => [css("--c1"), css("--c2"), css("--c3"), css("--c4"), css("--c5"), css("--c6")];
+
+/* ------------------------------------------------------------------ tables */
+function table(el, cols, rows, opt){
+  opt = opt || {};
+  let h = "<thead><tr>" + cols.map(c => `<th>${c.h}</th>`).join("") + "</tr></thead><tbody>";
+  rows.forEach(r => {
+    h += `<tr class="${r._fc ? "fc" : ""}">` + cols.map(c => {
+      const raw = typeof c.v === "function" ? c.v(r) : r[c.k];
+      const txt = c.f ? c.f(raw, r) : raw;
+      const color = c.c ? c.c(raw, r) : "";
+      return `<td class="${color}">${txt == null ? "–" : txt}</td>`;
+    }).join("") + "</tr>";
+  });
+  el.innerHTML = h + "</tbody>";
+}
+const gcol = (k, h, f, cf) => ({h, k, f, c: cf});
+
+/* ------------------------------------------------------------------ header */
+function renderHeader(){
+  const s = D.snapshot, p = D.price_stats;
+  $("#subline").textContent = `${D.company.exchange} · ${D.company.sector} · ISIN ${D.company.isin} · FY ends ${D.company.fiscal_year_end}`;
+  $("#hdrPrice").textContent = fm(s.price, 2);
+  const ch = s.price / s.prev_close - 1;
+  $("#hdrChg").textContent = sg(ch, 2) + " day";
+  $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
+  $("#gen").textContent = D.generated;
+}
+
+/* ================================================================== SUMMARY */
+/* ------------------------------------------------------------------ line icons (24x24, stroke) */
+const ICON = {
+ trend: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+ down: '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+ coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+ wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ percent: '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+ pie: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
+ target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ bank: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+ cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+ line: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+ scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+ gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+ tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/>',
+ activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+ range: '<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>',
+ bars: '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>',
+ calc: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M16 14v4M12 18h.01M8 18h.01"/>',
+ layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+ alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+ clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+ chart: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'
+};
+function icon(n){ return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.chart}</svg>`; }
+const TILE = {
+ "TTM revenue": ["trend", "--c2"], "TTM net profit": ["coins", "--c4"], ytd_rev: ["calendar", "--c5"], ytd_np: ["wallet", "--c4"],
+ q_opm: ["percent", "--c3"], q_np: ["coins", "--c4"], "TTM EPS": ["pie", "--c2"], "ROE (TTM)": ["target", "--c5"],
+ "Equity / leverage": ["bank", "--c1"], cf_ytd: ["cash", "--c2"], "Share price": ["line", "--c3"], "P/E (TTM) · Market cap": ["scale", "--c4"],
+ dps_last: ["gift", "--c3"], dps_cagr: ["trend", "--c2"], "Latest declaration": ["calendar", "--c5"], "TTM dividends (record date)": ["coins", "--c4"],
+ cash_ret: ["cash", "--c2"], "Dividends since listing": ["gift", "--c3"],
+ "Last close": ["tag", "--c3"], "YTD": ["calendar", "--c5"], "52-week range": ["range", "--c4"], "Max drawdown (since listing)": ["down", "--c3"],
+ "Since listing": ["flag", "--c2"], "P/E (TTM) · P/B": ["scale", "--c4"], "Avg. daily turnover (YTD)": ["activity", "--c2"],
+ fc_np0: ["coins", "--c4"], fc_rev1: ["trend", "--c2"], fc_np1: ["wallet", "--c4"], fc_eps1: ["pie", "--c5"],
+ "Implied 12M price": ["tag", "--c3"], fc_pe1: ["calc", "--c4"],
+ inv_rev: ["trend", "--c4"], inv_np: ["coins", "--c2"], inv_fpe: ["calc", "--c3"], "P/E vs own history": ["scale", "--c5"], "TTM dividend yield": ["gift", "--c3"], "Price vs 200-day avg": ["line", "--c1"]
+};
+const INS_ICON = {
+ "Growth": ["trend", "--c2"], "Profitability": ["percent", "--c3"], "Earnings quality": ["alert", "--c3"], "Cost": ["receipt", "--c5"], "Mix": ["layers", "--c4"],
+ "Balance sheet": ["bank", "--c1"], "Cash": ["cash", "--c2"], "Dividends": ["gift", "--c3"], "Stock": ["line", "--c5"], "Seasonality": ["calendar", "--c4"]
+};
+
+/* ------------------------------------------------------------------ source links (Saudi Exchange / Tadawul) — every link is Elm-specific */
+const TD_BASE = "https://www.saudiexchange.sa/wps/portal/saudiexchange/";
+const PROFILE_URL = "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/company-profile-main/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziTR3NDIw8LAz83d2MXA0C3SydAl1c3Q0NvE30I4EKzBEKDMKcTQzMDPxN3H19LAzdTU31w8syU8v1wwkpK8hOMgUA-oskdg!!/?companySymbol=7203";
+const annUrl = (id, ar) => TD_BASE + "newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=" + id + "&anCat=1&cs=7203&locale=" + (ar ? "ar" : "en");
+/* results announcements (Q4 = full year less nine months, so it points to the annual release) */
+const ANN_Q = D.sources.ann_q, ANN_FY = D.sources.ann_fy, DIV_ANN = D.sources.div_ann, SRC_REG = D.sources.reg;
+function srcHref(s){
+  const ar = window.I18N && I18N.lang === "ar";
+  if(s === "model" || s === "reg" || s === "regdiv") return "#data";
+  if(s === "profile") return PROFILE_URL + (ar ? "&locale=ar" : "");
+  if(s.startsWith("annar:")) return annUrl(s.slice(6), true);
+  if(s.startsWith("ann:")) return annUrl(s.slice(4), ar);
+  if(s.startsWith("divar:")) return annUrl(DIV_ANN[s.slice(6)], true);
+  if(s.startsWith("div:")) return annUrl(DIV_ANN[s.slice(4)], ar);
+  return "#";
+}
+const INTERNAL = {model: "methCard", reg: "srcRegCard", regdiv: "divRegCard"};
+const lnk = (text, kind) => `<a class="src inl" data-s="${kind}" target="_blank" rel="noopener">${text}</a>`;
+const qAnn = p => "ann:" + (ANN_Q[p] || 98842);
+/* a source box = a short list of exact links; "kind|label" */
+const annQ = p => ANN_Q[p] ? `ann:${ANN_Q[p]}|${p}` : null;
+const annFY = fy => ANN_FY[fy] ? `ann:${ANN_FY[fy]}|FY${f2(fy)}` : null;
+const nz2 = a => a.filter(Boolean);
+const Q4S = nz2(D.quarterly.slice(-4).map(r => annQ(r.period)));
+const divL = n => D.div.slice(-n).map(d => `div:${d.announced}|${d.announced}`);
+const divFY = fy => D.div.filter(d => d.fy === fy).map(d => `div:${d.announced}|${d.announced}`);
+const PRO = ["profile|Elm profile"], MET = ["model|Method"], LQA = nz2([annQ(LQ)]);
+const TILE_SRC = {
+ "TTM revenue": Q4S, "TTM net profit": Q4S, ytd_rev: LQA, ytd_np: LQA, q_opm: LQA, q_np: LQA,
+ "TTM EPS": Q4S, "ROE (TTM)": Q4S.concat(nz2([annQ(X.year_ago_period)])), "Equity / leverage": LQA.concat(PRO), cf_ytd: PRO, "Share price": PRO, "P/E (TTM) · Market cap": PRO,
+ dps_last: divFY(FYD), dps_cagr: divFY(X.cagr_from).concat(divFY(FYD)), "Latest declaration": divL(2), "TTM dividends (record date)": divL(2), cash_ret: divFY(FYD), "Dividends since listing": ["regdiv|Dividend register"],
+ "Last close": PRO, "YTD": PRO, "52-week range": PRO, "Max drawdown (since listing)": MET, "Since listing": MET, "P/E (TTM) · P/B": PRO, "Avg. daily turnover (YTD)": MET,
+ fc_np0: MET, fc_rev1: MET, fc_np1: MET, fc_eps1: MET, "Implied 12M price": MET, fc_pe1: MET,
+ inv_rev: nz2([annFY(X.first_fy), annFY(FYD)]), inv_np: nz2([annFY(X.first_fy), annFY(FYD)]), inv_fpe: MET, "P/E vs own history": MET, "TTM dividend yield": divL(2), "Price vs 200-day avg": MET
+};
+const INS_SRC = {
+ "Growth": nz2(D.quarterly.slice(-3).map(r => annQ(r.period))), "Profitability": LQA, "Earnings quality": LQA.concat(nz2([annQ(X.prev_period)])),
+ "Cost": nz2([annQ(X.prev_period), annQ(LQ)]), "Mix": nz2([annQ(LQ)]), "Balance sheet": nz2([annFY(FYD), annQ(LQ)]).concat(PRO),
+ "Cash": PRO, "Dividends": divL(3), "Stock": PRO.concat(MET), "Seasonality": nz2([annFY(FYD - 2), annFY(FYD - 1), annFY(FYD)])
+};
+const CARD_SRC = {summary: ["reg|Source register"], income: ["reg|Source register"], cost: ["reg|Source register"], bs: ["reg|Source register", "profile|Elm profile"],
+  div: ["regdiv|Dividend register"], px: ["profile|Elm profile", "model|Method"], fc: ["model|Method"]};
+const SEC_LINE = {summary: ["profile|Elm profile", "reg|Source register", "regdiv|Dividend register"], income: ["reg|Source register", "profile|Elm profile"], cost: ["reg|Source register"],
+  bs: ["profile|Elm profile", "reg|Source register"], div: ["regdiv|Dividend register", "profile|Elm profile"], px: ["profile|Elm profile", "model|Method"], fc: ["reg|Source register", "model|Method"]};
+function srcBox(list, cls){
+  if(!list || !list.length) return "";
+  const links = list.map(x => { const i = x.indexOf("|"); const k = x.slice(0, i), t = x.slice(i + 1); return `<a data-s="${k}"${INTERNAL[k] ? "" : ' target="_blank" rel="noopener"'}>${t}</a>`; }).join("");
+  if(list.length > 2 && !/chartsrc/.test(cls || "")){
+    const ar = window.I18N && I18N.lang === "ar", n = list.length;
+    return `<div class="sbox ${cls || ""}"><span class="sl">Source:</span><button type="button" class="sm" aria-haspopup="true">${ar ? n + " مصادر" : n + " sources"} ▾</button><span class="spd" hidden>${links}</span></div>`;
+  }
+  return `<div class="sbox ${cls || ""}"><span class="sl">Source:</span>` + links + "</div>";
+}
+function refreshLinks(root){
+  (root || document).querySelectorAll("a[data-s]").forEach(a => {
+    const k = a.dataset.s; a.setAttribute("href", srcHref(k));
+    a.setAttribute("title", INTERNAL[k] ? "Open the source register and methodology in this dashboard" : (k === "profile" ? "Open Elm's company page on the Saudi Exchange (Tadawul) in a new tab" : "Open this exact Elm announcement on the Saudi Exchange (Tadawul) in a new tab"));
+  });
+}
+function applySources(){
+  Object.keys(SEC_LINE).forEach(sec => {
+    const el = document.getElementById("v-" + sec); if(!el) return;
+    let line = el.querySelector(":scope > .srcline");
+    if(!line){
+      line = document.createElement("div"); line.className = "srcline";
+      line.innerHTML = "<span class='sl'>Sources:</span>" + SEC_LINE[sec].map(x => { const i = x.indexOf("|"); const k = x.slice(0, i); return `<a class="src pill-l" data-s="${k}"${INTERNAL[k] ? "" : ' target="_blank" rel="noopener"'}>${x.slice(i + 1)}</a>`; }).join("") +
+        "<span class='sn'>" + (sec === "px" ? "Daily prices: Tadawul > Historical Reports (select Main Market > Elm 7203)." : "Each link opens the exact Elm announcement or Elm's own page on Tadawul.") + "</span>";
+      const lede = el.querySelector(":scope > p.lede") || el.querySelector(":scope > h2.sec");
+      (lede || el.firstElementChild).insertAdjacentElement("afterend", line);
+    }
+    el.querySelectorAll(".card").forEach(c => {
+      if(c.classList.contains("kpi") || c.classList.contains("ctrlcol") || c.dataset.srcd) return;
+      if(!c.querySelector("canvas") && !c.querySelector(".tablewrap")) return;
+      c.dataset.srcd = "1"; c.insertAdjacentHTML("beforeend", srcBox(CARD_SRC[sec], "chartsrc"));
+    });
+  });
+  refreshLinks(document);
+}
+function renderRegister(){
+  const box = document.getElementById("srcReg"); if(box){
+    const rows = SRC_REG.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[3] === "A" ? "Annual results" : "Interim results"}</td><td><a class="src inl" data-s="ann:${r[2]}" target="_blank" rel="noopener">Open ↗</a></td><td><a class="src inl" data-s="annar:${r[2]}" target="_blank" rel="noopener">فتح ↗</a></td></tr>`).join("");
+    box.innerHTML = `<thead><tr><th>Period</th><th>Release date</th><th>Basis</th><th>Tadawul announcement</th><th>Arabic version</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+  const dbox = document.getElementById("divReg"); if(dbox){
+    const rows = D.div.map(d => `<tr><td>${d.announced}</td><td>${d.eligibility}</td><td>${d.distribution}</td><td>${d.dps.toFixed(2)}</td><td>FY${d.fy}</td><td>${d.type}</td><td><a class="src inl" data-s="div:${d.announced}" target="_blank" rel="noopener">Open ↗</a></td><td><a class="src inl" data-s="divar:${d.announced}" target="_blank" rel="noopener">فتح ↗</a></td></tr>`).join("");
+    dbox.innerHTML = `<thead><tr><th>Announced</th><th>Record date</th><th>Payment date</th><th>DPS (SAR)</th><th>For FY</th><th>Type</th><th>Tadawul announcement</th><th>Arabic version</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+  refreshLinks(document);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[data-s]"); if(!a || !INTERNAL[a.dataset.s]) return;
+  e.preventDefault(); const id = INTERNAL[a.dataset.s];
+  location.hash = "data"; setTimeout(() => { const t = document.getElementById(id); if(t) t.scrollIntoView({behavior: "smooth", block: "start"}); }, 350);
+});
+
+function renderLedes(){
+  const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  const endM = +X.last.end.slice(5, 7), words = ["three months", "six months", "nine months", "twelve months"][X.last.q - 1];
+  const endTxt = `${+X.last.end.slice(8)} ${MONS[endM - 1]} ${X.last.end.slice(0, 4)}`;
+  set("ledeSummary", `<b>Performance through Q${X.last.q} ${X.last.fy} (${words} to ${endTxt})</b>, market snapshot as of the latest close. Amounts in SAR millions unless stated. TTM = trailing twelve months.`);
+  const firstEb = D.annual.find(r => r.ebitda != null), firstEbQ = D.quarterly.find(r => r.ebitda != null);
+  set("ledeCost", `Operating expenses are derived as gross profit minus operating profit. EBITDA is as disclosed by Elm (available from FY${firstEb ? firstEb.fy : ""} annually and Q${firstEbQ ? firstEbQ.q : ""} ${firstEbQ ? firstEbQ.fy : ""} quarterly).`);
+  set("ledeIncome", `Every quarter from Q${Q[0].q} ${Q[0].fy} to Q${X.last.q} ${X.last.fy} and fiscal years ${A[0].fy}–${A[A.length - 1].fy}. Q4 is derived as full-year less nine months. Comparatives use the latest restated figures.`);
+  const ld = D.ctx.listing_date, ldt = new Date(ld);
+  set("ledeDiv", `All ${D.div.length} cash-dividend declarations since listing (${MONS[ldt.getMonth()]} ${ldt.getFullYear()}). DPS in SAR per share. Fiscal-year DPS = interim + final attributable to that year.`);
+  set("ledePx", `Daily history since listing (${ldt.getDate()} ${MONS[ldt.getMonth()]} ${ldt.getFullYear()}), ${fm(D.ctx.n_days)} trading days, prices adjusted for corporate actions by the exchange. Valuation multiples use trailing-twelve-month figures known at each date (results release dates) and 80m issued shares.`);
+  set("noteAnn", `SAR m · FY${A[0].fy}–FY${A[A.length - 1].fy}`);
+  set("noteSeek", `What revenue growth is required for a target FY${X.fyE[1]}E net profit?`);
+  const sh = $("#sensT"); if(sh && !sh.dataset.i){ sh.dataset.i = 1; }
+  const p = D.pulled ? new Date(D.pulled) : null;
+  set("srcLine", `Saudi Exchange (Tadawul) — company profile, issuer results announcements, dividends calendar and historical prices for symbol 7203, retrieved ${p ? p.toISOString().slice(0, 10) : "—"}.`);
+  set("restLine", `Elm re-presents some comparatives (for example gross profit) in later releases; figures here follow the latest comparatives.`);
+  set("sharesLine", `as reported (≈${Math.round(X.shares)}m weighted shares); valuation multiples use 80m issued shares (matches the exchange's P/E).`);
+}
+
+function kpi(l, v, d, id){ const key = id || l; const t = TILE[key] || ["chart", "--c2"]; return `<div class="card kpi" data-k="${key}" style="--ic:var(${t[1]})"><div class="top"><span class="chip">${icon(t[0])}</span><span class="l">${l}</span></div><div class="v">${v}</div><div class="d">${d || ""}</div>${srcBox(TILE_SRC[key], "tsrc")}<div class="wm">${icon(t[0])}</div></div>`; }
+function pill(v, d = 1, goodUp = true){ if(v == null) return ""; const pos = goodUp ? v >= 0 : v <= 0; return `<span class="pill ${pos ? "pos" : "neg"}">${sg(v, d)}</span>`; }
+RENDER_summary = function(){
+  setTimeout(setupIns, 0);
+  const t = LASTQ, p = D.price_stats, s = D.snapshot, fyd = fyRow(FYD);
+  const bsN = D.bs[D.bs.length - 1], lev = bsN.liab / bsN.equity;
+  const cfN = D.cf_ytd.find(c => c.period === LQ) || (X.last.q === 4 ? D.cf_annual.find(c => c.fy === X.last.fy) : null);
+  const cfP = D.cf_ytd.find(c => c.period === X.year_ago_period) || (X.last.q === 4 ? D.cf_annual.find(c => c.fy === X.last.fy - 1) : null);
+  const pe = s.market_cap_m / t.ttm_np;
+  const ttmDiv = D.div.filter(d => d.eligibility > X.ttm_from && d.eligibility <= X.asof).reduce((a, d) => a + d.dps, 0);
+  const k = [
+    kpi("TTM revenue", "SAR " + fm(t.ttm_rev / 1000, 2) + "bn", pill(t.ttm_rev_yoy) + "vs prior TTM"),
+    kpi("TTM net profit", "SAR " + fm(t.ttm_np / 1000, 2) + "bn", pill(t.ttm_np_yoy) + "vs prior TTM"),
+    kpi(TAG + " revenue", "SAR " + fm(YTDN.rev / 1000, 2) + "bn", pill(YTDN.yoy_rev) + "YoY", "ytd_rev"),
+    kpi(TAG + " net profit", "SAR " + fm(YTDN.np / 1000, 2) + "bn", pill(YTDN.yoy_np) + "YoY", "ytd_np"),
+    kpi(LQ + " operating margin", pc(t.opm), `Gross ${pc(t.gm)} · Net ${pc(t.npm)}`, "q_opm"),
+    kpi(LQ + " net profit", "SAR " + fm(t.np) + "m", pill(t.yoy_np) + "YoY " + pill(t.qoq_np) + "QoQ", "q_np"),
+    kpi("TTM EPS", "SAR " + fm(t.ttm_eps, 2), fyd ? `FY${f2(FYD)}: SAR ${fm(fyd.eps, 2)}` : ""),
+    kpi("ROE (TTM)", pc(t.roe_ttm), "avg. equity basis"),
+    kpi("Equity / leverage", "SAR " + fm(bsN.equity / 1000, 2) + "bn", `Liabilities ÷ equity ${lev.toFixed(2)}x`),
+    cfN ? kpi("Operating cash flow " + TAG, "SAR " + fm(cfN.cfo / 1000, 2) + "bn", (cfP ? pill(cfN.cfo / cfP.cfo - 1) + "YoY · " : "") + Math.round(cfN.cfo / YTDN.np * 100) + "% of NP", "cf_ytd") : "",
+    kpi("Share price", "SAR " + fm(p.last, 0), `<span class="pill ${p.ytd >= 0 ? "pos" : "neg"}">${sg(p.ytd)} YTD</span>${sg(p.pct_below_hi)} vs ${52}w high`),
+    kpi("P/E (TTM) · Market cap", pe.toFixed(1) + "x", "SAR " + fm(s.market_cap_m / 1000, 1) + "bn · yield " + pc(ttmDiv / p.last, 2))
+  ];
+  $("#kpis").innerHTML = k.join("");
+  const lab = Q.map(r => r.period);
+  mk("cRevQ", {data: {labels: lab, datasets: [
+    {type: "bar", label: "Revenue (SAR m)", data: Q.map(r => r.rev), backgroundColor: css("--c1"), borderRadius: 3, order: 2},
+    {type: "line", label: "YoY growth", data: Q.map(r => r.yoy_rev), yAxisID: "y1", borderColor: css("--c3"), backgroundColor: css("--c3"), tension: .3, pointRadius: 3, order: 1}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: ${fm(c.raw)}`}}}})});
+  mk("cNpQ", {data: {labels: lab, datasets: [
+    {type: "bar", label: "Net profit (SAR m)", data: Q.map(r => r.np), backgroundColor: css("--c2"), borderRadius: 3, order: 2},
+    {type: "line", label: "Net margin", data: Q.map(r => r.npm), yAxisID: "y1", borderColor: css("--c4"), backgroundColor: css("--c4"), tension: .3, pointRadius: 3, order: 1}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: ${fm(c.raw)}`}}}})});
+  mk("cAnn", {type: "bar", data: {labels: A.map(r => "FY" + r.fy), datasets: [
+    {label: "Revenue", data: A.map(r => r.rev), backgroundColor: css("--c1"), borderRadius: 3},
+    {label: "EBITDA", data: A.map(r => r.ebitda), backgroundColor: css("--c3"), borderRadius: 3},
+    {label: "Net profit", data: A.map(r => r.np), backgroundColor: css("--c2"), borderRadius: 3}]}, options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+  const T = Q.filter(r => r.ttm_np);
+  mk("cTtm", {data: {labels: T.map(r => r.period), datasets: [
+    {type: "bar", label: "TTM net profit (SAR m)", data: T.map(r => r.ttm_np), backgroundColor: css("--c1"), borderRadius: 3},
+    {type: "line", label: "TTM EPS (SAR)", data: T.map(r => r.ttm_eps), yAxisID: "y1", borderColor: css("--c3"), backgroundColor: css("--c3"), tension: .3, pointRadius: 2}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", v => v.toFixed(0))}})});
+  drawInsights();
+};
+function insTxt(i){ const ar = window.I18N && I18N.lang === "ar"; return {h: ar && i.headline_ar ? i.headline_ar : i.headline, d: ar && i.detail_ar ? i.detail_ar : i.detail}; }
+function drawInsights(){
+  $("#insights").innerHTML = D.insights.map(i => { const x = insTxt(i); return `<div class="ins ${i.tone}" style="--ic:var(${(INS_ICON[i.area] || ["chart", "--c2"])[1]})"><div class="top"><div class="chip">${icon((INS_ICON[i.area] || ["chart"])[0])}</div><div class="a">${i.area} · ${i.tone === "pos" ? "Positive" : i.tone === "watch" ? "Watch" : "Risk"}</div></div><h4>${x.h}</h4><p>${x.d}</p>${srcBox(INS_SRC[i.area], "tsrc")}</div>`; }).join("");
+}
+
+/* ================================================================== INCOME */
+let isMode = "Q";
+RENDER_income = function(){
+  $$("#isMode button").forEach(b => b.onclick = () => { isMode = b.dataset.m; $$("#isMode button").forEach(x => x.classList.toggle("on", x === b)); drawIs(); });
+  $("#isMetric").onchange = drawIs;
+  const sel = $("#ytdSel");
+  sel.innerHTML = [3, 2, 1].map(q => `<option value="${q}">${q === 1 ? "Q1" : "Q1–Q" + q} (${["", "3M", "6M", "9M"][q]})</option>`).join("");
+  sel.onchange = drawYtd;
+  drawIs(); drawYtd();
+  const c = Q.filter(r => r.qoq_rev != null);
+  mk("cQoq", {type: "bar", data: {labels: c.map(r => r.period), datasets: [
+    {label: "Revenue QoQ", data: c.map(r => r.qoq_rev), backgroundColor: css("--c1"), borderRadius: 3},
+    {label: "Net profit QoQ", data: c.map(r => r.qoq_np), backgroundColor: css("--c2"), borderRadius: 3}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pc(c.raw)}`}}}})});
+  table($("#ytdTable"), [
+    gcol("label", "Period", (v, r) => lnk(v, qAnn("Q" + r.q + "-" + String(r.fy).slice(2)))), gcol("rev", "Revenue", v => fm(v)), gcol("yoy_rev", "YoY", sg, cls), gcol("gp", "Gross profit", v => fm(v)), gcol("yoy_gp", "YoY", sg, cls),
+    gcol("op", "Op. profit", v => fm(v)), gcol("yoy_op", "YoY", sg, cls), gcol("np", "Net profit", v => fm(v)), gcol("yoy_np", "YoY", sg, cls),
+    gcol("gm", "Gross %", pc), gcol("opm", "Op. %", pc), gcol("npm", "Net %", pc)], D.ytd.filter(r => r.fy >= 2022));
+};
+function drawIs(){
+  const isA = isMode === "A";
+  const rows = isA ? A : Q;
+  const lab = rows.map(r => isA ? "FY" + r.fy : r.period);
+  $("#isT1").textContent = (isA ? "Annual" : "Quarterly") + " revenue, gross, operating & net profit";
+  mk("cIs1", {type: "bar", data: {labels: lab, datasets: [
+    {label: "Revenue", data: rows.map(r => r.rev), backgroundColor: css("--c1"), borderRadius: 2},
+    {label: "Gross profit", data: rows.map(r => r.gp), backgroundColor: css("--c2"), borderRadius: 2},
+    {label: "Operating profit", data: rows.map(r => r.op), backgroundColor: css("--c3"), borderRadius: 2},
+    {label: "Net profit", data: rows.map(r => r.np), backgroundColor: css("--c4"), borderRadius: 2}]}, options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+  const g = rows.filter(r => r.yoy_rev != null);
+  mk("cIs2", {type: "line", data: {labels: g.map(r => isA ? "FY" + r.fy : r.period), datasets: [
+    {label: "Revenue", data: g.map(r => r.yoy_rev), borderColor: css("--c1"), backgroundColor: css("--c1"), tension: .25},
+    {label: "Gross profit", data: g.map(r => r.yoy_gp), borderColor: css("--c2"), backgroundColor: css("--c2"), tension: .25},
+    {label: "Operating profit", data: g.map(r => r.yoy_op), borderColor: css("--c3"), backgroundColor: css("--c3"), tension: .25},
+    {label: "Net profit", data: g.map(r => r.yoy_np), borderColor: css("--c4"), backgroundColor: css("--c4"), tension: .25},
+    {label: "EPS", data: g.map(r => r.yoy_eps), borderColor: css("--c5"), backgroundColor: css("--c5"), tension: .25, borderDash: [5, 4]}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pc(c.raw)}`}}}})});
+  $("#isTblTitle").textContent = (isA ? "Annual" : "Quarterly") + " income statement (SAR m)";
+  const cols = isA ? [gcol("fy", "FY", v => lnk("FY" + v, "ann:" + (ANN_FY[v] || 93344)))] : [gcol("period", "Period", v => lnk(v, qAnn(v)))];
+  cols.push(gcol("rev", "Revenue", v => fm(v)), gcol("yoy_rev", "YoY", sg, cls));
+  if(!isA) cols.push(gcol("qoq_rev", "QoQ", sg, cls));
+  cols.push(gcol("gp", "Gross profit", v => fm(v)), gcol("gm", "GM", pc), gcol("opex", "Opex", v => fm(v)), gcol("op", "Op. profit", v => fm(v)), gcol("opm", "OPM", pc),
+    gcol("ebitda", "EBITDA", v => fm(v)), gcol("np", "Net profit", v => fm(v)), gcol("npm", "NPM", pc), gcol("yoy_np", "NP YoY", sg, cls), gcol("eps", "EPS (SAR)", v => fm(v, 2)), gcol("equity", "Equity", v => fm(v)));
+  table($("#isTable"), cols, rows);
+}
+function drawYtd(){
+  const q = +$("#ytdSel").value;
+  const rows = D.ytd.filter(r => r.q === q && r.fy >= 2022);
+  mk("cYtd", {type: "bar", data: {labels: rows.map(r => "FY" + r.fy), datasets: [
+    {label: "Revenue", data: rows.map(r => r.rev), backgroundColor: css("--c1"), borderRadius: 3},
+    {label: "Gross profit", data: rows.map(r => r.gp), backgroundColor: css("--c2"), borderRadius: 3},
+    {label: "Net profit", data: rows.map(r => r.np), backgroundColor: css("--c4"), borderRadius: 3}]}, options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+}
+
+/* ================================================================== COST */
+RENDER_cost = function(){
+  const lab = Q.map(r => r.period);
+  const line = (l, k, c) => ({label: l, data: Q.map(r => r[k]), borderColor: css(c), backgroundColor: css(c), tension: .25, pointRadius: 2, spanGaps: true});
+  mk("cMargins", {type: "line", data: {labels: lab, datasets: [line("Gross margin", "gm", "--c1"), line("EBITDA margin", "ebitda_m", "--c5"), line("Operating margin", "opm", "--c3"), line("Net margin", "npm", "--c2")]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pc(c.raw)}`}}}})});
+  mk("cOpex", {data: {labels: lab, datasets: [
+    {type: "bar", label: "Gross profit", data: Q.map(r => r.gp), backgroundColor: css("--c2"), borderRadius: 2, order: 3},
+    {type: "bar", label: "Operating expenses", data: Q.map(r => r.opex), backgroundColor: css("--c4"), borderRadius: 2, order: 2},
+    {type: "line", label: "Opex % revenue", data: Q.map(r => r.opex_pct), yAxisID: "y1", borderColor: css("--c3"), backgroundColor: css("--c3"), tension: .25, pointRadius: 2, order: 1}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: ${fm(c.raw)}`}}}})});
+  const yrs = [...new Set(Q.map(r => r.fy))], cc = C();
+  mk("cSeas", {type: "line", data: {labels: ["Q1", "Q2", "Q3", "Q4"], datasets: yrs.map((y, i) => ({label: "FY" + y, data: [1, 2, 3, 4].map(q => (Q.find(r => r.fy === y && r.q === q) || {}).gm ?? null), borderColor: cc[i % 6], backgroundColor: cc[i % 6], tension: .2, spanGaps: false}))},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pc(c.raw)}`}}}})});
+  const S = D.segments.slice().reverse().filter(s => s.date);
+  const sdate = s => s.title.replace(/^.*?(period|year)( ended| ending on| ending)?\s*/i, "").replace(/[()]/g, "").slice(0, 22);
+  mk("cSeg", {type: "bar", data: {labels: S.map(s => { const m = s.title.match(/(\d\d)[-\/](\d\d)[-\/](\d{4})/); return m ? `${m[3]}-${m[2]}` : s.date; }), datasets: [
+    {label: "Digital Business", data: S.map(s => s["Digital Business"]), backgroundColor: css("--c2"), borderRadius: 2},
+    {label: "Business Process Outsourcing", data: S.map(s => s["Business Process Outsourcing"]), backgroundColor: css("--c3"), borderRadius: 2},
+    {label: "Professional Services", data: S.map(s => s["Professional Services"]), backgroundColor: css("--c5"), borderRadius: 2}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => v + "%")}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${c.raw}%`}}}})});
+  table($("#costTable"), [gcol("period", "Period", v => lnk(v, qAnn(v))), gcol("rev", "Revenue", v => fm(v)), gcol("gp", "Gross profit", v => fm(v)), gcol("gm", "Gross %", pc), gcol("opex", "Opex", v => fm(v)), gcol("opex_pct", "Opex %", pc),
+    gcol("op", "Op. profit", v => fm(v)), gcol("opm", "Op. %", pc), gcol("ebitda", "EBITDA", v => fm(v)), gcol("ebitda_m", "EBITDA %", pc), gcol("pbt", "Pre-zakat profit", v => fm(v, 1)), gcol("zakat", "Zakat/tax", v => fm(v, 1)), gcol("npm", "Net %", pc)], Q);
+};
+
+/* ================================================================== BALANCE SHEET */
+RENDER_bs = function(){
+  const B = D.bs;
+  mk("cBs", {type: "bar", data: {labels: B.map(r => r.period), datasets: [
+    {label: "Total assets", data: B.map(r => r.assets), backgroundColor: css("--c6"), borderRadius: 2},
+    {label: "Total liabilities", data: B.map(r => r.liab), backgroundColor: css("--c4"), borderRadius: 2},
+    {label: "Shareholders' equity", data: B.map(r => r.equity), backgroundColor: css("--c2"), borderRadius: 2}]}, options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+  const Ra = A.filter(r => r.roe != null);
+  mk("cLev", {data: {labels: B.map(r => r.period), datasets: [
+    {type: "bar", label: "Liabilities ÷ equity (x)", data: B.map(r => r.liab / r.equity), backgroundColor: css("--c1"), borderRadius: 2}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => v.toFixed(1) + "x")}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${c.raw.toFixed(2)}x`}}}})});
+  // add ROE/ROA as separate small chart overlay via annotation-free approach: append second dataset on the same labels using nulls
+  const roeMap = {}; Ra.forEach(r => { roeMap["FY-" + r.fy] = r; });
+  charts["cLev"].data.datasets.push(
+    {type: "line", label: I18N.trCh("ROE (annual)"), yAxisID: "y1", data: B.map(r => roeMap[r.period] ? roeMap[r.period].roe : null), borderColor: css("--c3"), backgroundColor: css("--c3"), spanGaps: true, pointRadius: 4},
+    {type: "line", label: I18N.trCh("ROA (annual)"), yAxisID: "y1", data: B.map(r => roeMap[r.period] ? roeMap[r.period].roa : null), borderColor: css("--c5"), backgroundColor: css("--c5"), spanGaps: true, pointRadius: 4});
+  charts["cLev"].options.scales.y1 = ax("y1", "", pcTick);
+  charts["cLev"].update();
+  const CF = D.cf_annual;
+  mk("cCf", {type: "bar", data: {labels: CF.map(r => "FY" + r.fy), datasets: [
+    {label: "Operating", data: CF.map(r => r.cfo), backgroundColor: css("--c2"), borderRadius: 2},
+    {label: "Investing", data: CF.map(r => r.cfi), backgroundColor: css("--c4"), borderRadius: 2},
+    {label: "Financing", data: CF.map(r => r.cff), backgroundColor: css("--c3"), borderRadius: 2}]}, options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+  const AN = A;
+  mk("cCash", {data: {labels: AN.map(r => "FY" + r.fy), datasets: [
+    {type: "bar", label: "Closing cash (SAR m)", data: AN.map(r => r.cash_end), backgroundColor: css("--c1"), borderRadius: 2},
+    {type: "line", label: "CFO ÷ net profit", data: AN.map(r => r.cfo != null ? r.cfo / r.np : null), yAxisID: "y1", borderColor: css("--c3"), backgroundColor: css("--c3"), pointRadius: 4}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw, 0)}` : `${c.dataset.label}: ${fm(c.raw)}`}}}})});
+  table($("#bsTable"), [gcol("period", "Period", v => /^Q/.test(v) ? lnk(v, qAnn(v)) : lnk(v, "profile")), gcol("date", "Date"), gcol("assets", "Total assets", v => fm(v)), gcol("liab", "Total liabilities", v => fm(v)), gcol("equity", "Equity", v => fm(v)),
+    {h: "Liabilities ÷ equity", v: r => r.liab / r.equity, f: v => v.toFixed(2) + "x"}, {h: "Equity ratio", v: r => r.equity / r.assets, f: pc}], B);
+  const cf = CF.map(r => ({period: "FY" + r.fy, basis: "Full year", cfo: r.cfo, cfi: r.cfi, cff: r.cff, end: r.end})).concat(D.cf_ytd.map(r => ({period: r.period, basis: "YTD", cfo: r.cfo, cfi: r.cfi, cff: r.cff, end: r.end})));
+  table($("#cfTable"), [gcol("period", "Period", v => /^Q/.test(v) ? lnk(v, qAnn(v)) : lnk(v, "profile")), gcol("basis", "Basis"), gcol("cfo", "Operating", v => fm(v, 1), cls), gcol("cfi", "Investing", v => fm(v, 1), cls), gcol("cff", "Financing", v => fm(v, 1), cls), gcol("end", "Closing cash", v => fm(v, 1))], cf);
+};
+
+/* ================================================================== DIVIDENDS */
+RENDER_div = function(){
+  const dv = D.div, fyd = fyRow(FYD), fy0 = fyRow(X.cagr_from);
+  const ttm = dv.filter(d => d.eligibility > X.ttm_from && d.eligibility <= X.asof).reduce((a, d) => a + d.dps, 0);
+  const ld = dv[dv.length - 1], prevSame = dv.slice(0, -1).reverse().find(d => d.type === ld.type);
+  const n = FYD - X.cagr_from, cg = fyd && fy0 && n > 0 ? Math.pow(fyd.dps / fy0.dps, 1 / n) - 1 : null;
+  $("#divKpis").innerHTML = [
+    fyd ? kpi(`FY${f2(FYD)} DPS`, "SAR " + fm(fyd.dps, 2), pc(fyd.payout) + " payout of EPS", "dps_last") : "",
+    cg != null ? kpi(`DPS CAGR FY${f2(X.cagr_from)}–FY${f2(FYD)}`, pc(cg), `SAR ${fy0.dps.toFixed(2)} → ${fyd.dps.toFixed(2)}`, "dps_cagr") : "",
+    kpi("Latest declaration", "SAR " + ld.dps.toFixed(2), `${ld.type} ${tg("FY" + f2(ld.fy))} · ` + (prevSame ? pill(ld.dps / prevSame.dps - 1) + "vs previous " + ld.type.toLowerCase() : "")),
+    kpi("TTM dividends (record date)", "SAR " + fm(ttm, 2), "yield " + pc(ttm / D.price_stats.last, 2) + " at SAR " + fm(D.price_stats.last)),
+    fyd ? kpi(`Cash returned FY${f2(FYD)}`, "≈ SAR " + fm(fyd.dps * X.shares / 1000, 2) + "bn", `DPS × ~${Math.round(X.shares)}m shares`, "cash_ret") : "",
+    kpi("Dividends since listing", "SAR " + fm(dv.reduce((a, d) => a + d.dps, 0), 2) + "/sh", `${dv.length} declarations, all paid by account transfer`)
+  ].join("");
+  const d2 = dv.slice().sort((a, b) => a.announced.localeCompare(b.announced));
+  mk("cDiv1", {type: "bar", data: {labels: d2.map(d => d.announced.slice(0, 7) + " " + d.type[0]), datasets: [{label: "DPS (SAR)", data: d2.map(d => d.dps), backgroundColor: d2.map(d => d.type === "Final" ? css("--c1") : css("--c2")), borderRadius: 3}]},
+    options: baseOpts({plugins: {legend: {display: false}, tooltip: {callbacks: {title: c => d2[c[0].dataIndex].announced + " · " + I18N.T(d2[c[0].dataIndex].type) + " (" + I18N.T("FY" + d2[c[0].dataIndex].fy) + ")", label: c => "SAR " + c.raw.toFixed(2)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "SAR / share", v => v.toFixed(1))}})});
+  const AA = A.filter(r => r.dps != null && r.fy >= 2022);
+  mk("cDiv2", {data: {labels: AA.map(r => "FY" + r.fy), datasets: [
+    {type: "bar", label: "EPS", data: AA.map(r => r.eps), backgroundColor: css("--c1"), borderRadius: 3},
+    {type: "bar", label: "DPS", data: AA.map(r => r.dps), backgroundColor: css("--c3"), borderRadius: 3},
+    {type: "line", label: "Payout ratio", data: AA.map(r => r.payout), yAxisID: "y1", borderColor: css("--c4"), backgroundColor: css("--c4"), pointRadius: 4}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "SAR", v => v), y1: ax("y1", "", pcTick, {min: 0, max: 0.6})}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: SAR ${c.raw.toFixed(2)}`}}}})});
+  table($("#divTable"), [gcol("announced", "Announced", v => lnk(v, "div:" + v)), gcol("eligibility", "Record date"), gcol("distribution", "Payment date"), gcol("type", "Type"), gcol("fy", "For FY", v => "FY" + v),
+    gcol("dps", "DPS (SAR)", v => v.toFixed(2)), gcol("price_at_eligibility", "Price at record", v => fm(v, 1)), gcol("yield_pct", "Yield", v => pc(v, 2)), gcol("cash_paid_m", "Cash paid (SAR m)", v => fm(v))], dv);
+};
+
+/* ================================================================== SHARE PRICE */
+let range = "ALL";
+RENDER_px = function(){
+  const p = D.price_stats, s = D.snapshot, P = D.prices;
+  const ann = p.annual;
+  const lastPE = [...P.pe].reverse().find(v => v != null);
+  const avgTurn = ann[ann.length - 1].avg_turnover_m;
+  $("#pxKpis").innerHTML = [
+    kpi("Last close", "SAR " + fm(p.last, 2), pill(s.price / s.prev_close - 1, 2) + "day · " + s.asof),
+    kpi("YTD", sg(p.ytd), "vs " + ann[ann.length - 2].year + " close SAR " + fm(ann[ann.length - 2].close, 0)),
+    kpi("52-week range", fm(p.lo52, 1) + " – " + fm(p.hi52, 1), `${pc(p.pct_below_hi)} vs high`),
+    kpi("Max drawdown (since listing)", pc(p.max_dd), "peak-to-trough"),
+    kpi("Since listing", sg(p.from_listing, 0), "from SAR " + fm(P.c[0], 1) + " · " + tg(D.ctx.listing_date)),
+    kpi("P/E (TTM) · P/B", (s.market_cap_m / QALL[QALL.length - 1].ttm_np).toFixed(1) + "x · " + (s.market_cap_m / D.bs[D.bs.length - 1].equity).toFixed(1) + "x", "on 80m shares"),
+    kpi("Avg. daily turnover (YTD)", "SAR " + fm(avgTurn, 0) + "m", "liquidity")
+  ].join("");
+  const r = $("#rng");
+  r.innerHTML = ["1M", "3M", "6M", "YTD", "1Y", "3Y", "ALL"].map(x => `<button data-r="${x}" class="${x === range ? "on" : ""}">${x}</button>`).join("");
+  $$("#rng button").forEach(b => b.onclick = () => { range = b.dataset.r; $$("#rng button").forEach(x => x.classList.toggle("on", x === b)); drawPx(); });
+  drawPx();
+  const yrs = ann;
+  mk("cYr", {type: "bar", data: {labels: yrs.map(a => a.label), datasets: [{label: "Price return", data: yrs.map(a => a.ret), backgroundColor: yrs.map(a => a.ret >= 0 ? css("--pos") : css("--neg")), borderRadius: 3}]},
+    options: baseOpts({plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => pc(c.raw)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}})});
+  table($("#pxTable"), [gcol("label", "Year"), gcol("close", "Year-end close", v => fm(v, 1)), gcol("ret", "Return", sg, cls), gcol("hi", "High", v => fm(v, 1)), gcol("lo", "Low", v => fm(v, 1)),
+    gcol("vol", "Ann. volatility", v => pc(v, 0)), gcol("avg_vol", "Avg daily volume", v => fm(v)), gcol("avg_turnover_m", "Avg daily turnover (SAR m)", v => fm(v, 0))], ann);
+};
+function drawPx(){
+  const P = D.prices, n = P.d.length, last = P.d[n - 1];
+  let start = 0;
+  const idxFrom = ds => { const i = P.d.findIndex(d => d >= ds); return i < 0 ? 0 : i; };
+  const back = (m, y) => { const d = new Date(last); d.setMonth(d.getMonth() - (m || 0)); d.setFullYear(d.getFullYear() - (y || 0)); return d.toISOString().slice(0, 10); };
+  if(range === "1M") start = idxFrom(back(1)); else if(range === "3M") start = idxFrom(back(3)); else if(range === "6M") start = idxFrom(back(6));
+  else if(range === "YTD") start = idxFrom(last.slice(0, 4) + "-01-01"); else if(range === "1Y") start = idxFrom(back(0, 1)); else if(range === "3Y") start = idxFrom(back(0, 3));
+  const sl = a => a.slice(start);
+  const lab = sl(P.d);
+  const pts = lab.length > 400 ? 0 : 2;
+  mk("cPx", {type: "line", data: {labels: lab, datasets: [
+    {label: "Close", data: sl(P.c), borderColor: css("--c1"), backgroundColor: css("--c1"), pointRadius: 0, borderWidth: 1.6, tension: 0},
+    {label: "50-day avg", data: sl(P.d50), borderColor: css("--c3"), backgroundColor: css("--c3"), pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3]},
+    {label: "200-day avg", data: sl(P.d200), borderColor: css("--c4"), backgroundColor: css("--c4"), pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3]}]},
+    options: baseOpts({plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${c.raw == null ? "–" : c.raw.toFixed(1)}`}}}, scales: {x: baseOpts().scales.x, y: ax("y", "SAR", v => v)}})});
+  const vs = sl(P.v).slice().sort((a, b) => a - b), vcap = vs[Math.floor(vs.length * 0.98)] * 1.6;
+  mk("cVol", {data: {labels: lab, datasets: [
+    {type: "bar", label: "Volume", data: sl(P.v), backgroundColor: css("--c6"), yAxisID: "y", order: 2, barPercentage: 1, categoryPercentage: 1},
+    {type: "line", label: "Drawdown", data: sl(P.dd), yAxisID: "y1", borderColor: css("--c3"), backgroundColor: css("--c3"), pointRadius: 0, borderWidth: 1.6, order: 1}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v / 1000) + "k", {max: vcap}), y1: ax("y1", "", pcTick)}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `Drawdown: ${pc(c.raw)}` : `Volume: ${fm(c.raw)}`}}}})});
+  mk("cPe", {type: "line", data: {labels: lab, datasets: [
+    {label: "P/E (TTM)", data: sl(P.pe), borderColor: css("--c2"), backgroundColor: css("--c2"), pointRadius: 0, borderWidth: 1.5, spanGaps: false},
+    {label: "P/B", data: sl(P.pb), yAxisID: "y1", borderColor: css("--c5"), backgroundColor: css("--c5"), pointRadius: 0, borderWidth: 1.3, spanGaps: false}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "P/E (x)", v => v.toFixed(0)), y1: ax("y1", "P/B (x)", v => v.toFixed(0))}})});
+}
+
+/* ================================================================== FORECAST */
+const pays = A.filter(r => r.payout != null && r.fy >= 2022).slice(-4);
+const peMax = Math.max(...D.prices.pe.filter(v => v != null)), peMaxI = D.prices.pe.indexOf(peMax);
+const SL = [
+  {k: "gshift", l: "Revenue growth shift vs base path", min: -0.12, max: 0.12, step: 0.005, fmt: v => (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + " pts", hint: `Base path: ${D.qf[0]} ${(D.scenarios.Base.params.growth[0] * 100).toFixed(1)}% → ${D.qf[D.qf.length - 1]} ${(D.scenarios.Base.params.growth[D.qf.length - 1] * 100).toFixed(1)}% YoY`},
+  {k: "gm", l: "Gross margin (annual target)", min: 0.34, max: 0.48, step: 0.0025, fmt: v => (v * 100).toFixed(2) + "%", hint: `${TAG} actual ${(YTDN.gm * 100).toFixed(1)}% · FY${f2(FYD)} ${((fyRow(FYD) || {}).gm * 100).toFixed(1)}%`},
+  {k: "opex", l: "Operating expenses % revenue", min: 0.14, max: 0.24, step: 0.0025, fmt: v => (v * 100).toFixed(2) + "%", hint: `${TAG} actual ${((YTDN.gp - YTDN.op) / YTDN.rev * 100).toFixed(1)}% · FY${f2(FYD)} ${((fyRow(FYD) || {}).opex_pct * 100).toFixed(1)}%`},
+  {k: "other", l: "Net other income % revenue", min: -0.01, max: 0.03, step: 0.001, fmt: v => (v * 100).toFixed(1) + "%", hint: "Murabaha income, associates, finance cost"},
+  {k: "zakat", l: "Zakat & tax rate on pre-tax profit", min: 0.02, max: 0.12, step: 0.0025, fmt: v => (v * 100).toFixed(1) + "%", hint: `Recent effective rate (pre-zakat profit basis)`},
+  {k: "payout", l: "Dividend payout ratio", min: 0.2, max: 0.6, step: 0.01, fmt: v => (v * 100).toFixed(0) + "%", hint: `FY${f2(pays[0].fy)}–FY${f2(pays[pays.length - 1].fy)}: ${pays.map(r => (r.payout * 100).toFixed(0) + "%").join(", ")}`},
+  {k: "pe", l: "Target P/E multiple", min: 10, max: 40, step: 0.5, fmt: v => v.toFixed(1) + "x", hint: `Current ${(D.snapshot.market_cap_m / LASTQ.ttm_np).toFixed(1)}x · ${D.prices.d[peMaxI].slice(0, 4)} peak ${peMax.toFixed(0)}x`},
+  {k: "shares", l: "Weighted shares (m)", min: 70, max: 82, step: 0.5, fmt: v => v.toFixed(1), hint: `≈${Math.round(X.shares)}m implied by reported EPS`}
+];
+let scen = "Base", S = {};
+const SHIFT0 = {Bear: -0.05, Base: 0, Bull: 0.04};
+function loadScenario(name){
+  scen = name; const p = D.scenarios[name].params;
+  S = {gshift: SHIFT0[name], gm: p.gm, opex: p.opex, other: p.other, zakat: p.zakat, payout: p.payout, pe: p.pe, shares: p.shares};
+  $$("#scSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === name));
+  SL.forEach(s => { const e = document.getElementById("sl_" + s.k); if(e){ e.value = S[s.k]; document.getElementById("sv_" + s.k).textContent = s.fmt(S[s.k]); } });
+  runFc();
+}
+const BASEG = D.scenarios.Base.params.growth;
+function model(P){
+  const rev = {}; QALL.forEach(r => rev[r.period] = r.rev);
+  const sea = D.seasonal, out = [];
+  D.qf.forEach((p, i) => {
+    const q = +p[1], y = +p.slice(3) + 2000, prev = `Q${q}-${String(y - 1).slice(2)}`;
+    const g = BASEG[i] + P.gshift, r = rev[prev] * (1 + g); rev[p] = r;
+    const gp = r * (P.gm + sea.gm[q]), ox = r * (P.opex + sea.opex[q]), op = gp - ox, pbt = op + r * P.other, tax = pbt * P.zakat, np = pbt - tax;
+    out.push({period: p, fy: y, q, rev: r, gp, opex: ox, op, pbt, zakat: tax, np, eps: np / P.shares, yoy: g, _fc: true});
+  });
+  const an = [], sum = (a, k) => a.reduce((s, r) => s + r[k], 0);
+  X.fyE.forEach(fy => { const act = QALL.filter(r => r.fy === fy), f = out.filter(r => r.fy === fy), rows = act.concat(f);
+    an.push({fy, rev: sum(rows, "rev"), gp: sum(rows, "gp"), op: sum(rows, "op"), np: sum(rows, "np"), eps: (act.length ? X.eps_ytd : 0) + sum(f, "eps"), basis: act.length ? "YTD actual + forecast" : "Forecast"}); });
+  an.forEach(a => a.dps = a.eps * P.payout);
+  const ntm = sum(out.slice(0, 4), "eps");
+  return {q: out, a: an, ntm, price: ntm * P.pe};
+}
+function runFc(){
+  const M = model(S), F = X.fyE, e = fy => "FY" + f2(fy) + "E";
+  const lo = model(Object.assign({}, S, {gshift: S.gshift - 0.04})), hi = model(Object.assign({}, S, {gshift: S.gshift + 0.04}));
+  const aDone = fyRow(FYD), a0 = M.a[0], a1 = M.a[1], px = D.price_stats.last;
+  $("#fcKpis").innerHTML = [
+    kpi(`${e(F[0])} net profit`, "SAR " + fm(a0.np / 1000, 2) + "bn", pill(a0.np / aDone.np - 1) + `vs FY${f2(FYD)} · EPS ` + fm(a0.eps, 2), "fc_np0"),
+    kpi(`${e(F[1])} revenue`, "SAR " + fm(a1.rev / 1000, 2) + "bn", pill(a1.rev / a0.rev - 1) + `vs ${e(F[0])}`, "fc_rev1"),
+    kpi(`${e(F[1])} net profit`, "SAR " + fm(a1.np / 1000, 2) + "bn", pill(a1.np / a0.np - 1) + `vs ${e(F[0])} · margin ` + pc(a1.np / a1.rev), "fc_np1"),
+    kpi(`${e(F[1])} EPS · DPS`, fm(a1.eps, 2) + " · " + fm(a1.dps, 2), "SAR per share", "fc_eps1"),
+    kpi("Implied 12M price", "SAR " + fm(M.price, 0), `<span class="pill ${M.price >= px ? "pos" : "neg"}">${sg(M.price / px - 1, 0)}</span>NTM EPS ${fm(M.ntm, 2)} × ${S.pe.toFixed(1)}x`),
+    kpi(`P/E on ${e(F[1])}`, (px / a1.eps).toFixed(1) + "x", "dividend yield " + pc(a1.dps / px, 2), "fc_pe1")
+  ].join("");
+  const hist = Q.slice(-8), lab = hist.map(r => r.period).concat(M.q.map(r => r.period));
+  const nh = hist.length;
+  const joinPt = a => { const x = Array(nh - 1).fill(null); x.push(hist[nh - 1].rev); return x.concat(a); };
+  mk("cFcRev", {type: "line", data: {labels: lab, datasets: [
+    {label: "Actual", data: hist.map(r => r.rev).concat(Array(M.q.length).fill(null)), borderColor: css("--c1"), backgroundColor: css("--c1"), tension: .2, pointRadius: 3},
+    {label: "High (+4 pts)", data: joinPt(hi.q.map(r => r.rev)), borderColor: "transparent", backgroundColor: "rgba(46,159,218,.20)", fill: "+1", pointRadius: 0},
+    {label: "Low (−4 pts)", data: joinPt(lo.q.map(r => r.rev)), borderColor: "transparent", backgroundColor: "rgba(46,159,218,.20)", fill: false, pointRadius: 0},
+    {label: "Forecast", data: joinPt(M.q.map(r => r.rev)), borderColor: css("--c2"), backgroundColor: css("--c2"), borderDash: [6, 4], tension: .2, pointRadius: 3}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}, plugins: {legend: {position: "bottom", labels: {color: css("--muted"), usePointStyle: true, filter: i => !/High|Low|أعلى|أدنى/.test(i.text)}}}})});
+  mk("cFcNp", {data: {labels: lab, datasets: [
+    {type: "bar", label: "Net profit (SAR m)", data: hist.map(r => r.np).concat(M.q.map(r => r.np)), backgroundColor: hist.map(() => css("--c1")).concat(M.q.map(() => css("--c3"))), borderRadius: 3, order: 2},
+    {type: "line", label: "EPS (SAR)", data: hist.map(r => r.eps).concat(M.q.map(r => r.eps)), yAxisID: "y1", borderColor: css("--c4"), backgroundColor: css("--c4"), tension: .2, pointRadius: 2, order: 1}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v)), y1: ax("y1", "", v => v.toFixed(0))}})});
+  const arows = [Object.assign({fy: FYD, basis: "Actual"}, aDone)].concat(M.a.map(a => Object.assign({_fc: true}, a)));
+  arows.forEach((r, i) => { const pv = arows[i - 1]; r.g_rev = pv ? r.rev / pv.rev - 1 : aDone.yoy_rev; r.g_np = pv ? r.np / pv.np - 1 : aDone.yoy_np; r.g_eps = pv ? r.eps / pv.eps - 1 : aDone.yoy_eps; });
+  table($("#fcAnn"), [gcol("fy", "Fiscal year", (v, r) => "FY" + v + (r._fc ? "E" : "A")), gcol("basis", "Basis"), gcol("rev", "Revenue", v => fm(v)), gcol("g_rev", "YoY", sg, cls), gcol("gp", "Gross profit", v => fm(v)),
+    {h: "GM", v: r => r.gp / r.rev, f: pc}, gcol("op", "Op. profit", v => fm(v)), {h: "OPM", v: r => r.op / r.rev, f: pc}, gcol("np", "Net profit", v => fm(v)), gcol("g_np", "YoY", sg, cls), {h: "NPM", v: r => r.np / r.rev, f: pc},
+    gcol("eps", "EPS (SAR)", v => fm(v, 2)), gcol("g_eps", "YoY", sg, cls), gcol("dps", "DPS (SAR)", v => fm(v, 2))], arows);
+  const sc = ["Bear", "Base", "Bull"].map(n => { const s = D.scenarios[n], p = s.params, m = model({gshift: SHIFT0[n], gm: p.gm, opex: p.opex, other: p.other, zakat: p.zakat, payout: p.payout, pe: p.pe, shares: p.shares});
+    return {n, g1: m.a[1].rev / m.a[0].rev - 1, rev1: m.a[1].rev, np0: m.a[0].np, np1: m.a[1].np, np2: m.a[2].np, eps1: m.a[1].eps, dps1: m.a[1].dps, pe: p.pe, price: m.price, up: m.price / px - 1}; });
+  table($("#fcScen"), [gcol("n", "Scenario"), gcol("g1", `${e(F[1])} rev growth`, sg, cls), gcol("rev1", `${e(F[1])} revenue`, v => fm(v)), gcol("np0", `${e(F[0])} NP`, v => fm(v)), gcol("np1", `${e(F[1])} NP`, v => fm(v)), gcol("np2", `${e(F[2])} NP`, v => fm(v)),
+    gcol("eps1", `${e(F[1])} EPS`, v => fm(v, 2)), gcol("dps1", `${e(F[1])} DPS`, v => fm(v, 2)), gcol("pe", "Target P/E", v => v.toFixed(1) + "x"), gcol("price", "Implied price", v => fm(v, 0)), gcol("up", "vs current", sg, cls)], sc);
+  const gms = [-0.02, -0.01, 0, 0.01, 0.02].map(d => S.gm + d), shifts = [-0.06, -0.03, 0, 0.03, 0.06].map(d => S.gshift + d);
+  const base1 = model(S).a[1].eps;
+  let h = `<thead><tr><th>Growth shift ↓ / GM →</th>${gms.map(g => `<th>${(g * 100).toFixed(1)}%</th>`).join("")}</tr></thead><tbody>`;
+  shifts.forEach(sh => { h += `<tr><td>${(sh >= 0 ? "+" : "") + (sh * 100).toFixed(1)} pts</td>` + gms.map(g => { const v = model(Object.assign({}, S, {gshift: sh, gm: g})).a[1].eps; const r = v / base1 - 1; const col = r >= 0 ? `rgba(30,142,90,${Math.min(.55, Math.abs(r) * 3.5)})` : `rgba(194,56,74,${Math.min(.55, Math.abs(r) * 3.5)})`; return `<td style="background:${col}">${v.toFixed(2)}</td>`; }).join("") + "</tr>"; });
+  $("#sens").innerHTML = h + "</tbody>";
+  table($("#fcQ"), [gcol("period", "Quarter"), gcol("yoy", "Rev YoY", sg, cls), gcol("rev", "Revenue", v => fm(v)), gcol("gp", "Gross profit", v => fm(v)), {h: "GM", v: r => r.gp / r.rev, f: pc}, gcol("opex", "Opex", v => fm(v)),
+    gcol("op", "Op. profit", v => fm(v)), {h: "OPM", v: r => r.op / r.rev, f: pc}, gcol("pbt", "Pre-tax", v => fm(v)), gcol("zakat", "Zakat/tax", v => fm(v)), gcol("np", "Net profit", v => fm(v)), gcol("eps", "EPS (SAR)", v => fm(v, 2))], M.q.map(r => Object.assign({}, r)));
+  const sh = $("#sensT"); if(sh) sh.firstChild.nodeValue = `Sensitivity — ${e(F[1])} EPS`;
+}
+let btDone = false;
+function drawBt(){
+  const b = D.backtest;
+  $("#btNote").textContent = `Naive momentum-seasonal rule (revenue = same quarter last year × last quarter's YoY growth) back-tested on ${b.rows.length} quarters: mean absolute error ${pc(b.mape)}. Forecast uncertainty is wider the further out you go.`;
+  mk("cBt", {type: "line", data: {labels: b.rows.map(r => r.period), datasets: [
+    {label: "Actual revenue", data: b.rows.map(r => r.actual), borderColor: css("--c1"), backgroundColor: css("--c1"), tension: .2},
+    {label: "Model prediction", data: b.rows.map(r => r.pred), borderColor: css("--c3"), backgroundColor: css("--c3"), borderDash: [5, 4], tension: .2}]},
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "", v => fm(v))}})});
+}
+RENDER_fc = function(){
+  const box = $("#sliders");
+  box.innerHTML = SL.map(s => `<div class="ctrl"><div class="row"><span>${s.l}</span><b id="sv_${s.k}"></b></div><input type="range" id="sl_${s.k}" min="${s.min}" max="${s.max}" step="${s.step}"><div class="hint">${s.hint}</div></div>`).join("");
+  SL.forEach(s => { const e = document.getElementById("sl_" + s.k); e.oninput = () => { S[s.k] = +e.value; document.getElementById("sv_" + s.k).textContent = s.fmt(S[s.k]); $$("#scSeg button").forEach(b => b.classList.remove("on")); runFc(); }; });
+  $$("#scSeg button").forEach(b => b.onclick = () => loadScenario(b.dataset.s));
+  $("#resetSc").onclick = () => loadScenario(scen);
+  $("#seekBtn").onclick = () => {
+    const tgt = +$("#tgtNp").value; let lo = -0.6, hi = 0.8;
+    const f = sh => model(Object.assign({}, S, {gshift: sh})).a[1].np;
+    if(f(lo) > tgt || f(hi) < tgt){ $("#seekOut").innerHTML = "<span class='dn'>Target outside the solvable range with current margin assumptions.</span>"; return; }
+    for(let i = 0; i < 60; i++){ const mid = (lo + hi) / 2; if(f(mid) < tgt) lo = mid; else hi = mid; }
+    const sh = (lo + hi) / 2, m = model(Object.assign({}, S, {gshift: sh}));
+    $("#seekOut").innerHTML = `To reach SAR ${fm(tgt)}m FY${f2(X.fyE[1])}E net profit you need growth <b>${sh >= 0 ? "+" : ""}${(sh * 100).toFixed(1)} pts</b> vs the base path: FY${f2(X.fyE[1])}E revenue SAR ${fm(m.a[1].rev)}m (<b>${sg(m.a[1].rev / m.a[0].rev - 1)}</b> YoY), implying roughly <b>${sg(BASEG[1] + sh)}</b> quarterly growth in ${X.fyE[1]}. <a href="#fc" id="applySeek">Apply to sliders</a>`;
+    $("#applySeek").onclick = e => { e.preventDefault(); S.gshift = sh; document.getElementById("sl_gshift").value = sh; document.getElementById("sv_gshift").textContent = SL[0].fmt(sh); runFc(); };
+  };
+  loadScenario("Base"); drawBt();
+};
+
+/* ================================================================== DATA */
+RENDER_data = function(){
+  renderRegister();
+  const L = [["Elm_Financial_Consolidated.xlsx", "Excel workbook — all data, formulas, dashboard, scenario model"], ["elm_quarterly.csv", "Quarterly P&L, margins, growth, TTM"], ["elm_annual.csv", "Annual P&L, balance sheet, cash flow, dividends"], ["elm_ytd.csv", "Year-to-date cumulative metrics"],
+    ["elm_quarterly_long.csv", "Quarterly metrics in long format (Tableau-friendly)"], ["elm_daily_prices_enriched.csv", "Daily OHLCV + DMA, drawdown, P/E, P/B"], ["elm_monthly_prices.csv", "Monthly OHLC & volume"], ["elm_price_annual_summary.csv", "Annual price statistics"],
+    ["elm_dividends.csv", "Dividend declarations"], ["elm_balance_sheet.csv", "Balance sheet snapshots"], ["elm_cash_flow.csv", "Cash flow (annual & YTD)"], ["elm_segment_growth.csv", "Business-line growth from commentary"],
+    ["elm_forecast_scenarios.csv", "Quarterly forecasts — Bear / Base / Bull"], ["elm_forecast_annual.csv", "Annual forecasts by scenario"], ["elm_insights.csv", "Generated insights"]];
+  $("#dlList").innerHTML = L.map(([f, d]) => `<a href="/downloads/${f}" download><b>${f}</b><span>${d}</span></a>`).join("");
+};
+
+
+/* ================================================================== ABOUT THE AUTHOR */
+function renderAbout(){
+  const ar = window.I18N && I18N.lang === "ar", T2 = (en, a) => ar ? a : en, LI = "https://www.linkedin.com/in/kamran-ahmed-ab81ab17/";
+  const hl = [
+    [T2("Agentic AI & automation","الذكاء الاصطناعي الوكيلي والأتمتة"), T2("Core focus today: designing agentic AI workflows and end-to-end automation that replace manual, legacy processes","محور التركيز اليوم: تصميم مسارات عمل بالذكاء الاصطناعي الوكيلي وأتمتة شاملة تحل محل العمليات اليدوية والقديمة")],
+    [T2("LLM-based solutions","حلول النماذج اللغوية"), T2("Building AI / LLM-powered solutions for internal products and business teams","بناء حلول مدعومة بالذكاء الاصطناعي والنماذج اللغوية للمنتجات الداخلية والفرق التجارية")],
+    [T2("Legacy modernization","تحديث الأنظمة القديمة"), T2("Converting legacy data access, reporting and dashboard creation into automated pipelines","تحويل الوصول التقليدي للبيانات وإعداد التقارير ولوحات المؤشرات إلى مسارات مؤتمتة")],
+    [T2("Data architecture","معمارية البيانات"), T2("Enterprise data architecture; many data-warehouse solutions delivered for projects and internal products","معمارية بيانات المؤسسة؛ وحلول مستودعات بيانات عديدة لمشاريع ومنتجات داخلية")],
+    [T2("Financial reporting","التقارير المالية"), T2("Very complex financial reports and executive dashboards for Finance, Sales, Indirect Sales and Marketing","تقارير مالية ولوحات تنفيذية بالغة التعقيد للمالية والمبيعات والمبيعات غير المباشرة والتسويق")],
+    [T2("Advisory","الاستشارات"), T2("Data, AI and architecture advisory to business and technology leaders","استشارات في البيانات والذكاء الاصطناعي والمعمارية لقادة الأعمال والتقنية")],
+    [T2("Mentoring","التوجيه"), T2("Coaching young professionals entering data, analytics and AI","توجيه الشباب المهنيين في مجالات البيانات والتحليلات والذكاء الاصطناعي")],
+    [T2("At Elm since","في علم منذ"), T2("2013 — more than a decade across finance, sales, marketing and data units","2013 — أكثر من عقد في المالية والمبيعات والتسويق ووحدات البيانات")]];
+  const ICO = ["activity", "target", "calc", "layers", "receipt", "flag", "gift", "calendar"];
+  $("#aboutBody").innerHTML = `<div class="abbox"><div class="ph"><img id="abImg" src="assets/author.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="av2" style="display:none">KA</div>
+    <b>${T2("Kamran Ahmed","كامران أحمد")}</b><span>${T2("Senior Principal Consultant — Data & Analytics · Data Architect","مستشار أول رئيسي — البيانات والتحليلات · مهندس بيانات")}</span>
+    <a href="${LI}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="tx"><h3>${T2("Data domain expert — large-scale data, automation &amp; agentic AI","خبير في مجال البيانات — البيانات الضخمة والأتمتة والذكاء الاصطناعي الوكيلي")}</h3>
+    <p>${T2("Kamran has worked at Elm since 2013, helping the company turn data into decisions. Over the years he has served the Finance function, Sales, Indirect Sales, Marketing and a range of data units — a trusted adviser who bridges business questions and technical delivery.",
+      "يعمل كامران في شركة علم منذ عام 2013، ويسهم في تحويل البيانات إلى قرارات. وقد خدم خلال هذه السنوات الإدارة المالية والمبيعات والمبيعات غير المباشرة والتسويق ومجموعة من وحدات البيانات، بصفته مستشارًا موثوقًا يربط بين الأسئلة التجارية والتنفيذ التقني.")}</p>
+    <p>${T2("He has designed very complex financial reports and executive dashboards and implemented numerous data-warehouse solutions for client projects and Elm's internal products. Today his main focus is agentic AI and automation: building LLM-based solutions and automating what used to be manual — modernizing legacy data access, reporting and dashboard creation into automated, AI-assisted processes.",
+      "صمّم تقارير مالية ولوحات تنفيذية بالغة التعقيد، ونفّذ العديد من حلول مستودعات البيانات لمشاريع العملاء والمنتجات الداخلية في علم. ويتركّز عمله اليوم على الذكاء الاصطناعي الوكيلي والأتمتة: بناء حلول قائمة على النماذج اللغوية وأتمتة ما كان يُنجز يدويًا، وتحديث الوصول التقليدي للبيانات والتقارير ولوحات المؤشرات إلى عمليات مؤتمتة مدعومة بالذكاء الاصطناعي.")}</p>
+    <p>${T2("Beyond delivery, he advises teams on data, AI and architecture and mentors young professionals starting their careers in the field.",
+      "وإلى جانب التنفيذ، يقدّم الاستشارات للفرق في البيانات والذكاء الاصطناعي والمعمارية، ويتولى توجيه الشباب المهنيين الذين يبدأون مسيرتهم في هذا المجال.")}</p></div></div>
+    <div class="hlg">${hl.map(([k, v], i) => { const ic = ICO[i], col = "--c" + (2 + i % 4); return `<div class="card kpi" style="--ic:var(${col})"><div class="top"><span class="chip">${icon(ic)}</span><span class="l">${k}</span></div><div class="d">${v}</div><div class="wm">${icon(ic)}</div></div>`; }).join("")}</div>
+    <p class="abn">${T2("<b>About this dashboard:</b> an independent analytical aid built solely from public disclosures on the Saudi Exchange (Tadawul). No confidential or internal Elm data is used, and it is not an official Elm publication. Forecasts are illustrative model outputs, not company guidance or investment advice.",
+      "<b>عن هذه اللوحة:</b> أداة تحليلية مستقلة مبنية حصريًا على الإفصاحات العامة المنشورة في السوق المالية السعودية (تداول). لا تُستخدم أي بيانات سرية أو داخلية لدى علم، وهي ليست منشورًا رسميًا لشركة علم. التوقعات مخرجات نموذجية توضيحية وليست توجيهات من الشركة أو نصيحة استثمارية.")}</p>`;
+}
+
+/* ================================================================== UPDATE DATA (owner engine on this PC  vs  public site) */
+var OWNER = null, updTimer = null;
+fetch("/api/status", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  if(j && j.owner){ OWNER = j; document.body.classList.add("owner"); if(rendered.data){ delete rendered.data; if(current === "data") show("data"); } }
+}).catch(() => {});
+const fmtT = iso => { try{ return new Date(iso).toLocaleString(window.I18N && I18N.lang === "ar" ? "ar-SA" : "en-GB", {dateStyle: "medium", timeStyle: "short"}); }catch(e){ return iso || "–"; } };
+function closeUpd(){ $("#updMdl").classList.remove("on"); clearInterval(updTimer); updTimer = null; }
+$("#updMdl").onclick = e => { if(e.target.id === "updMdl") closeUpd(); };
+function openUpd(){
+  const ar = window.I18N && I18N.lang === "ar", T2 = (en, a) => ar ? a : en, box = $("#updBox");
+  const head = `<button class="x" onclick="closeUpd()" aria-label="Close">✕</button><h3>${T2("Update data","تحديث البيانات")}</h3>
+    <div class="note">${T2("Data as of","البيانات حتى")} <b>${fmtT(D.pulled || D.built)}</b> · ${T2("market date","تاريخ السوق")} <b>${D.snapshot.asof}</b></div>`;
+  const msg = (t, c) => { const m = $("#updMsg"); m.className = "msg " + (c || ""); m.textContent = t; m.style.display = "block"; };
+  if(!OWNER){
+    box.innerHTML = head + `<p style="font-size:13.5px;line-height:1.6;margin:12px 0">${T2("This public site shows the data published by its owner. Press the button to check whether a newer version has been published.","يعرض هذا الموقع العام البيانات التي نشرها مالكه. اضغط الزر للتحقق من وجود نسخة أحدث منشورة.")}</p>
+      <button class="act pri" id="chkBtn">${T2("Check for newer data","التحقق من وجود بيانات أحدث")}</button><div class="msg" id="updMsg" style="display:none"></div>
+      <div class="fine">${T2("Figures are drawn from public Saudi Exchange (Tadawul) disclosures; the owner refreshes them after each results release.","الأرقام مأخوذة من إفصاحات تداول العامة، ويحدّثها المالك بعد كل إعلان للنتائج.")}</div>`;
+    $("#chkBtn").onclick = async () => {
+      try{
+        const t = await (await fetch("data.js?ts=" + Date.now(), {cache: "no-store"})).text(), m = t.match(/"built":"([^"]+)"/);
+        if(m && m[1] !== D.built){ msg(T2("A newer version is available — reloading…","تتوفر نسخة أحدث — جارٍ إعادة التحميل…"), "ok"); setTimeout(() => location.reload(), 700); }
+        else msg(T2("You already have the latest published data.","لديك أحدث البيانات المنشورة بالفعل."), "ok");
+      }catch(e){ msg(T2("Could not check right now — please try again.","تعذّر التحقق الآن — يُرجى المحاولة لاحقًا."), "er"); }
+    };
+  } else {
+    box.innerHTML = head + `<ol>
+      <li><b>${T2("One-time:","مرة واحدة:")}</b> ${T2("drag this button to your browser's bookmarks bar:","اسحب هذا الزر إلى شريط المفضلة في المتصفح:")} <a class="act bm" id="bmLink" href="#">⭳ Elm collector</a></li>
+      <li>${T2("Open the Saudi Exchange (Tadawul) Elm page and click that bookmark. It walks you through four public pages (company profile, announcements, dividends, prices) — click the bookmark on each as it asks.","افتح صفحة علم في تداول ثم اضغط على المفضلة. سترشدك عبر أربع صفحات عامة (ملف الشركة، الإعلانات، التوزيعات، الأسعار) — اضغط المفضلة في كل صفحة عند الطلب.")}
+        <br><a class="act" target="_blank" rel="noopener" href="https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/company-profile-main/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziTR3NDIw8LAz83d2MXA0C3SydAl1c3Q0NvE30I4EKzBEKDMKcTQzMDPxN3H19LAzdTU31w8syU8v1wwkpK8hOMgUA-oskdg!!/?companySymbol=7203&locale=en">${T2("Open Tadawul — Elm page ↗","افتح صفحة علم في تداول ↗")}</a></li>
+      <li>${T2("When it has downloaded <b>elm_pull_….json</b>, come back here and press Apply. The Excel workbook, CSV files and this dashboard are rebuilt from it.","بعد تنزيل الملف <b>elm_pull_….json</b> عُد إلى هنا واضغط تطبيق. سيُعاد بناء ملف Excel وملفات CSV وهذه اللوحة منه.")}
+        <br><span id="pullInfo" class="note"></span><br><button class="act pri" id="applyBtn">${T2("Apply latest pull","تطبيق آخر ملف")}</button></li>
+      <li>${T2("Optional — publish the refreshed website (public bundle only; Excel/CSV and raw data never leave this PC):","اختياري — نشر الموقع المحدَّث (الحزمة العامة فقط؛ لا يغادر ملف Excel وCSV والبيانات الخام هذا الجهاز):")}
+        <br><button class="act" id="pubBtn">${T2("Build &amp; publish website","بناء الموقع ونشره")}</button></li></ol>
+      <div class="msg" id="updMsg" style="display:none"></div>
+      <div class="fine">${T2("The collector only reads public pages, exactly as you would, and stores nothing outside your PC. Tadawul blocks automated scripts, so this one-minute browser step is what keeps the data fresh.","تقرأ أداة الجمع الصفحات العامة فقط كما تفعل أنت، ولا تخزّن شيئًا خارج جهازك. تحجب تداول السكربتات الآلية، لذا هذه الخطوة القصيرة في المتصفح هي ما يُبقي البيانات حديثة.")}</div>`;
+    fetch("/api/bookmarklet").then(r => r.text()).then(c => { $("#bmLink").href = "javascript:" + encodeURIComponent(c); });
+    const refresh = async () => {
+      try{
+        const j = await (await fetch("/api/status", {cache: "no-store"})).json(); OWNER = j;
+        $("#pullInfo").textContent = j.pending ? T2("✔ New file detected in Downloads: ","✔ تم اكتشاف ملف جديد في التنزيلات: ") + j.inbox_pull : T2("No new pull file in Downloads yet. Current dataset: ","لا يوجد ملف جديد في التنزيلات بعد. مجموعة البيانات الحالية: ") + (j.current_pull || "–");
+        $("#applyBtn").classList.toggle("pri", !!j.pending);
+        $("#pubBtn").title = j.publish_remote ? j.publish_remote : T2("No GitHub repository connected yet — this only builds the _public folder.","لم يُربط مستودع GitHub بعد — سيُبنى مجلد _public فقط.");
+      }catch(e){}
+    };
+    refresh(); clearInterval(updTimer); updTimer = setInterval(refresh, 4000);
+    const call = async (url, btn, okTxt) => {
+      btn.disabled = true; msg(T2("Working…","جارٍ العمل…"));
+      try{
+        const r = await fetch(url, {method: "POST", headers: {"X-Elm": "1"}}), j = await r.json();
+        if(j.ok){ msg(okTxt + (j.log ? "\n" + j.log : ""), "ok"); return j; }
+        msg((j.error || T2("Failed","فشل")) + (j.log ? "\n" + j.log : ""), "er");
+      }catch(e){ msg(T2("The local engine did not respond.","لم يستجب المحرّك المحلي."), "er"); }
+      btn.disabled = false;
+    };
+    $("#applyBtn").onclick = async e => { const j = await call("/api/ingest", e.target, T2("Data rebuilt — reloading the dashboard…","اكتمل بناء البيانات — جارٍ إعادة تحميل اللوحة…")); if(j) setTimeout(() => location.reload(), 1200); };
+    $("#pubBtn").onclick = async e => { const j = await call("/api/publish", e.target, T2("Public bundle built.","تم بناء الحزمة العامة.")); if(j) e.target.disabled = false; };
+  }
+  $("#updMdl").classList.add("on");
+}
+$("#updBtn").onclick = openUpd;
+
+
+/* source popover (hover / click) */
+(function(){
+  const pop = document.createElement("div"); pop.id = "srcpop"; document.body.appendChild(pop);
+  let t = null, cur = null;
+  const hide = () => { pop.style.display = "none"; cur = null; };
+  const later = () => { clearTimeout(t); t = setTimeout(hide, 280); };
+  const show = btn => {
+    clearTimeout(t); if(cur === btn) return; cur = btn;
+    pop.innerHTML = btn.parentNode.querySelector(".spd").innerHTML; pop.style.display = "flex";
+    const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+    let x = document.documentElement.dir === "rtl" ? r.right - w : r.left; x = Math.max(8, Math.min(x, innerWidth - w - 8));
+    let y = r.bottom + 6; if(y + pop.offsetHeight > innerHeight - 8) y = r.top - pop.offsetHeight - 6;
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  };
+  document.addEventListener("mouseover", e => { const b = e.target.closest && e.target.closest(".sm"); if(b) show(b); });
+  document.addEventListener("mouseout", e => { if(e.target.closest && e.target.closest(".sm")) later(); });
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".sm"); if(b){ cur === b ? hide() : show(b); } else if(!e.target.closest("#srcpop")) hide(); });
+  document.addEventListener("focusin", e => { const b = e.target.closest && e.target.closest(".sm"); if(b) show(b); });
+  pop.addEventListener("mouseenter", () => clearTimeout(t)); pop.addEventListener("mouseleave", later);
+  addEventListener("scroll", hide, {passive: true}); addEventListener("hashchange", hide);
+})();
+
+const RENDER = {summary: () => RENDER_summary(), income: () => RENDER_income(), cost: () => RENDER_cost(), bs: () => RENDER_bs(), div: () => RENDER_div(), px: () => RENDER_px(), fc: () => RENDER_fc(), data: () => RENDER_data(), about: () => renderAbout()};
+var RENDER_summary, RENDER_income, RENDER_cost, RENDER_bs, RENDER_div, RENDER_px, RENDER_fc, RENDER_data;
+/* ------------------------------------------------------------------ hover explanations */
+const TIPS = {
+ "TTM revenue":"Trailing-twelve-month revenue: the sum of the last four reported quarters. Smooths seasonality so growth is comparable year to year.",
+ "TTM net profit":"Profit attributable to shareholders over the last four quarters, after zakat/tax. Indicates the current earnings run-rate.",
+ ytd_rev:"Revenue for the fiscal year to date. The % compares with the same period of the previous year (like-for-like year-to-date growth).",
+ ytd_np:"Fiscal-year-to-date profit attributable to shareholders. One-off items can lift or depress it — see the Earnings quality insight.",
+ q_opm:"Operating profit ÷ revenue in the latest quarter: how much of each riyal of sales remains after cost of sales and operating expenses, before financing and zakat.",
+ q_np:"Latest-quarter profit attributable to shareholders. YoY = vs the same quarter a year earlier; QoQ = vs the previous quarter.",
+ "TTM EPS":"Earnings per share over the last four quarters (sum of quarterly EPS). Basis for the P/E ratio.",
+ "ROE (TTM)":"Return on equity: TTM net profit ÷ average of current and year-ago equity. Read it with the balance-sheet tab if equity moved sharply.",
+ "Equity / leverage":"Shareholders' equity at the latest balance-sheet date. Leverage = total liabilities ÷ equity; lower means less reliance on other funding.",
+ cf_ytd:"Cash generated by operations in the fiscal year to date. The % beside it is growth vs the same period last year; 'of NP' shows cash conversion versus net profit.",
+ "Share price":"Latest Tadawul closing price (SAR). YTD = change since the last close of the previous year; the second figure is the gap to the 52-week high.",
+ "P/E (TTM) · Market cap":"Market cap (price × 80m issued shares) ÷ TTM net profit, as the exchange calculates P/E. Yield = dividends in the last 12 months ÷ price.",
+ dps_last:"Dividend per share attributable to the last full fiscal year (interim + final). Payout = DPS ÷ EPS, the share of profit distributed.",
+ dps_cagr:"Compound annual growth of fiscal-year dividend per share between the first and last full year shown.",
+ "Latest declaration":"Most recent dividend announced and its change versus the previous declaration of the same type (interim or final).",
+ "TTM dividends (record date)":"Dividends whose record date fell in the last 12 months, and the yield on today's price.",
+ cash_ret:"Approximate cash paid to shareholders for the last full fiscal year: DPS × weighted shares.",
+ "Dividends since listing":"Sum of all DPS declared since listing.",
+ "Last close":"Last traded price on the most recent session and its one-day change.",
+ "YTD":"Price change since the final close of the previous calendar year.",
+ "52-week range":"Lowest and highest prices in the past 52 weeks; the % shows how far the current price is from the high.",
+ "Max drawdown (since listing)":"Largest peak-to-trough fall in the closing price since listing — the worst decline experienced by holders.",
+ "Since listing":"Total price change from the first trading-day close, excluding dividends.",
+ "P/E (TTM) · P/B":"P/E = market cap ÷ TTM net profit. P/B = market cap ÷ shareholders' equity. Both use 80m issued shares.",
+ "Avg. daily turnover (YTD)":"Average value of shares traded per day this year — a liquidity indicator.",
+ fc_np0:"Model estimate for the current fiscal year: year-to-date actual plus a forecast for the remaining quarters, under the assumptions on the left.",
+ fc_rev1:"Model estimate of next fiscal year's revenue: each quarter = same quarter of the prior year × (1 + growth).",
+ fc_np1:"Model estimate of next fiscal year's profit attributable to shareholders after opex, other income and zakat. Margin = net profit ÷ revenue.",
+ fc_eps1:"Model EPS (net profit ÷ weighted shares) and the dividend implied by the payout ratio.",
+ "Implied 12M price":"Illustrative value: next-12-month EPS × the target P/E. Not a price target or advice — a way to test valuation sensitivity.",
+ fc_pe1:"Today's price divided by modelled next-fiscal-year EPS (forward P/E), with the implied dividend yield.",
+ inv_rev:"Compound annual growth rate of revenue between the first and last full fiscal year in the data.",
+ inv_np:"Compound annual growth of profit attributable to shareholders between the first and last full fiscal year.",
+ inv_fpe:"Today's price ÷ the Base-scenario next-fiscal-year EPS from the Forecast tab. A forward multiple, not a forecast of price.",
+ "P/E vs own history":"Where today's P/E (on reported EPS) ranks among every trading day since four quarters of EPS existed. 50 = the median.",
+ "TTM dividend yield":"Dividends with a record date in the last 12 months ÷ the latest price.",
+ "Price vs 200-day avg":"Latest close versus its 200-day moving average — a simple trend gauge."
+};
+const CTIPS = [
+ ["Quarterly revenue","Revenue per quarter (bars) with growth versus the same quarter a year earlier (line). Q4 is derived as full year minus nine months."],
+ ["Quarterly net profit","Profit attributable to shareholders each quarter and the net margin (profit ÷ revenue)."],
+ ["Annual revenue, EBITDA","Fiscal-year totals. EBITDA is as disclosed by Elm (FY2023 onward)."],
+ ["Trailing-12-month","Rolling four-quarter net profit and EPS: the underlying earnings trend without seasonality."],
+ ["Revenue, gross, operating","Revenue, gross profit, operating profit and net profit side by side — shows how revenue converts into profit."],
+ ["Quarterly revenue, gross","Revenue, gross profit, operating profit and net profit side by side."],
+ ["Annual revenue, gross","Revenue, gross profit, operating profit and net profit side by side."],
+ ["Year-over-year growth","Growth versus the same period a year earlier for each line; lines above zero mean growth."],
+ ["Year-to-date vs prior year","Cumulative results inside the fiscal year, comparable year to year."],
+ ["Quarter-on-quarter","Sequential change from the previous quarter — captures seasonality and momentum."],
+ ["Margin trends","Gross, EBITDA, operating and net margins as % of revenue."],
+ ["Gross profit vs operating","Gross profit and operating expenses (= gross − operating profit); the line is opex as % of revenue — falling means operating leverage."],
+ ["Seasonality","Gross margin by quarter for each year; Q4 is structurally the weakest."],
+ ["Revenue mix drivers","Year-on-year growth by business line quoted in management's results commentary."],
+ ["Assets, liabilities","Balance-sheet totals at each published date."],
+ ["Leverage & returns","Liabilities ÷ equity (bars) and annual ROE/ROA (lines)."],
+ ["Annual cash flow","Cash from operating, investing and financing activities per year."],
+ ["Cash conversion","Operating cash flow as % of net profit (line) and closing cash (bars)."],
+ ["Dividend per share","Each dividend declaration; navy = final, cyan = interim."],
+ ["EPS vs DPS","Earnings and dividend per share by fiscal year; the line is the payout ratio."],
+ ["Closing price","Daily close with 50- and 200-day moving averages (trend indicators)."],
+ ["Volume & drawdown","Shares traded per day, and the percentage fall from the previous peak."],
+ ["Valuation: P/E","Point-in-time multiples using the TTM figures known on each date."],
+ ["Calendar-year price return","Change in closing price over each calendar year (price only)."],
+ ["Revenue — actual vs forecast","History plus modelled quarters; the shaded band shows ±4 pts of growth sensitivity."],
+ ["Net profit & EPS — actual","Actual and forecast (orange) quarterly profit and EPS."],
+ ["Sensitivity","Next-fiscal-year EPS across growth and gross-margin combinations; green = above the current case, red = below."],
+ ["Model accuracy","Back-test of the revenue rule on past quarters — how far predictions were from actuals."],
+ ["Assumptions","Editable drivers of the forecast. Pick a scenario or move any slider."],
+ ["Target seek","Solves for the revenue growth needed to reach a chosen next-fiscal-year net profit."]
+];
+function applyTips(root){
+  root.querySelectorAll(".kpi").forEach(k => {
+    const key = k.dataset.k || (k.querySelector(".l") || {}).textContent; if(!key) return;
+    if(TIPS[key]){ k.classList.add("tip"); k.tabIndex = 0; }
+  });
+  root.querySelectorAll(".card h3").forEach(h => {
+    if(h.querySelector(".info")) return;
+    const txt = h.textContent.trim(); const m = CTIPS.find(c => txt.startsWith(c[0]));
+    if(m){ const i = document.createElement("span"); i.className = "info"; i.textContent = "i"; i.tabIndex = 0; i.dataset.k = m[0]; h.appendChild(i); }
+  });
+  refreshTips(root);
+}
+function refreshTips(root){
+  const ar = window.I18N && I18N.lang === "ar";
+  root.querySelectorAll(".kpi.tip").forEach(k => { const key = k.dataset.k; k.setAttribute("data-tip", (ar && I18N.tipFor(key)) || TIPS[key] || ""); });
+  root.querySelectorAll(".info").forEach(i => { const key = i.dataset.k; const en = (CTIPS.find(c => c[0] === key) || [])[1] || ""; i.setAttribute("data-tip", (ar && I18N.ctipFor(key)) || en); });
+}
+(function(){
+  let busy = false;
+  const o = new MutationObserver(() => { if(busy) return; busy = true; setTimeout(() => { busy = false; applySources(); applyTips(document); if(window.I18N) I18N.apply(document.body); }, 30); });
+  o.observe(document.querySelector("main"), {childList: true, subtree: true});
+})();
+
+
+/* ------------------------------------------------------------------ insights switch + investor analysis + management commentary */
+const MON_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], MON_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function setupIns(){
+  const seg = document.getElementById("insSeg"); if(!seg || seg.dataset.ready) return; seg.dataset.ready = "1";
+  const P_ = {exec: "pExec", inv: "pInv", mg: "pMg"}, ti = document.getElementById("insTitle");
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    Object.keys(P_).forEach(k => { document.getElementById(P_[k]).style.display = k === b.dataset.p ? "" : "none"; });
+    ti.textContent = {exec: "Key insights for executive management & the Board", inv: "Investor analysis", mg: "Management commentary"}[b.dataset.p];
+    seg.dataset.cur = b.dataset.p;
+    if(b.dataset.p === "inv") renderInvestor(); if(b.dataset.p === "mg") renderMgmt();
+  });
+}
+function renderMgmt(){
+  const box = document.getElementById("mgBody"), c = D.commentary, ar = window.I18N && I18N.lang === "ar";
+  if(!c){ box.innerHTML = "<p class='lede'>No management commentary found in the latest data pull.</p>"; return; }
+  const rows = ar && c.ar && c.ar.length ? c.ar : c.en;
+  box.innerHTML = `<div class="aiNote">Published by Elm on Tadawul with the results announcement of ${c.date} — shown as released (${ar ? "Arabic" : "English"}). ${srcBox(["ann:" + c.id + "|Open the announcement"], "")}</div>` +
+    rows.map(r => `<div class="card" style="margin-top:12px"><h3 style="font-size:13px;color:var(--muted)">${r[0]}</h3><p style="margin:6px 0 0;line-height:1.7">${r[1]}</p></div>`).join("");
+  refreshLinks(box); applyTips(document);
+}
+function renderInvestor(){
+  const ar = window.I18N && I18N.lang === "ar", T2 = (en, a) => ar ? a : en, bnn = x => fm(x / 1000, 2);
+  const a1 = fyRow(X.first_fy), aD = fyRow(FYD), cg = (x, y, n) => Math.pow(y / x, 1 / n) - 1, n = FYD - X.first_fy;
+  const revC = cg(a1.rev, aD.rev, n), npC = cg(a1.np, aD.np, n), epsC = cg(a1.eps, aD.eps, n);
+  const fyc = fyRow(X.cagr_from), dpsC = aD.dps && fyc && fyc.dps && FYD > X.cagr_from ? cg(fyc.dps, aD.dps, FYD - X.cagr_from) : null;
+  const px = D.price_stats.last, P = D.prices, pes = P.pe.filter(v => v != null), cur = pes[pes.length - 1], rank = pes.filter(v => v <= cur).length / pes.length;
+  const sorted = pes.slice().sort((x, y) => x - y), med = sorted[Math.floor(sorted.length / 2)], d200 = P.d200[P.d200.length - 1], vs200 = px / d200 - 1;
+  const sc = D.scenarios, fwd = nm => px / sc[nm].annual[1].eps, F1 = X.fyE[1];
+  const ttmDps = D.div.filter(d => d.eligibility > X.ttm_from && d.eligibility <= X.asof).reduce((a, d) => a + d.dps, 0);
+  const bsN = D.bs[D.bs.length - 1], bsD = D.bs.find(b => b.date === FYD + "-12-31"), lev1 = bsN.liab / bsN.equity, lev0 = bsD ? bsD.liab / bsD.equity : null;
+  const cfN = D.cf_ytd.find(c => c.period === LQ), cfP = D.cf_ytd.find(c => c.period === X.year_ago_period);
+  const pool = D.quarterly.filter(r => r.fy >= 2022), rk = 1 + pool.filter(r => r.opm > LASTQ.opm).length;
+  const [p2, p1, p0] = X.prev_periods, r2 = QALL.find(r => r.period === p2), r1 = QALL.find(r => r.period === p1), r0 = LASTQ;
+  const li = arr => "<ul class='lst'>" + arr.filter(Boolean).map(x => "<li>" + x + "</li>").join("") + "</ul>";
+  const tiles = [
+    kpi(`Revenue CAGR FY${f2(X.first_fy)}–${f2(FYD)}`, pc(revC), `SAR ${bnn(a1.rev)}bn → ${bnn(aD.rev)}bn`, "inv_rev"),
+    kpi(`Net profit CAGR FY${f2(X.first_fy)}–${f2(FYD)}`, pc(npC), `EPS CAGR ${pc(epsC)}`, "inv_np"),
+    kpi(`Forward P/E · Base FY${f2(F1)}E`, (px / sc.Base.annual[1].eps).toFixed(1) + "x", `Bear ${fwd("Bear").toFixed(1)}x · Bull ${fwd("Bull").toFixed(1)}x`, "inv_fpe"),
+    kpi("P/E vs own history", "Percentile " + Math.round(rank * 100), `current ${cur.toFixed(1)}x · median ${med.toFixed(1)}x`),
+    kpi("TTM dividend yield", pc(ttmDps / px, 2), `SAR ${ttmDps.toFixed(2)} per share` + (dpsC != null ? ` · DPS CAGR ${pc(dpsC, 0)}` : "")),
+    kpi("Price vs 200-day avg", sg(vs200), `SAR ${fm(px)} vs ${fm(d200)}`)
+  ].join("");
+  const yS = a => a == null ? "n/a" : sg(a), L = s => ar ? "⁦" + s + "⁩" : s;
+  const facts = [
+    T2(`<b>Scale and growth.</b> Revenue grew from SAR ${bnn(a1.rev)}bn (FY${f2(X.first_fy)}) to SAR ${bnn(aD.rev)}bn (FY${f2(FYD)}), a ${pc(revC)} CAGR; net profit compounded at ${pc(npC)}.`,
+       `<b>الحجم والنمو.</b> نمت الإيرادات من ${bnn(a1.rev)} مليار ر.س (FY${f2(X.first_fy)}) إلى ${bnn(aD.rev)} مليار ر.س (FY${f2(FYD)}) بمعدل نمو سنوي مركب ${L(pc(revC))}؛ ونما صافي الربح بمعدل مركب ${L(pc(npC))}.`),
+    YTDP ? T2(`<b>Margins.</b> ${TAG} gross margin ${pc(YTDN.gm)} vs ${pc(YTDP.gm)} a year earlier; ${LQ} operating margin ${pc(r0.opm)} ranks #${rk} of ${pool.length} quarters.`,
+              `<b>الهوامش.</b> هامش الربح الإجمالي ${TAG} بلغ ${L(pc(YTDN.gm))} مقابل ${L(pc(YTDP.gm))} قبل عام؛ وهامش التشغيل في ${LQ} البالغ ${L(pc(r0.opm))} يحتل المرتبة ${rk} من ${pool.length} ربعاً.`) : null,
+    cfN ? T2(`<b>Cash generation.</b> ${TAG} operating cash flow SAR ${bnn(cfN.cfo)}bn${cfP ? ` (${yS(cfN.cfo / cfP.cfo - 1)} YoY)` : ""}, about ${Math.round(cfN.cfo / YTDN.np * 100)}% of net profit.`,
+             `<b>التوليد النقدي.</b> بلغ التدفق النقدي التشغيلي ${TAG} ${bnn(cfN.cfo)} مليار ر.س${cfP ? ` (${L(yS(cfN.cfo / cfP.cfo - 1))} سنوياً)` : ""}، أي نحو ${Math.round(cfN.cfo / YTDN.np * 100)}% من صافي الربح.`) : null,
+    dpsC != null ? T2(`<b>Dividends.</b> DPS moved from SAR ${fyc.dps.toFixed(2)} (FY${f2(X.cagr_from)}) to SAR ${aD.dps.toFixed(2)} (FY${f2(FYD)}), ${pc(dpsC, 0)} a year, at a payout near ${pc(aD.payout, 0)} — most earnings are retained.`,
+                      `<b>التوزيعات.</b> انتقل الربح الموزع للسهم من ${fyc.dps.toFixed(2)} ر.س (FY${f2(X.cagr_from)}) إلى ${aD.dps.toFixed(2)} ر.س (FY${f2(FYD)}) بمعدل ${L(pc(dpsC, 0))} سنوياً وبنسبة توزيع قرابة ${L(pc(aD.payout, 0))} — إذ يُحتفظ بمعظم الأرباح.`) : null,
+    lev0 != null ? T2(`<b>Leverage.</b> Liabilities ÷ equity was ${lev0.toFixed(2)}x at FY${f2(FYD)} and ${lev1.toFixed(2)}x at ${bsN.period}.`,
+                      `<b>الرافعة المالية.</b> بلغت نسبة المطلوبات ÷ حقوق المساهمين ${lev0.toFixed(2)}x عند FY${f2(FYD)} و${lev1.toFixed(2)}x عند ${bsN.period}.`) : null
+  ];
+  const segs = D.segments[0], segOk = segs && segs["Digital Business"] != null && segs["Business Process Outsourcing"] != null && segs["Professional Services"] != null;
+  const lastFull = QALL.filter(r => r.q === 4).slice(-1)[0], q3x = lastFull && QALL.find(r => r.fy === lastFull.fy && r.q === 3), fyx = lastFull && fyRow(lastFull.fy);
+  const eqChg = bsD ? bsN.equity / bsD.equity - 1 : null, etr = r0.pbt && r0.zakat != null ? -r0.zakat / r0.pbt : null;
+  const gr = sc.Base.params.growth;
+  const watch = [
+    T2(`<b>Growth momentum.</b> Quarterly revenue YoY: ${p2} ${yS(r2.yoy_rev)}, ${p1} ${yS(r1.yoy_rev)}, ${p0} ${yS(r0.yoy_rev)}; the Base scenario assumes ~${(gr[0] * 100).toFixed(0)}% fading to ~${(gr[gr.length - 1] * 100).toFixed(0)}%.`,
+       `<b>زخم النمو.</b> نمو الإيرادات الربعي سنوياً: ${p2} ${L(yS(r2.yoy_rev))}، ${p1} ${L(yS(r1.yoy_rev))}، ${p0} ${L(yS(r0.yoy_rev))}؛ ويفترض السيناريو الأساسي نحو ${(gr[0] * 100).toFixed(0)}% يتراجع إلى نحو ${(gr[gr.length - 1] * 100).toFixed(0)}%.`),
+    T2(`<b>Earnings quality.</b> ${TAG} net profit ${yS(YTDN.yoy_np)} YoY vs revenue ${yS(YTDN.yoy_rev)}` + (etr != null ? `; ${LQ} effective zakat/tax rate ${(etr * 100).toFixed(1)}%` : "") + (X.nonrec ? `; Elm's announcement cites a SAR ${fm(X.nonrec)}m non-recurring gain` : "") + ".",
+       `<b>جودة الأرباح.</b> صافي ربح ${TAG} ${L(yS(YTDN.yoy_np))} سنوياً مقابل الإيرادات ${L(yS(YTDN.yoy_rev))}` + (etr != null ? `؛ ومعدل الزكاة والضريبة الفعلي في ${LQ} ${(etr * 100).toFixed(1)}%` : "") + (X.nonrec ? `؛ وتشير إفصاحات علم إلى مكسب غير متكرر قدره ${fm(X.nonrec)} مليون ر.س` : "") + "."),
+    segOk ? T2(`<b>Business mix.</b> Latest commentary: Digital Business ${yS(segs["Digital Business"] / 100)}, Business Process Outsourcing ${yS(segs["Business Process Outsourcing"] / 100)}, Professional Services ${yS(segs["Professional Services"] / 100)} (YoY).`,
+               `<b>تنوع الأعمال.</b> آخر تعليق للإدارة: الأعمال الرقمية ${L(yS(segs["Digital Business"] / 100))}، وإسناد العمليات التجارية ${L(yS(segs["Business Process Outsourcing"] / 100))}، والخدمات المهنية ${L(yS(segs["Professional Services"] / 100))} (سنوياً).`) : null,
+    q3x ? T2(`<b>Q4 seasonality.</b> Q4 is ${(lastFull.rev / fyx.rev * 100).toFixed(0)}% of FY${f2(lastFull.fy)} revenue; its gross margin was ${pc(lastFull.gm)} vs ${pc(q3x.gm)} in Q3.`,
+             `<b>موسمية الربع الرابع.</b> يمثل الربع الرابع ${(lastFull.rev / fyx.rev * 100).toFixed(0)}% من إيرادات FY${f2(lastFull.fy)}؛ وبلغ هامش الربح الإجمالي ${L(pc(lastFull.gm))} مقابل ${L(pc(q3x.gm))} في الربع الثالث.`) : null,
+    T2(`<b>Valuation and price trend.</b> P/E ${cur.toFixed(1)}x sits at percentile ${Math.round(rank * 100)} of its own history (0 = cheapest, 100 = most expensive); the price is ${yS(vs200)} vs its 200-day average and ${yS(D.price_stats.ytd)} YTD.`,
+       `<b>التقييم واتجاه السعر.</b> يقع مكرر الربحية ${cur.toFixed(1)}x عند الشريحة المئوية ${Math.round(rank * 100)} من تاريخه (0 = الأرخص، 100 = الأغلى)؛ والسعر ${L(yS(vs200))} مقابل متوسط 200 يوم و${L(yS(D.price_stats.ytd))} منذ بداية العام.`),
+    eqChg != null ? T2(`<b>Equity base.</b> Equity is ${yS(eqChg)} since FY${f2(FYD)} year-end, so ROE (TTM) ${pc(r0.roe_ttm)} reflects the average equity base.`,
+                       `<b>قاعدة حقوق المساهمين.</b> تغيرت حقوق المساهمين ${L(yS(eqChg))} منذ نهاية FY${f2(FYD)}، لذا فإن العائد على حقوق المساهمين (آخر 12 شهراً) ${L(pc(r0.roe_ttm))} يعكس متوسط قاعدة حقوق المساهمين.`) : null
+  ];
+  const nextQ = D.qf[0], nq = +nextQ[1], nyAgo = QALL.find(r => r.period === `Q${nq}-${f2(+nextQ.slice(3) - 1)}`), ld = D.div[D.div.length - 1];
+  const nxt = [
+    nyAgo ? T2(`<b>${nextQ} results:</b> does gross margin hold versus ${pc(nyAgo.gm)} in the same quarter a year earlier?`, `<b>نتائج ${nextQ}:</b> هل يصمد هامش الربح الإجمالي مقابل ${L(pc(nyAgo.gm))} في الربع نفسه قبل عام؟`) : null,
+    T2(`<b>Dividends.</b> The latest declaration was SAR ${ld.dps.toFixed(2)} (${ld.type.toLowerCase()}, FY${f2(ld.fy)}) — watch the payout ratio versus ${pc(aD.payout, 0)} last year.`, `<b>التوزيعات.</b> آخر توزيع معلن ${ld.dps.toFixed(2)} ر.س (${ld.type === "Final" ? "نهائي" : "مرحلي"}، FY${f2(ld.fy)}) — تابع نسبة التوزيع مقابل ${L(pc(aD.payout, 0))} العام الماضي.`),
+    T2(`<b>Margin durability</b> versus the Base assumptions of ${pc(sc.Base.params.gm)} gross margin and ${pc(sc.Base.params.opex)} opex.`, `<b>استدامة الهوامش</b> مقابل افتراضات السيناريو الأساسي: هامش ربح إجمالي ${L(pc(sc.Base.params.gm))} ومصروفات تشغيلية ${L(pc(sc.Base.params.opex))}.`),
+    T2(`<b>Business mix and drivers</b> — see the Management commentary view.`, `<b>تنوع الأعمال ومحركاتها</b> — راجع عرض تعليق الإدارة.`),
+    T2(`<b>Cash and leverage trajectory</b> versus ${lev1.toFixed(2)}x liabilities ÷ equity today.`, `<b>مسار النقد والرافعة المالية</b> مقابل ${lev1.toFixed(2)}x للمطلوبات ÷ حقوق المساهمين حالياً.`)
+  ];
+  const rows = ["Bear", "Base", "Bull"].map(nm => { const a = sc[nm].annual[1], p = sc[nm].params;
+    return `<tr><td>${nm}</td><td>${fm(a.np)}</td><td>${a.eps.toFixed(2)}</td><td>${fwd(nm).toFixed(1)}x</td><td>${p.pe.toFixed(1)}x</td><td>${fm(sc[nm].fair_price)}</td><td class="${sc[nm].fair_price >= px ? "up" : "dn"}">${sg(sc[nm].fair_price / px - 1, 0)}</td></tr>`; }).join("");
+  const g1 = sc.Base.annual[1].eps / sc.Base.annual[0].eps - 1, gd = new Date(D.generated);
+  const when = ar ? `${gd.getDate()} ${MON_AR[gd.getMonth()]} ${gd.getFullYear()}` : `${gd.getDate()} ${MON_FULL[gd.getMonth()]} ${gd.getFullYear()}`;
+  document.getElementById("invBody").innerHTML = `
+    <div class="grid kpis">${tiles}</div>
+    <div class="grid cols2" style="margin-top:16px">
+      <div class="card"><h3 style="color:var(--pos)">What the numbers support</h3>${li(facts)}</div>
+      <div class="card"><h3 style="color:var(--warn)">Risks and watch items</h3>${li(watch)}</div>
+    </div>
+    <div class="grid cols2" style="margin-top:16px">
+      <div class="card"><h3>Valuation context</h3>
+        <p class="note">${T2(`Today's P/E on reported EPS is ${cur.toFixed(1)}x — at percentile ${Math.round(rank * 100)} (0 = cheapest, 100 = most expensive) of its own history (median ${med.toFixed(1)}x, range ${sorted[0].toFixed(0)}x–${sorted[sorted.length - 1].toFixed(0)}x). P/E ÷ Base FY${f2(F1)}E EPS growth (${pc(g1)}) = ${(cur / (g1 * 100)).toFixed(1)}.`,
+          `مكرر الربحية الحالي على ربحية السهم المعلنة ${cur.toFixed(1)}x — عند الشريحة المئوية ${Math.round(rank * 100)} (0 = الأرخص، 100 = الأغلى) من تاريخه (الوسيط ${med.toFixed(1)}x، النطاق ${sorted[0].toFixed(0)}x–${sorted[sorted.length - 1].toFixed(0)}x). مكرر الربحية ÷ نمو ربحية السهم الأساسي FY${f2(F1)}E (${L(pc(g1))}) = ${(cur / (g1 * 100)).toFixed(1)}.`)}</p>
+        <div class="tablewrap" style="border:0"><table class="t"><thead><tr><th>Scenario</th><th>FY${f2(F1)}E NP</th><th>FY${f2(F1)}E EPS</th><th>Fwd P/E now</th><th>Target P/E</th><th>Implied value</th><th>vs price</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="note" style="margin-top:8px">Scenario values are illustrative outputs of the Forecast tab's assumptions — not price targets.</p></div>
+      <div class="card"><h3>What to watch next</h3>${li(nxt)}</div>
+    </div>
+    <div class="aiNote" style="margin-top:16px">${T2(`<b>Not official advice.</b> This investor analysis was generated by AI on <b>${when}</b> using public Saudi Exchange (Tadawul) data and the model assumptions in this dashboard. <b>It is a point-in-time view and is expected to change from time to time</b>, depending on new research, company disclosures and market conditions. It is <b>not an official Elm communication, not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</b> It may contain errors or omissions; verify against Elm's official filings and consult a licensed adviser before making decisions.`,
+      `<b>ليست نصيحة رسمية.</b> تم إنشاء هذا التحليل الموجَّه للمستثمرين بواسطة الذكاء الاصطناعي بتاريخ <b>${when}</b> اعتماداً على بيانات السوق المالية السعودية (تداول) العامة وافتراضات النموذج في هذه اللوحة. <b>وهو تقييم في لحظة زمنية محددة ومن المتوقع أن يتغير من وقت لآخر</b>، تبعاً للأبحاث الجديدة وإفصاحات الشركة وظروف السوق. وهو <b>ليس بياناً رسمياً صادراً عن علم، وليس نصيحة استثمارية أو قانونية أو ضريبية، وليس توصية بشراء أو بيع أو الاحتفاظ بأي ورقة مالية.</b> قد يحتوي على أخطاء أو سهو؛ يُرجى التحقق من إفصاحات علم الرسمية واستشارة مستشار مرخص قبل اتخاذ القرارات.`)}</div>`;
+  applyTips(document);
+}
+
+/* ------------------------------------------------------------------ language (English / Arabic) */
+function setLang(l){ if(typeof closeUpd === 'function') closeUpd();
+  I18N.setDocLang(l); try{ localStorage.setItem("elm-lang", l); }catch(e){}
+  $("#langBtn").textContent = l === "ar" ? "English" : "العربية";
+  Chart.defaults.font.family = l === "ar" ? '"SARSymbol","Tajawal","Segoe UI",Tahoma,sans-serif' : '"SARSymbol","Segoe UI",system-ui,sans-serif';
+  renderHeader(); renderLedes();
+  I18N.apply(document.body);
+  Object.keys(rendered).forEach(k => delete rendered[k]); show(current);
+  const seg = document.getElementById("insSeg"), cur = (seg && seg.dataset.cur) || "exec";
+  if(cur === "inv") renderInvestor(); if(cur === "mg") renderMgmt();
+  const t = document.getElementById("insTitle"); if(t) t.textContent = {exec: "Key insights for executive management & the Board", inv: "Investor analysis", mg: "Management commentary"}[cur];
+  refreshTips(document); refreshLinks(document); I18N.apply(document.body);
+}
+document.getElementById("langBtn").onclick = () => setLang(I18N.lang === "ar" ? "en" : "ar");
+
+renderLedes(); renderHeader(); buildTabs(); show(location.hash.slice(1) || "summary");
+
+applyTips(document);
+(function(){ let l = "en"; try{ l = localStorage.getItem("elm-lang") || "en"; }catch(e){} if(l === "ar") setLang("ar"); })();
+if(document.fonts && document.fonts.load){ document.fonts.load('16px SARSymbol', '\u20C1').then(() => { Object.keys(rendered).forEach(k => delete rendered[k]); show(current); }).catch(() => {}); }
+</script>
+</body>
+</html>
