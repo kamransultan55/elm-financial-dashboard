@@ -476,6 +476,34 @@ html[dir=rtl] #tipbox{border-right-color:var(--tc,var(--c3))}
 .tickerbox,html[dir=rtl] .tickerbox{align-items:stretch!important}
 .tbtns{justify-content:flex-end}
 html[dir=rtl] .tbtns{justify-content:flex-end}
+
+/* ===== section headings, expandable charts, identity-coloured tooltip header ===== */
+h2.sec{font-size:22px;font-weight:800;margin:10px 0 6px;padding-inline-start:12px;border-inline-start:5px solid #f16845;line-height:1.2}
+.lede{color:var(--muted)}
+.lede b:first-child{color:var(--c4);font-weight:800}
+#tipbox .tt{margin:-12px -14px 9px;padding:8px 14px;background:var(--tc,var(--c3));color:#0C1D46;border-radius:9px 9px 0 0;font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+#tipbox .gl i{color:var(--tc,var(--c3));opacity:1;filter:brightness(.7)}
+#tipbox .gl b{color:#0C1D46}
+.card h3 .mx{margin-inline-start:8px;vertical-align:middle;width:26px;height:24px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--c4);border-radius:7px;cursor:pointer;padding:0}
+.card h3 .mx:hover{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 16%,transparent)}
+.card h3 .mx svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmdl{position:fixed;inset:0;z-index:9500;background:rgba(6,10,26,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.cmdl.on{display:flex}
+.cmdl .cbox{width:min(1280px,100%);height:min(88vh,860px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.cmdl .chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-bottom:1px solid var(--line);border-top:4px solid #f16845}
+.cmdl .chead h3{margin:0;font-size:18px;flex:1 1 280px}
+.cmdl .ctools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmdl .ctools .sep{width:1px;height:22px;background:var(--line)}
+.cmdl .cb{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.cmdl .cb:hover{border-color:var(--c4)}
+.cmdl .cb.on{background:var(--c4);color:#06142f;border-color:var(--c4)}
+.cmdl .sc{display:inline-flex;align-items:center;gap:7px}
+.cmdl .sc i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.cmdl .sc.off{opacity:.45;text-decoration:line-through}
+.cmdl .cx{margin-inline-start:auto;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.cmdl .cbody{flex:1;min-height:0;padding:14px 20px 8px;position:relative}
+.cmdl .cbody canvas{width:100%!important;height:100%!important}
+.cmdl .cfoot{padding:6px 20px 12px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1049,6 +1077,7 @@ function applySources(){
     });
   });
   refreshLinks(document);
+  if(typeof addMax === "function") addMax(document);
 }
 function renderRegister(){
   const box = document.getElementById("srcReg"); if(box){
@@ -1559,6 +1588,69 @@ $("#updBtn").onclick = openUpd;
   document.addEventListener("focusin", e => { const b = e.target.closest && e.target.closest(".sm"); if(b) show(b); });
   pop.addEventListener("mouseenter", () => clearTimeout(t)); pop.addEventListener("mouseleave", later);
   addEventListener("scroll", hide, {passive: true}); addEventListener("hashchange", hide);
+})();
+
+
+/* ================================================================== EXPANDABLE CHARTS */
+(function(){
+  const m = document.createElement("div"); m.className = "cmdl"; m.id = "chartMdl";
+  m.innerHTML = '<div class="cbox"><div class="chead"><h3 id="cmT"></h3><div class="ctools" id="cmTools"></div><button class="cx" id="cmX" aria-label="Close">✕</button></div><div class="cbody"><canvas id="cmCanvas"></canvas></div><div class="cfoot" id="cmFoot"></div></div>';
+  document.body.appendChild(m);
+  let big = null;
+  const close = () => { m.classList.remove("on"); if(big){ big.destroy(); big = null; } };
+  window.closeChartModal = close;
+  m.addEventListener("click", e => { if(e.target === m) close(); });
+  document.getElementById("cmX").onclick = close;
+  addEventListener("keydown", e => { if(e.key === "Escape" && m.classList.contains("on")) close(); });
+  const ICON = '<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  window.addMax = function(root){
+    const ar = window.I18N && I18N.lang === "ar";
+    (root || document).querySelectorAll(".card").forEach(card => {
+      const cv = card.querySelector(".chart canvas"), h = card.querySelector("h3"); if(!cv || !h) return;
+      const ex = h.querySelector(".mx"); if(ex){ ex.title = ar ? "تكبير الرسم — تفاعل مع الأرقام" : "Expand chart — explore the numbers"; ex.setAttribute("aria-label", ex.title); return; }
+      const b = document.createElement("button"); b.type = "button"; b.className = "mx"; b.innerHTML = ICON;
+      b.title = ar ? "تكبير الرسم — تفاعل مع الأرقام" : "Expand chart — explore the numbers"; b.setAttribute("aria-label", b.title);
+      b.onclick = e => { e.stopPropagation(); openBig(cv.id, h); };
+      h.appendChild(b);
+    });
+  };
+  function openBig(id, h){
+    const src = charts[id]; if(!src) return;
+    const ar = window.I18N && I18N.lang === "ar", T2 = (en, a) => ar ? a : en;
+    const hc = h.cloneNode(true); hc.querySelectorAll(".mx,.info").forEach(x => x.remove());
+    document.getElementById("cmT").textContent = hc.textContent.trim();
+    const full = {labels: (src.config.data.labels || []).slice(), sets: src.config.data.datasets.map(d => (d.data || []).slice())};
+    const cfg = {type: src.config.type, data: {labels: full.labels.slice(), datasets: src.config.data.datasets.map((d, i) => Object.assign({}, d, {data: full.sets[i].slice()}))},
+                 options: Object.assign({}, src.config.options, {maintainAspectRatio: false, responsive: true, animation: {duration: 350}})};
+    m.classList.add("on");
+    if(big) big.destroy();
+    big = new Chart(document.getElementById("cmCanvas"), cfg);
+    const tools = document.getElementById("cmTools"); tools.innerHTML = "";
+    const n = full.labels.length;
+    if(n > 12){
+      [[0, T2("All", "الكل")], [12, T2("Last 12", "آخر 12")], [8, T2("Last 8", "آخر 8")], [4, T2("Last 4", "آخر 4")]].forEach(([k, lbl], i) => {
+        const b = document.createElement("button"); b.className = "cb" + (i === 0 ? " on" : ""); b.textContent = lbl;
+        b.onclick = () => {
+          tools.querySelectorAll(".cb.rg").forEach(x => x.classList.remove("on")); b.classList.add("on");
+          big.data.labels = k ? full.labels.slice(-k) : full.labels.slice();
+          big.data.datasets.forEach((d, j) => { d.data = k ? full.sets[j].slice(-k) : full.sets[j].slice(); }); big.update();
+        };
+        b.classList.add("rg"); tools.appendChild(b);
+      });
+      const sp = document.createElement("span"); sp.className = "sep"; tools.appendChild(sp);
+    }
+    big.data.datasets.forEach((d, i) => {
+      if(!d.label) return;
+      const col = typeof d.borderColor === "string" ? d.borderColor : (typeof d.backgroundColor === "string" ? d.backgroundColor : "#7f8fb5");
+      const b = document.createElement("button"); b.className = "cb sc"; b.style.setProperty("--c", col); b.innerHTML = `<i></i>${d.label}`;
+      b.onclick = () => { const vis = big.isDatasetVisible(i); big.setDatasetVisibility(i, !vis); b.classList.toggle("off", vis); big.update(); };
+      tools.appendChild(b);
+    });
+    const dl = document.createElement("button"); dl.className = "cb"; dl.textContent = T2("⭳ Image", "⭳ صورة");
+    dl.onclick = () => { const a = document.createElement("a"); a.download = (id || "chart") + ".png"; a.href = document.getElementById("cmCanvas").toDataURL("image/png"); a.click(); };
+    tools.appendChild(dl);
+    document.getElementById("cmFoot").textContent = T2("Click a series to hide or show it · hover the chart for exact values · Esc to close", "اضغط على السلسلة لإخفائها أو إظهارها · مرّر المؤشر على الرسم لرؤية القيم الدقيقة · Esc للإغلاق");
+  }
 })();
 
 const RENDER = {summary: () => RENDER_summary(), income: () => RENDER_income(), cost: () => RENDER_cost(), bs: () => RENDER_bs(), div: () => RENDER_div(), px: () => RENDER_px(), fc: () => RENDER_fc(), data: () => RENDER_data(), about: () => renderAbout()};
