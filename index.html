@@ -361,6 +361,7 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
 .tickerbox .btn.ib{width:32px;padding:0}
 .tick{white-space:nowrap}
 @media(max-width:1000px){.brand{flex-wrap:wrap}.tickerbox{flex-wrap:wrap!important}.brand .sub{white-space:normal}}
+#updBtn{display:none}body.owner #updBtn{display:inline-block}
 </style>
 </head>
 <body>
@@ -390,7 +391,7 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
         </div>
       </div>
       <div class="tickerbox">
-        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div style="font-size:11px;color:var(--hdr-muted)" id="hdrAsOf"></div></div>
+        <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div style="font-size:11px;color:var(--hdr-muted)" id="hdrAsOf"></div><div style="font-size:11px;color:var(--hdr-muted)" id="hdrUpd"></div></div>
         <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
         <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">عربي</button>
         <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
@@ -719,6 +720,8 @@ function renderHeader(){
   $("#hdrChg").textContent = sg(ch, 2) + " day";
   $("#hdrAsOf").textContent = `Close ${s.asof} · Market cap SAR ${fm(s.market_cap_m / 1000, 1)}bn`;
   $("#gen").textContent = D.generated;
+  const ar = window.I18N && I18N.lang === "ar", dd = new Date(D.pulled || D.built);
+  $("#hdrUpd").textContent = (ar ? "آخر تحديث للبيانات: " : "Data updated: ") + dd.toLocaleDateString(ar ? "ar-SA" : "en-GB", {day: "numeric", month: "short", year: "numeric"});
 }
 
 /* ================================================================== SUMMARY */
