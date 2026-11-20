@@ -350,6 +350,17 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
 @media(max-width:760px){.abbox{grid-template-columns:1fr}}
 .abbox .role{color:var(--c4);font-weight:700;font-size:13.5px;margin:-4px 0 14px}
 .abbox .ph a{margin-top:4px}
+
+.brand{flex-wrap:nowrap;gap:16px}
+.brandL{flex:1 1 0;min-width:0;flex-wrap:nowrap}
+.brandL>div:last-child{min-width:0}
+.brand h1{font-size:clamp(15px,1.5vw,20px)}
+.brand .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tickerbox{flex:0 0 auto;flex-wrap:nowrap!important;gap:8px}
+.tickerbox .btn{padding:5px 9px;white-space:nowrap}
+.tickerbox .btn.ib{width:32px;padding:0}
+.tick{white-space:nowrap}
+@media(max-width:1000px){.brand{flex-wrap:wrap}.tickerbox{flex-wrap:wrap!important}.brand .sub{white-space:normal}}
 </style>
 </head>
 <body>
@@ -381,7 +392,7 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
       <div class="tickerbox">
         <div class="tick"><span class="pxl" style="direction:ltr;unicode-bidi:isolate;display:inline-block"><span class="cur">SAR</span> <b id="hdrPrice"></b></span><span class="chg" id="hdrChg"></span><div style="font-size:11px;color:var(--hdr-muted)" id="hdrAsOf"></div></div>
         <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
-        <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">العربية</button>
+        <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">عربي</button>
         <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
         <button class="btn ib" id="themeBtn" title="Theme — light / dark" aria-label="Theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <button class="btn ib" onclick="window.print()" title="Print / save as PDF" aria-label="Print"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg></button>
@@ -1550,7 +1561,7 @@ function renderInvestor(){
 /* ------------------------------------------------------------------ language (English / Arabic) */
 function setLang(l){ if(typeof closeUpd === 'function') closeUpd();
   I18N.setDocLang(l); try{ localStorage.setItem("elm-lang", l); }catch(e){}
-  $("#langBtn").textContent = l === "ar" ? "English" : "العربية";
+  $("#langBtn").textContent = l === "ar" ? "EN" : "عربي";
   Chart.defaults.font.family = l === "ar" ? '"SARSymbol","Tajawal","Segoe UI",Tahoma,sans-serif' : '"SARSymbol","Segoe UI",system-ui,sans-serif';
   renderHeader(); renderLedes();
   I18N.apply(document.body);
