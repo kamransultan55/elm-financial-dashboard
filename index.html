@@ -348,6 +348,8 @@ html[dir=rtl] .sbox.chartsrc{right:auto;left:14px;justify-content:flex-start}
 .abbox .tx h3{margin-top:0}
 .abbox .tx p:last-child{margin-bottom:0}
 @media(max-width:760px){.abbox{grid-template-columns:1fr}}
+.abbox .role{color:var(--c4);font-weight:700;font-size:13.5px;margin:-4px 0 14px}
+.abbox .ph a{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1245,11 +1247,10 @@ function renderAbout(){
     [T2("At Elm since","في علم منذ"), T2("2013 — more than a decade across finance, sales, marketing and data units","2013 — أكثر من عقد في المالية والمبيعات والتسويق ووحدات البيانات")]];
   const ICO = ["activity", "target", "calc", "layers", "receipt", "flag", "gift", "calendar"];
   $("#aboutBody").innerHTML = `<div class="abbox"><div class="ph"><img id="abImg" src="assets/author.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="av2" style="display:none">KA</div>
-    <b>${T2("Kamran Ahmed","كامران أحمد")}</b><span>${T2("Senior Principal Consultant — Data & Analytics · Data Architect","مستشار أول رئيسي — البيانات والتحليلات · مهندس بيانات")}</span>
     <a href="${LI}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-    <div class="tx"><h3>${T2("Data domain expert — large-scale data, automation &amp; agentic AI","خبير في مجال البيانات — البيانات الضخمة والأتمتة والذكاء الاصطناعي الوكيلي")}</h3>
-    <p>${T2("Kamran has worked at Elm since 2013, helping the company turn data into decisions. Over the years he has served the Finance function, Sales, Indirect Sales, Marketing and a range of data units — a trusted adviser who bridges business questions and technical delivery.",
-      "يعمل كامران في شركة علم منذ عام 2013، ويسهم في تحويل البيانات إلى قرارات. وقد خدم خلال هذه السنوات الإدارة المالية والمبيعات والمبيعات غير المباشرة والتسويق ومجموعة من وحدات البيانات، بصفته مستشارًا موثوقًا يربط بين الأسئلة التجارية والتنفيذ التقني.")}</p>
+    <div class="tx"><h3>${T2("Kamran Ahmed","كامران أحمد")}</h3><div class="role">${T2("Senior Principal Consultant — Data &amp; Analytics · Data Architect","مستشار أول رئيسي — البيانات والتحليلات · مهندس بيانات")}</div>
+    <p>${T2("Kamran is currently a data domain expert, handling large-scale data, automation and agentic AI. He has worked at Elm since 2013, helping the company turn data into decisions. Over the years he has served the Finance function, Sales, Indirect Sales, Marketing and a range of data units — a trusted adviser who bridges business questions and technical delivery.",
+      "يعمل كامران حاليًا كخبير في مجال البيانات، ويتولى البيانات واسعة النطاق والأتمتة والذكاء الاصطناعي الوكيلي. وهو في شركة علم منذ عام 2013، ويسهم في تحويل البيانات إلى قرارات. وقد خدم خلال هذه السنوات الإدارة المالية والمبيعات والمبيعات غير المباشرة والتسويق ومجموعة من وحدات البيانات، بصفته مستشارًا موثوقًا يربط بين الأسئلة التجارية والتنفيذ التقني.")}</p>
     <p>${T2("He has designed very complex financial reports and executive dashboards and implemented numerous data-warehouse solutions for client projects and Elm's internal products. Today his main focus is agentic AI and automation: building LLM-based solutions and automating what used to be manual — modernizing legacy data access, reporting and dashboard creation into automated, AI-assisted processes.",
       "صمّم تقارير مالية ولوحات تنفيذية بالغة التعقيد، ونفّذ العديد من حلول مستودعات البيانات لمشاريع العملاء والمنتجات الداخلية في علم. ويتركّز عمله اليوم على الذكاء الاصطناعي الوكيلي والأتمتة: بناء حلول قائمة على النماذج اللغوية وأتمتة ما كان يُنجز يدويًا، وتحديث الوصول التقليدي للبيانات والتقارير ولوحات المؤشرات إلى عمليات مؤتمتة مدعومة بالذكاء الاصطناعي.")}</p>
     <p>${T2("Beyond delivery, he advises teams on data, AI and architecture and mentors young professionals starting their careers in the field.",
