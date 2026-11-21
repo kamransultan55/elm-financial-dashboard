@@ -1224,7 +1224,7 @@ function renderNotices(){
   if(dt) dt.innerHTML = `<span class="dl">${T2("Disclaimer", "إخلاء مسؤولية")}</span>` +
     `<span class="dseg"><i class="ok">✓</i><b>${T2("Public data only", "بيانات عامة فقط")}</b> <em>${T2("Saudi Exchange (Tadawul)", "السوق المالية السعودية (تداول)")}</em></span>` +
     `<span class="dseg"><i class="ok">✓</i><b>${T2("No confidential or internal", "لا بيانات سرية أو داخلية")}</b> <em>${T2("Elm data", "لدى علم")}</em></span>` +
-    `<span class="dseg"><i class="wn">!</i><b>${T2("Not advice", "ليست نصيحة")}</b> <em>${T2("figures unaudited · forecasts illustrative", "الأرقام غير مدققة · التوقعات توضيحية")}</em></span>`;
+    `<span class="dseg"><i class="wn">!</i><b>${T2("Not investment advice", "ليست نصيحة استثمارية")}</b> <em>${T2("Forecasts are examples, not promises. Figures are not audited.", "التوقعات أمثلة توضيحية وليست وعودًا. الأرقام غير مدققة.")}</em></span>`;
   const f = document.getElementById("foot"); if(!f) return;
   const ic1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>';
   const ic2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
