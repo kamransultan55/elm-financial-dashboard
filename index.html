@@ -682,6 +682,20 @@ html[dir=rtl] .icard{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc
 @keyframes rbData{to{stroke-dashoffset:-14}}
 @media(prefers-reduced-motion:reduce){.aiLogo *{animation:none!important}}
 .aib .adg{margin:0}
+
+/* ===== one corner standard: chamfered top-right + bottom-left everywhere ===== */
+.card:has(.chart),.card:has(.tablewrap){position:relative;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .card:has(.chart),html[dir=rtl] .card:has(.tablewrap){clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.card:has(.chart)::before,.card:has(.tablewrap)::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ic,var(--c4));pointer-events:none}
+.card:has(.chart) .info:hover::after,.card:has(.tablewrap) .info:hover::after{display:none}
+.aib{position:relative;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+html[dir=rtl] .aib{clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.aib::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#f16845}
+.notice{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+html[dir=rtl] .notice{clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.notice .nfoot{margin-bottom:0}
 </style>
 </head>
 <body>
