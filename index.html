@@ -707,9 +707,9 @@ html[dir=rtl] .aiNote{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),cal
 .aiNote.mgnote .sbox{flex:0 0 auto}
 @media(max-width:700px){.aiNote.mgnote{flex-wrap:wrap}}
 /* ===== standalone tables: same corner standard (top line = border so it stays put when the table scrolls) ===== */
-.tablewrap:not(.card .tablewrap){border:0!important;border-top:3px solid var(--c4)!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+.tablewrap:not(.card .tablewrap):not(.tframe .tablewrap){border:0!important;border-top:3px solid var(--c4)!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
   clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-html[dir=rtl] .tablewrap:not(.card .tablewrap){clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+html[dir=rtl] .tablewrap:not(.card .tablewrap):not(.tframe .tablewrap){clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
 /* ===== every remaining plain card follows the same standard ===== */
 .card:not(.kpi){position:relative;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
   clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
@@ -727,8 +727,8 @@ table.t tbody tr:nth-child(even):not([class]) td{background:color-mix(in srgb,va
 table.t tr:hover td{background:color-mix(in srgb,var(--c4) 13%,var(--panel))!important}
 table.t th:first-child,table.t td:first-child{padding-inline-start:22px}
 table.t td:last-child,table.t th:last-child{padding-inline-end:24px}
-.tablewrap:not(.card .tablewrap){padding-bottom:22px}
-.tablewrap:not(.card .tablewrap) table.t tbody tr:last-child td{border-bottom:0}
+.tablewrap:not(.card .tablewrap):not(.tframe .tablewrap){padding-bottom:22px}
+.tablewrap:not(.card .tablewrap):not(.tframe .tablewrap) table.t tbody tr:last-child td{border-bottom:0}
 table.t th:first-child{background:color-mix(in srgb,var(--c4) 14%,var(--panel))}
 /* ===== chart grid: equal gaps, equal heights, chart fills its card, filters sit on the title row ===== */
 .grid.cols2{gap:18px;align-items:stretch}
@@ -741,6 +741,14 @@ table.t th:first-child{background:color-mix(in srgb,var(--c4) 14%,var(--panel))}
 .card:has(.chart):has(.toolbar) .note{padding-inline-end:200px}
 .view > .grid + .grid,.view > .grid + .card,.view > .card + .grid,.view > .card + .card,.view > div > .grid + .grid{margin-top:18px!important}
 .grid.kpis{margin-bottom:18px!important}
+/* ===== framed tables: the frame carries the cut corners and background; the table scrolls inside with padding ===== */
+.tframe{position:relative;background:var(--panel);border-top:3px solid var(--c4);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px 16px;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .tframe{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.tframe .tablewrap{border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;padding:0!important;background:transparent}
+.tframe .tablewrap::-webkit-scrollbar{width:10px;height:10px}
+.tframe .tablewrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--c4) 45%,var(--line));border-radius:6px}
+.tframe .tablewrap::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body>
@@ -1334,6 +1342,7 @@ function applySources(){
   });
   refreshLinks(document);
   if(typeof addMax === "function") addMax(document);
+  if(typeof frameTables === "function") frameTables(document);
 }
 function renderRegister(){
   const box = document.getElementById("srcReg"); if(box){
@@ -1909,6 +1918,12 @@ $("#updBtn").onclick = openUpd;
   }
 })();
 
+function frameTables(root){
+  (root || document).querySelectorAll(".tablewrap").forEach(w => {
+    if(w.closest(".card") || w.parentElement.classList.contains("tframe")) return;
+    const f = document.createElement("div"); f.className = "tframe"; w.parentNode.insertBefore(f, w); f.appendChild(w);
+  });
+}
 const RENDER = {summary: () => RENDER_summary(), income: () => RENDER_income(), cost: () => RENDER_cost(), bs: () => RENDER_bs(), div: () => RENDER_div(), px: () => RENDER_px(), fc: () => RENDER_fc(), data: () => RENDER_data(), about: () => renderAbout()};
 var RENDER_summary, RENDER_income, RENDER_cost, RENDER_bs, RENDER_div, RENDER_px, RENDER_fc, RENDER_data;
 /* ------------------------------------------------------------------ hover explanations */
