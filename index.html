@@ -614,6 +614,21 @@ html[dir=rtl] .mgcard{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),cal
 @media(max-width:900px){.mgcols{grid-template-columns:1fr}.mcol+.mcol{border-inline-start:0;border-top:1px solid var(--line)}}
 .mgb>li>i{margin-top:3px;line-height:1.6;width:14px;text-align:center}
 .mgk b.mb2{color:var(--ink);margin:0;font-size:13px}
+
+.mgsrc{padding:8px 22px 8px;border-top:1px solid var(--line);margin-top:4px}
+.mgsrc .sbox{justify-content:flex-start}
+.mbl{margin-top:14px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.mblt{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.mblr{display:grid;grid-template-columns:22px minmax(110px,170px) 1fr 62px;gap:10px;align-items:center;padding:5px 0;font-size:12.5px}
+.mbi{width:22px;height:22px;display:grid;place-items:center;color:var(--c4)}
+.mbi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mbn{color:var(--ink);font-weight:600;line-height:1.25}
+.mbar{position:relative;height:8px;background:color-mix(in srgb,var(--muted) 16%,transparent);border-radius:4px;direction:ltr}
+.mbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted);opacity:.6}
+.mbar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.mbar i.u{background:var(--pos)}.mbar i.d{background:var(--neg)}
+.mblr b{text-align:end;direction:ltr;unicode-bidi:isolate;font-weight:800}
+.mblr b.u{color:var(--pos)}.mblr b.d{color:var(--neg)}
 </style>
 </head>
 <body>
@@ -1922,20 +1937,32 @@ function renderMgmt(){
   const cls = i => { const t = (en[i] || [""])[0].toLowerCase(); const m = /net profit/.test(t) ? "np" : /sales|revenue/.test(t) ? "rev" : "";
     const g = /same quarter/.test(t) ? "yoy" : /previous one|previous quarter/.test(t) ? "qoq" : /same period|current period/.test(t) ? "ytd" : ""; return {m, g}; };
   const GL = {yoy: T2("Quarter vs same quarter last year", "الربع مقابل الربع المماثل من العام السابق"), qoq: T2("Quarter vs previous quarter", "الربع مقابل الربع السابق"), ytd: T2("Year-to-date vs same period last year", "الفترة الحالية مقابل الفترة المماثلة من العام السابق")};
+  const srcLine = () => `<div class="mgsrc">${srcBox(["ann:" + c.id + "|" + T2("Elm results announcement · ", "إعلان نتائج علم · ") + c.date], "")}</div>`;
   const groups = {}, notes = [];
   rows.forEach((r, i) => { const k = cls(i); if(k.m && k.g){ (groups[k.g] = groups[k.g] || {})[k.m] = r; } else notes.push(r); });
+  const BLN = ar ? [["قطاع الأعمال الرقمية", "line", "الأعمال الرقمية"], ["قطاع إسناد الأعمال", "layers", "إسناد الأعمال"], ["قطاع الخدمات الاحترافية", "target", "الخدمات الاحترافية"]]
+                 : [["Digital Business", "line", "Digital Business"], ["Business Process Outsourcing", "layers", "Business Process Outsourcing"], ["Professional Services", "target", "Professional Services"]];
+  const blocks = r => {
+    const t = clean(r[1]), out = [];
+    BLN.forEach(([nm, ic, lbl]) => { const i = t.indexOf(nm); if(i < 0) return; const m = t.slice(i).match(/(\d[\d,]*(?:\.\d+)?)%/); if(!m) return;
+      const pre = t.slice(Math.max(0, i - 90), i + nm.length + 30), d = lastDir(pre) || "u"; out.push({ic, lbl, v: (d === "d" ? -1 : 1) * parseFloat(m[1].replace(/,/g, ""))}); });
+    if(out.length < 2) return "";
+    const mx = Math.max(...out.map(o => Math.abs(o.v)));
+    return `<div class="mbl"><div class="mblt">${T2("Business-line revenue change", "تغير إيرادات قطاعات الأعمال")}</div>` + out.map(o => `<div class="mblr"><span class="mbi">${icon(o.ic)}</span><span class="mbn">${esc(o.lbl)}</span>
+      <span class="mbar"><i class="${o.v < 0 ? "d" : "u"}" style="width:${Math.max(4, Math.abs(o.v) / mx * 50)}%;${o.v < 0 ? "right:50%" : "left:50%"}"></i></span><b class="${o.v < 0 ? "d" : "u"}">${o.v < 0 ? "−" : "+"}${Math.abs(o.v).toFixed(2)}%</b></div>`).join("") + `</div>`;
+  };
   const col = (kind, r) => {
     const ss = sents(r[1]), lead = ss[0] || "", rest = ss.slice(1);
     const hm = clean(r[1]).match(/(\d[\d,]*(?:\.\d+)?)%\s*\(([^)]*)\)/), d = dirIn(clean(r[1]).slice(0, 220)) || "u";
     const kpi = hm ? `<div class="mgk ${d}"><b>${d === "d" ? "−" : "+"}${hm[1]}%</b><span>${hl(hm[2])}</span></div>` : "";
     return `<div class="mcol"><div class="mch"><b>${kind === "rev" ? T2("Revenue", "الإيرادات") : T2("Net profit", "صافي الربح")}</b>${kpi}</div>
-      <p class="mgl">${hl(lead)}</p>${rest.length ? `<ul class="mgb">${rest.map(bullet).join("")}</ul>` : ""}</div>`;
+      <p class="mgl">${hl(lead)}</p>${rest.length ? `<ul class="mgb">${rest.map(bullet).join("")}</ul>` : ""}${kind === "rev" ? blocks(r) : ""}</div>`;
   };
   let h = `<div class="aiNote">${T2("Published by Elm on Tadawul with the results announcement of", "نشرته علم على تداول مع إعلان النتائج بتاريخ")} <b>${c.date}</b> — ${T2("shown as released (English).", "معروض كما نُشر (العربية).")} ${srcBox(["ann:" + c.id + "|" + T2("Open the announcement", "افتح الإعلان")], "")}</div>`;
   ["yoy", "qoq", "ytd"].forEach(g => { const gr = groups[g]; if(!gr) return;
-    h += `<div class="mgcard"><div class="mgcap">${GL[g]}</div><div class="mgcols">${gr.rev ? col("rev", gr.rev) : ""}${gr.np ? col("np", gr.np) : ""}</div></div>`; });
+    h += `<div class="mgcard"><div class="mgcap">${GL[g]}</div><div class="mgcols">${gr.rev ? col("rev", gr.rev) : ""}${gr.np ? col("np", gr.np) : ""}</div>${srcLine()}</div>`; });
   if(notes.length) h += `<div class="mgcard"><div class="mgcap">${T2("Notes from the announcement", "ملاحظات من الإعلان")}</div><div class="mgcols">` + notes.map(r =>
-    `<div class="mcol"><div class="mch"><b>${esc(r[0])}</b></div><ul class="mgb">${sents(r[1]).map(bullet).join("")}</ul></div>`).join("") + "</div></div>";
+    `<div class="mcol"><div class="mch"><b>${esc(r[0])}</b></div><ul class="mgb">${sents(r[1]).map(bullet).join("")}</ul></div>`).join("") + "</div>" + srcLine() + "</div>";
   box.innerHTML = h; refreshLinks(box); applyTips(document);
 }
 function renderInvestor(){
