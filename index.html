@@ -749,6 +749,19 @@ html[dir=rtl] .tframe{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),cal
 .tframe .tablewrap::-webkit-scrollbar{width:10px;height:10px}
 .tframe .tablewrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--c4) 45%,var(--line));border-radius:6px}
 .tframe .tablewrap::-webkit-scrollbar-track{background:transparent}
+/* ===== one scrollbar style everywhere ===== */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--c4) 45%,var(--line)) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--c4) 45%,var(--line));border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--c4);background-clip:padding-box}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
+/* ===== uniform inner padding for every chart / table card: title row 22px from the top, source chip on the same line ===== */
+.card:has(.chart),.card:has(.tablewrap){padding:24px 22px 18px}
+.card:has(.chart) h3,.card:has(.tablewrap) h3{margin-top:0;line-height:26px}
+.card:has(.chart) .sbox.chartsrc,.card:has(.tablewrap) .sbox.chartsrc{top:24px;right:22px}
+html[dir=rtl] .card:has(.chart) .sbox.chartsrc,html[dir=rtl] .card:has(.tablewrap) .sbox.chartsrc{right:auto;left:22px}
+.card:has(.chart) .toolbar{top:56px;inset-inline-end:22px}
+.card:has(.chart) .note{margin-bottom:10px}
 </style>
 </head>
 <body>
