@@ -1870,7 +1870,12 @@ function openUpd(){
       steps.forEach((_, k) => { const li = $("#st" + k); li.className = (done || (j.state !== "idle" && k < j.step)) ? "ok" : (run && k === j.step ? "now" : (err && k === j.step ? "bad" : "")); });
       $("#goBtn").disabled = run; $("#cancelBtn").style.display = run ? "inline-block" : "none";
       const m = $("#updMsg"); if(j.state === "idle"){ m.style.display = "none"; }
-      else { m.className = "msg " + (done ? "ok" : err ? "er" : ""); m.textContent = (j.msg || "") + (run && j.elapsed != null ? "  (" + j.elapsed + "s)" : "") + (err && j.log ? "\n" + j.log : ""); m.style.display = "block"; }
+      else {
+        let extra = "";
+        if(run && j.collector_seen) extra = T2("\n✔ The Elm collector is running on the Tadawul tab — keep that tab open.", "\n✔ أداة الجمع تعمل على تبويب تداول — أبقِ التبويب مفتوحًا.");
+        else if(run && j.elapsed > 45){ extra = T2("\n⚠ Tadawul opened, but the Elm collector did not start in your browser. It is probably not installed there yet: do the one-time setup below (Tampermonkey, then the collector), then press Update everything again.", "\n⚠ فُتحت تداول لكن أداة الجمع لم تبدأ في متصفحك. غالبًا لم تُثبَّت بعد: نفّذ الإعداد لمرة واحدة أدناه (Tampermonkey ثم الأداة) ثم اضغط تحديث كل شيء مرة أخرى."); const su = document.querySelector(".usetup"); if(su) su.open = true; }
+        m.className = "msg " + (done ? "ok" : (err || extra.indexOf("⚠") >= 0) ? "er" : "");
+        m.textContent = (j.msg || "") + (run && j.elapsed != null ? "  (" + j.elapsed + "s)" : "") + extra + (err && j.log ? "\n" + j.log : ""); m.style.display = "block"; }
       $("#pubBox").style.display = done ? "block" : "none";
       if(done){ $("#pubNote").textContent = T2("Publishes only the public website files. Excel, CSV and raw data never leave this PC. Repository: ", "ينشر ملفات الموقع العامة فقط. لا يغادر Excel وCSV والبيانات الخام هذا الجهاز. المستودع: ") + (OWNER.publish_remote || T2("none connected yet", "لا يوجد مستودع مرتبط بعد")); }
       if(!run) clearInterval(updTimer);
