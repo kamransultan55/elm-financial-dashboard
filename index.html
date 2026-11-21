@@ -767,6 +767,11 @@ p.lede{max-width:none}
 .srcline{align-items:center}
 .srcline .sn{margin-inline-start:12px;padding:3px 12px;border-inline-start:3px solid #f16845;background:color-mix(in srgb,#f16845 11%,transparent);color:#f7a573;font-weight:600;font-size:12.5px}
 :root[data-theme="light"] .srcline .sn{color:#b4432a}
+/* ===== sources row moves up beside the section heading; hint becomes a rounded pill ===== */
+.view{position:relative}
+.view > .srcline{position:absolute;top:10px;inset-inline-end:16px;margin:0;justify-content:flex-end;flex-wrap:nowrap;z-index:2}
+.srcline .sn{margin-inline-start:6px;padding:4px 14px;border:1px solid color-mix(in srgb,#f16845 60%,transparent);border-inline-start-width:1px;border-radius:999px;background:color-mix(in srgb,#f16845 12%,transparent);color:#f7a573;font-weight:600;font-size:12.5px;white-space:nowrap}
+@media(max-width:1280px){.view > .srcline{position:static;flex-wrap:wrap;margin:0 0 16px}.srcline .sn{white-space:normal}}
 </style>
 </head>
 <body>
