@@ -706,6 +706,19 @@ html[dir=rtl] .aiNote{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),cal
 .aiNote.mgnote .mgnt{flex:1;min-width:0;font-size:13.5px;line-height:1.5}
 .aiNote.mgnote .sbox{flex:0 0 auto}
 @media(max-width:700px){.aiNote.mgnote{flex-wrap:wrap}}
+/* ===== standalone tables: same corner standard (top line = border so it stays put when the table scrolls) ===== */
+.tablewrap:not(.card .tablewrap){border:0!important;border-top:3px solid var(--c4)!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .tablewrap:not(.card .tablewrap){clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+/* ===== every remaining plain card follows the same standard ===== */
+.card:not(.kpi){position:relative;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .card:not(.kpi){clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.card:not(.kpi):not(:has(.chart)):not(:has(.tablewrap))::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ic,var(--c4));pointer-events:none}
+.card:not(.kpi) .info:hover::after{display:none}
+.card .tablewrap{border-radius:0}
+.lab .card.ctrlcol{position:sticky!important;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:1000px){.lab .card.ctrlcol{position:relative!important;max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
