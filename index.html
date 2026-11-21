@@ -696,6 +696,16 @@ html[dir=rtl] .aib{clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(1
 .notice{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 html[dir=rtl] .notice{clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
 .notice .nfoot{margin-bottom:0}
+/* ===== notes in the shared tile style ===== */
+.aiNote{position:relative;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .aiNote{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.aiNote::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#f16845}
+.aiNote.mgnote{display:flex;align-items:center;gap:14px;padding:14px 22px 12px;background:var(--panel)}
+.aiNote.mgnote .chip{width:34px;height:34px;flex:0 0 auto;margin:0;--ic:var(--c3)}
+.aiNote.mgnote .mgnt{flex:1;min-width:0;font-size:13.5px;line-height:1.5}
+.aiNote.mgnote .sbox{flex:0 0 auto}
+@media(max-width:700px){.aiNote.mgnote{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -2025,7 +2035,7 @@ function renderMgmt(){
     return `<div class="mcol"><div class="mch"><b>${kind === "rev" ? T2("Revenue", "الإيرادات") : T2("Net profit", "صافي الربح")}</b>${kpi}</div>
       <p class="mgl">${hl(lead)}</p>${rest.length ? `<ul class="mgb">${rest.map(bullet).join("")}</ul>` : ""}${kind === "rev" ? blocks(r) : ""}</div>`;
   };
-  let h = `<div class="aiNote">${T2("Published by Elm on Tadawul with the results announcement of", "نشرته علم على تداول مع إعلان النتائج بتاريخ")} <b>${c.date}</b> — ${T2("shown as released (English).", "معروض كما نُشر (العربية).")} ${srcBox(["ann:" + c.id + "|" + T2("Open the announcement", "افتح الإعلان")], "")}</div>`;
+  let h = `<div class="aiNote mgnote"><span class="chip">${icon("receipt")}</span><span class="mgnt">${T2("Published by Elm on Tadawul with the results announcement of", "نشرته علم على تداول مع إعلان النتائج بتاريخ")} <b>${c.date}</b> — ${T2("shown as released (English).", "معروض كما نُشر (العربية).")}</span>${srcBox(["ann:" + c.id + "|" + T2("Open the announcement", "افتح الإعلان")], "")}</div>`;
   ["yoy", "qoq", "ytd"].forEach(g => { const gr = groups[g]; if(!gr) return;
     h += `<div class="mgcard"><div class="mgcap">${GL[g]}</div><div class="mgcols">${gr.rev ? col("rev", gr.rev) : ""}${gr.np ? col("np", gr.np) : ""}</div>${srcLine()}</div>`; });
   if(notes.length) h += `<div class="mgcard"><div class="mgcap">${T2("Notes from the announcement", "ملاحظات من الإعلان")}</div><div class="mgcols">` + notes.map(r =>
