@@ -783,6 +783,18 @@ p.lede{max-width:none}
 .srcline a.pill-l{padding:1px 9px;border:1px solid color-mix(in srgb,var(--c4) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--c4) 8%,transparent);color:var(--c4);font-weight:600;font-size:11.5px;text-decoration:none}
 .srcline a.pill-l:hover{background:color-mix(in srgb,var(--c4) 20%,transparent);text-decoration:none}
 .srcline .sn{font-size:12px}
+
+.mdl .act.big{font-size:16px;padding:13px 30px;border-radius:10px}
+.mdl .ubig{margin:14px 0 6px}
+.mdl .ustep{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.mdl .ustep li{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.mdl .ustep li i{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;background:color-mix(in srgb,var(--muted) 20%,transparent)}
+.mdl .ustep li.now{color:var(--ink);border-color:var(--c4)}.mdl .ustep li.now i{background:var(--c4);color:#06142f;animation:uPulse 1.2s ease-in-out infinite}
+.mdl .ustep li.ok{color:var(--ink)}.mdl .ustep li.ok i{background:var(--pos);color:#06142f}.mdl .ustep li.ok i::before{content:"✓"}.mdl .ustep li.ok i{font-size:0}.mdl .ustep li.ok i::before{font-size:13px}
+.mdl .ustep li.bad{border-color:var(--neg);color:var(--ink)}.mdl .ustep li.bad i{background:var(--neg);color:#fff}
+@keyframes uPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.mdl .usetup{margin-top:14px;border:1px solid var(--line);padding:8px 14px;font-size:13px}.mdl .usetup summary{cursor:pointer;font-weight:700}
+.mdl .usetup ol{padding-inline-start:20px;line-height:2}
 </style>
 </head>
 <body>
@@ -1832,38 +1844,42 @@ function openUpd(){
       }catch(e){ msg(T2("Could not check right now — please try again.","تعذّر التحقق الآن — يُرجى المحاولة لاحقًا."), "er"); }
     };
   } else {
-    box.innerHTML = head + `<ol>
-      <li><b>${T2("Easiest — automatic mode (one-time setup):","الأسهل — الوضع التلقائي (إعداد لمرة واحدة):")}</b> ${T2("install the Tampermonkey extension, then","ثبّت إضافة Tampermonkey ثم")} <a class="act" href="/api/elm-collector.user.js" target="_blank">${T2("install the Elm auto-collector","ثبّت أداة الجمع التلقائي")}</a> ${T2("Afterwards just double-click <b>Update-Now.bat</b>: it opens Tadawul, collects everything, rebuilds and publishes by itself.","وبعدها انقر مرتين على <b>Update-Now.bat</b>: يفتح تداول ويجمع كل شيء ويعيد البناء وينشر تلقائيًا.")}</li>
-      <li><b>${T2("Manual alternative:","بديل يدوي:")}</b> ${T2("drag this button to your browser's bookmarks bar:","اسحب هذا الزر إلى شريط المفضلة في المتصفح:")} <a class="act bm" id="bmLink" href="#">⭳ Elm collector</a></li>
-      <li>${T2("Open the Saudi Exchange (Tadawul) Elm page and click that bookmark. It walks you through four public pages (company profile, announcements, dividends, prices) — click the bookmark on each as it asks.","افتح صفحة علم في تداول ثم اضغط على المفضلة. سترشدك عبر أربع صفحات عامة (ملف الشركة، الإعلانات، التوزيعات، الأسعار) — اضغط المفضلة في كل صفحة عند الطلب.")}
-        <br><a class="act" target="_blank" rel="noopener" href="https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/company-profile-main/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziTR3NDIw8LAz83d2MXA0C3SydAl1c3Q0NvE30I4EKzBEKDMKcTQzMDPxN3H19LAzdTU31w8syU8v1wwkpK8hOMgUA-oskdg!!/?companySymbol=7203&locale=en">${T2("Open Tadawul — Elm page ↗","افتح صفحة علم في تداول ↗")}</a></li>
-      <li>${T2("When it has downloaded <b>elm_pull_….json</b>, come back here and press Apply. The Excel workbook, CSV files and this dashboard are rebuilt from it.","بعد تنزيل الملف <b>elm_pull_….json</b> عُد إلى هنا واضغط تطبيق. سيُعاد بناء ملف Excel وملفات CSV وهذه اللوحة منه.")}
-        <br><span id="pullInfo" class="note"></span><br><button class="act pri" id="applyBtn">${T2("Apply latest pull","تطبيق آخر ملف")}</button></li>
-      <li>${T2("Optional — publish the refreshed website (public bundle only; Excel/CSV and raw data never leave this PC):","اختياري — نشر الموقع المحدَّث (الحزمة العامة فقط؛ لا يغادر ملف Excel وCSV والبيانات الخام هذا الجهاز):")}
-        <br><button class="act" id="pubBtn">${T2("Build &amp; publish website","بناء الموقع ونشره")}</button></li></ol>
+    const KEY = "elm-collector-ready"; let ready = false; try{ ready = localStorage.getItem(KEY) === "1"; }catch(e){}
+    const steps = [T2("Open Tadawul in your browser", "فتح تداول في متصفحك"), T2("Collect the four pages (automatic)", "جمع الصفحات الأربع (تلقائي)"), T2("Rebuild Excel, CSV files and the dashboard", "إعادة بناء Excel وملفات CSV واللوحة"), T2("Ready to publish to GitHub", "جاهز للنشر على GitHub")];
+    box.innerHTML = head + `
+      <div class="ubig"><button class="act pri big" id="goBtn">${T2("Update everything", "تحديث كل شيء")}</button> <button class="act" id="cancelBtn" style="display:none">${T2("Cancel", "إلغاء")}</button>
+        <p class="note">${T2("One click: opens Tadawul in your browser, collects the data automatically, then rebuilds the Excel workbook, the CSV files and this dashboard.", "نقرة واحدة: تفتح تداول في متصفحك وتجمع البيانات تلقائيًا ثم تعيد بناء ملف Excel وملفات CSV وهذه اللوحة.")}</p></div>
+      <ol class="ustep" id="uSteps">${steps.map((x, k) => `<li id="st${k}"><i>${k + 1}</i><span>${x}</span></li>`).join("")}</ol>
       <div class="msg" id="updMsg" style="display:none"></div>
-      <div class="fine">${T2("The collector only reads public pages, exactly as you would, and stores nothing outside your PC. Tadawul blocks automated scripts, so this one-minute browser step is what keeps the data fresh.","تقرأ أداة الجمع الصفحات العامة فقط كما تفعل أنت، ولا تخزّن شيئًا خارج جهازك. تحجب تداول السكربتات الآلية، لذا هذه الخطوة القصيرة في المتصفح هي ما يُبقي البيانات حديثة.")}</div>`;
-    fetch("/api/bookmarklet").then(r => r.text()).then(c => { $("#bmLink").href = "javascript:" + encodeURIComponent(c); });
-    const refresh = async () => {
-      try{
-        const j = await (await fetch("/api/status", {cache: "no-store"})).json(); OWNER = j;
-        $("#pullInfo").textContent = j.pending ? T2("✔ New file detected in Downloads: ","✔ تم اكتشاف ملف جديد في التنزيلات: ") + j.inbox_pull : T2("No new pull file in Downloads yet. Current dataset: ","لا يوجد ملف جديد في التنزيلات بعد. مجموعة البيانات الحالية: ") + (j.current_pull || "–");
-        $("#applyBtn").classList.toggle("pri", !!j.pending);
-        $("#pubBtn").title = j.publish_remote ? j.publish_remote : T2("No GitHub repository connected yet — this only builds the _public folder.","لم يُربط مستودع GitHub بعد — سيُبنى مجلد _public فقط.");
-      }catch(e){}
+      <div id="pubBox" style="display:none;margin-top:14px"><button class="act pri big" id="pubBtn">${T2("Publish to GitHub", "نشر على GitHub")}</button> <button class="act" id="reloadBtn">${T2("Reload dashboard", "إعادة تحميل اللوحة")}</button>
+        <p class="note" id="pubNote"></p></div>
+      <details class="usetup" ${ready ? "" : "open"}><summary>${T2("First time on this PC? One-time setup (2 minutes)", "أول مرة على هذا الجهاز؟ إعداد لمرة واحدة (دقيقتان)")}</summary>
+        <ol><li>${T2("Install the free", "ثبّت إضافة")} <a class="act" href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey ↗</a> ${T2("extension in Chrome or Edge.", "المجانية في Chrome أو Edge.")}</li>
+          <li>${T2("Then install the Elm collector:", "ثم ثبّت أداة جمع بيانات علم:")} <a class="act" href="/api/elm-collector.user.js" target="_blank">${T2("Install collector", "تثبيت أداة الجمع")}</a> ${T2("(click Install on the page that opens).", "(اضغط Install في الصفحة التي تُفتح).")}</li>
+          <li><label><input type="checkbox" id="setupDone" ${ready ? "checked" : ""}> ${T2("I have done this", "أنجزت ذلك")}</label></li></ol></details>
+      <div class="fine">${T2("The collector reads only public pages on your own browser, exactly as you would. Tadawul blocks automated robots, so this runs in your real browser. Keep that Tadawul tab open until the dashboard says it is ready.", "تقرأ الأداة الصفحات العامة فقط على متصفحك أنت كما تفعل بنفسك. تحجب تداول الروبوتات الآلية، لذا تعمل في متصفحك الحقيقي. أبقِ تبويب تداول مفتوحًا حتى تعلن اللوحة الجاهزية.")}</div>`;
+    $("#setupDone").onchange = e => { try{ localStorage.setItem(KEY, e.target.checked ? "1" : "0"); }catch(x){} };
+    const paint = j => {
+      const run = j.state === "running", done = j.state === "ready", err = j.state === "error" || j.state === "cancelled";
+      steps.forEach((_, k) => { const li = $("#st" + k); li.className = (done || (j.state !== "idle" && k < j.step)) ? "ok" : (run && k === j.step ? "now" : (err && k === j.step ? "bad" : "")); });
+      $("#goBtn").disabled = run; $("#cancelBtn").style.display = run ? "inline-block" : "none";
+      const m = $("#updMsg"); if(j.state === "idle"){ m.style.display = "none"; }
+      else { m.className = "msg " + (done ? "ok" : err ? "er" : ""); m.textContent = (j.msg || "") + (run && j.elapsed != null ? "  (" + j.elapsed + "s)" : "") + (err && j.log ? "\n" + j.log : ""); m.style.display = "block"; }
+      $("#pubBox").style.display = done ? "block" : "none";
+      if(done){ $("#pubNote").textContent = T2("Publishes only the public website files. Excel, CSV and raw data never leave this PC. Repository: ", "ينشر ملفات الموقع العامة فقط. لا يغادر Excel وCSV والبيانات الخام هذا الجهاز. المستودع: ") + (OWNER.publish_remote || T2("none connected yet", "لا يوجد مستودع مرتبط بعد")); }
+      if(!run) clearInterval(updTimer);
     };
-    refresh(); clearInterval(updTimer); updTimer = setInterval(refresh, 4000);
-    const call = async (url, btn, okTxt) => {
-      btn.disabled = true; msg(T2("Working…","جارٍ العمل…"));
-      try{
-        const r = await fetch(url, {method: "POST", headers: {"X-Elm": "1"}}), j = await r.json();
-        if(j.ok){ msg(okTxt + (j.log ? "\n" + j.log : ""), "ok"); return j; }
-        msg((j.error || T2("Failed","فشل")) + (j.log ? "\n" + j.log : ""), "er");
-      }catch(e){ msg(T2("The local engine did not respond.","لم يستجب المحرّك المحلي."), "er"); }
-      btn.disabled = false;
-    };
-    $("#applyBtn").onclick = async e => { const j = await call("/api/ingest", e.target, T2("Data rebuilt — reloading the dashboard…","اكتمل بناء البيانات — جارٍ إعادة تحميل اللوحة…")); if(j) setTimeout(() => location.reload(), 1200); };
-    $("#pubBtn").onclick = async e => { const j = await call("/api/publish", e.target, T2("Public bundle built.","تم بناء الحزمة العامة.")); if(j) e.target.disabled = false; };
+    const poll = async () => { try{ paint(await (await fetch("/api/job", {cache: "no-store"})).json()); }catch(e){} };
+    const startPoll = () => { clearInterval(updTimer); poll(); updTimer = setInterval(poll, 1500); };
+    $("#goBtn").onclick = async () => { $("#goBtn").disabled = true; try{ await fetch("/api/update/start", {method: "POST", headers: {"X-Elm": "1"}}); }catch(e){ msg(T2("The local engine did not respond.", "لم يستجب المحرّك المحلي."), "er"); return; } startPoll(); };
+    $("#cancelBtn").onclick = async () => { await fetch("/api/update/cancel", {method: "POST", headers: {"X-Elm": "1"}}); };
+    $("#reloadBtn").onclick = () => location.reload();
+    $("#pubBtn").onclick = async e => {
+      e.target.disabled = true; msg(T2("Publishing to GitHub…", "جارٍ النشر على GitHub…"));
+      try{ const j = await (await fetch("/api/publish", {method: "POST", headers: {"X-Elm": "1"}})).json(); msg((j.ok ? T2("Published ✓ ", "تم النشر ✓ ") : T2("Publish failed: ", "فشل النشر: ")) + (j.log || ""), j.ok ? "ok" : "er"); }
+      catch(x){ msg(T2("The local engine did not respond.", "لم يستجب المحرّك المحلي."), "er"); }
+      e.target.disabled = false; };
+    startPoll();
   }
   $("#updMdl").classList.add("on");
 }
