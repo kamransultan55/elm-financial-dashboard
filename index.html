@@ -1006,6 +1006,25 @@ html.in-frame #mpBtn,html.in-frame #updBtn{display:none!important}
 .mpstage{background:radial-gradient(circle at 50% 40%,#10204a 0%,#070d22 70%)}
 .mdl.mp:not(.on){display:none!important}
 .mdl.mp.on{display:flex}
+/* ===== preview frame: status-bar area above the page so the notch never covers content ===== */
+.mpphone{padding-top:34px;background:#0b1020}
+.mpphone iframe{height:calc(100% - 0px)}
+.mpnotch{top:8px}
+/* ===== mobile polish: notch-safe strip, roomy price tile, breathing space around the header ===== */
+@media (max-width:760px){
+  .disc{padding-top:calc(6px + env(safe-area-inset-top))}
+  header.top{padding:12px 0 16px}
+  header.top::after{bottom:-1px}
+  .tickerbox .tick{padding:14px 16px 14px 16px;gap:12px 0}
+  .tick .mr{padding:0 12px!important}
+  .tick .mr:nth-child(1),.tick .mr:nth-child(3){padding-inline-start:0!important}
+  .tick .mr:nth-child(3),.tick .mr:nth-child(4),.tick .mr:nth-child(5){padding-top:12px!important}
+  main{padding-top:20px}
+  h2.sec{margin-top:0}
+  .view > h2.sec{margin-bottom:8px!important}
+}
+#hdrChg,.tick .chg{direction:ltr;unicode-bidi:isolate}
+@media (max-width:760px){ .grid.kpis{grid-auto-rows:1fr} }
 </style>
 </head>
 <body>
@@ -2241,7 +2260,7 @@ if(window.top !== window.self) document.documentElement.classList.add("in-frame"
   const m = document.createElement("div"); m.className = "mdl mp"; m.id = "mpMdl"; document.body.appendChild(m);
   let cur = 0;
   const fit = () => { const st = m.querySelector(".mpstage"), ph = m.querySelector(".mpphone"); if(!st || !ph) return; const [, w, h] = DEV[cur];
-    const k = Math.min(1, (st.clientHeight - 24) / (h + 28), (st.clientWidth - 24) / (w + 28)); ph.style.width = w + "px"; ph.style.height = h + "px"; ph.style.transform = `scale(${k})`; st.style.setProperty("--k", k); ph.parentElement.style.height = (h + 28) * k + "px"; ph.parentElement.style.width = (w + 28) * k + "px"; };
+    const k = Math.min(1, (st.clientHeight - 24) / (h + 62), (st.clientWidth - 24) / (w + 28)); ph.style.width = w + "px"; ph.style.height = h + "px"; ph.style.transform = `scale(${k})`; st.style.setProperty("--k", k); ph.parentElement.style.height = (h + 62) * k + "px"; ph.parentElement.style.width = (w + 28) * k + "px"; };
   const render = () => {
     const ar = window.I18N && I18N.lang === "ar", T2 = (e, a) => ar ? a : e, [, w, h] = DEV[cur];
     m.innerHTML = `<div class="mpbox"><div class="mpbar"><b>${T2("Mobile preview", "معاينة الجوال")}</b>
