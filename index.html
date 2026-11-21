@@ -730,6 +730,17 @@ table.t td:last-child,table.t th:last-child{padding-inline-end:24px}
 .tablewrap:not(.card .tablewrap){padding-bottom:22px}
 .tablewrap:not(.card .tablewrap) table.t tbody tr:last-child td{border-bottom:0}
 table.t th:first-child{background:color-mix(in srgb,var(--c4) 14%,var(--panel))}
+/* ===== chart grid: equal gaps, equal heights, chart fills its card, filters sit on the title row ===== */
+.grid.cols2{gap:18px;align-items:stretch}
+.card:has(.chart){display:flex;flex-direction:column}
+.card:has(.chart) .chart{flex:1 1 auto;height:auto;min-height:300px}
+.card:has(.chart) .chart.tall{min-height:380px}
+.card:has(.chart) .chart.short{min-height:230px}
+.card:has(.chart) .chart canvas{position:absolute;left:0;top:0;width:100%!important;height:100%!important}
+.card:has(.chart) .toolbar{position:absolute;top:44px;inset-inline-end:20px;margin:0;z-index:3}
+.card:has(.chart):has(.toolbar) .note{padding-inline-end:200px}
+.view > .grid + .grid,.view > .grid + .card,.view > .card + .grid,.view > .card + .card,.view > div > .grid + .grid{margin-top:18px!important}
+.grid.kpis{margin-bottom:18px!important}
 </style>
 </head>
 <body>
