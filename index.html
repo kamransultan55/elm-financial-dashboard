@@ -556,6 +556,38 @@ footer#foot{padding-top:30px}
 @media(max-width:760px){.notice .nfoot{flex-direction:column;align-items:flex-start}.notice .nmeta,.notice .nmeta .symnote,.notice .nmeta .fmeta{text-align:start}}
 .disc{padding-block:7px}
 .disc .wrap{min-height:30px}
+
+/* ===== management commentary ===== */
+.mgleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:12px;color:var(--muted);align-items:center}
+.mgs{margin:22px 0 10px;font-size:16px;padding-inline-start:10px;border-inline-start:4px solid #f16845}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.mgc{position:relative;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px 14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+html[dir=rtl] .mgc{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.mgc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ic)}
+.mgh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mgh .chip{flex:0 0 auto}
+.mgt{flex:1;min-width:0}.mgt b{display:block;font-size:15px}.mgt small{color:var(--muted);font-size:11.5px}
+.mgk{text-align:end;white-space:nowrap}.mgk b{display:block;font-size:24px;line-height:1.1}.mgk span{font-size:12px;color:var(--muted)}
+.mgk.u b{color:var(--pos)}.mgk.d b{color:var(--neg)}
+.mgl{margin:0 0 8px;line-height:1.7;font-size:13.5px;color:var(--ink);padding:8px 12px;background:color-mix(in srgb,var(--ic) 9%,transparent);border-inline-start:3px solid var(--ic)}
+.mgb{list-style:none;margin:0;padding:0}
+.mgb>li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);line-height:1.65;font-size:13.3px;color:var(--muted)}
+.mgb>li>i{flex:0 0 auto;font-style:normal;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:2px;background:color-mix(in srgb,var(--muted) 20%,transparent);color:var(--muted)}
+.mgb>li.u>i{background:color-mix(in srgb,var(--pos) 22%,transparent);color:var(--pos)}
+.mgb>li.d>i{background:color-mix(in srgb,var(--neg) 22%,transparent);color:var(--neg)}
+.mgb>li.o>i{background:color-mix(in srgb,#f7a573 25%,transparent);color:#f7a573}
+.msub{margin:6px 0 0;padding-inline-start:18px;list-style:disc}.msub li{margin:3px 0}
+.mp{font-weight:800;padding:0 5px;border-radius:5px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--ink)}
+.mp.u{color:var(--pos);background:color-mix(in srgb,var(--pos) 16%,transparent)}
+.mp.d{color:var(--neg);background:color-mix(in srgb,var(--neg) 16%,transparent)}
+.ma{color:var(--c4);font-weight:800}
+.mc{color:var(--ink);font-weight:700}
+.ml{font-weight:800;padding:0 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.ml.l0{color:var(--c2)}.ml.l1{color:var(--c4)}.ml.l2{color:#f7a573}
+.mw.u{color:var(--pos);font-weight:700}.mw.d{color:var(--neg);font-weight:700}
+.mtag{display:inline-block;padding:0 8px;border-radius:999px;background:#f7a573;color:#3a1a06;font-size:11px;font-weight:800;letter-spacing:.2px}
+.mgk b{direction:ltr;unicode-bidi:isolate}
+.mp{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
 </head>
 <body>
@@ -1836,12 +1868,57 @@ function setupIns(){
   });
 }
 function renderMgmt(){
-  const box = document.getElementById("mgBody"), c = D.commentary, ar = window.I18N && I18N.lang === "ar";
+  const box = document.getElementById("mgBody"), c = D.commentary, ar = window.I18N && I18N.lang === "ar", T2 = (e, a) => ar ? a : e;
   if(!c){ box.innerHTML = "<p class='lede'>No management commentary found in the latest data pull.</p>"; return; }
-  const rows = ar && c.ar && c.ar.length ? c.ar : c.en;
-  box.innerHTML = `<div class="aiNote">Published by Elm on Tadawul with the results announcement of ${c.date} — shown as released (${ar ? "Arabic" : "English"}). ${srcBox(["ann:" + c.id + "|Open the announcement"], "")}</div>` +
-    rows.map(r => `<div class="card" style="margin-top:12px"><h3 style="font-size:13px;color:var(--muted)">${r[0]}</h3><p style="margin:6px 0 0;line-height:1.7">${r[1]}</p></div>`).join("");
-  refreshLinks(box); applyTips(document);
+  const rows = ar && c.ar && c.ar.length ? c.ar : c.en, en = c.en;
+  const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const UPW = ar ? "ارتفاع|ارتفعت|ارتفع|زيادة|زادت|نمو" : "\\bincreased?\\b|\\bincreases?\\b|\\brises?\\b|\\brose\\b|\\bimproved\\b|\\bgains?\\b|\\bgrowth\\b";
+  const DNW = ar ? "انخفاض|انخفضت|انخفض|تراجع|تراجعت|خسارة" : "\\bdecreased?\\b|\\bdecreases?\\b|\\bdeclined?\\b|\\bloss\\b|\\blower\\b";
+  const OFF = ar ? "قابل ذلك|وقابل ذلك|يقابله" : "This was offset|\\boffset\\b";
+  const AMT = ar ? "[\\d,.]+\\s?(?:مليون|مليار)(?:\\sريال(?:\\sسعودي)?)?" : "SAR\\s[\\d,.]+(?:\\s(?:million|billion))?";
+  const LINES = ar ? "قطاع الأعمال الرقمية|قطاع إسناد الأعمال|قطاع الخدمات الاحترافية" : "Digital Business|Business Process Outsourcing|Professional Services";
+  const COSTS = ar ? "(?!)" : "general and administrative expenses|selling and marketing expenses|depreciation and amortization expenses|research and development expenses|expected credit loss expenses|income from Murabaha deposits|finance costs|Zakat expense|impairment of non-current assets|non-recurring gain|EBITDA";
+  const TOK = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?%)|(${AMT})|(${LINES})|(${COSTS})|(${UPW})|(${DNW})`, "gi");
+  const dirIn = txt => { const u = txt.search(new RegExp(UPW, "i")), d = txt.search(new RegExp(DNW, "i")); if(u < 0 && d < 0) return ""; if(d < 0 || (u >= 0 && u < d)) return "u"; return "d"; };
+  const lastDir = pre => { let lu = -1, ld = -1, m; const ru = new RegExp(UPW, "gi"), rd = new RegExp(DNW, "gi"); while((m = ru.exec(pre))) lu = m.index; while((m = rd.exec(pre))) ld = m.index; return lu < 0 && ld < 0 ? "" : (lu > ld ? "u" : "d"); };
+  const LN = ar ? ["قطاع الأعمال الرقمية", "قطاع إسناد الأعمال", "قطاع الخدمات الاحترافية"] : ["digital business", "business process outsourcing", "professional services"];
+  const hl = txt => esc(txt).replace(TOK, (m, pct, amt, ln, cost, up, dn, off, str) => {
+    if(pct){ const d = lastDir(str.slice(Math.max(0, off - 80), off)); return `<b class="mp ${d}">${m}</b>`; }
+    if(amt) return `<b class="ma">${m}</b>`;
+    if(ln){ const i = Math.max(0, LN.indexOf(m.toLowerCase())); return `<b class="ml l${i}">${m}</b>`; }
+    if(cost) return `<b class="mc">${m}</b>`;
+    if(up) return `<span class="mw u">${m}</span>`;
+    if(dn) return `<span class="mw d">${m}</span>`;
+    return m; });
+  const clean = t => t.replace(/\.(?=[A-Z؀-ۿ])/g, ". ").replace(/:(?=[A-Z؀-ۿ])/g, ": ").replace(/^\s*-\s*/, "").replace(/\s+/g, " ").trim();
+  const sents = t => clean(t).split(/(?<=\.)\s+/).map(x => x.trim()).filter(Boolean);
+  const bullet = sx => {
+    const off = new RegExp(OFF, "i").test(sx.slice(0, 60)), d = off ? "o" : dirIn(sx), glyph = {u: "▲", d: "▼", o: "⇄", "": "●"}[d];
+    let sub = null;
+    if(!ar){ const parts = sx.split(/,\s+(?:and\s+)?(?=an?\s+(?:increase|decrease)\b)/); if(parts.length >= 3) sub = parts; }
+    const body = sub ? `${hl(sub[0])}<ul class="msub">${sub.slice(1).map(p => `<li>${hl(p.replace(/\.$/, ""))}</li>`).join("")}</ul>` : hl(sx);
+    return `<li class="${d}"><i>${glyph}</i><div>${off ? `<span class="mtag">${T2("Offsetting", "عامل مقابل")}</span> ` : ""}${body}</div></li>`;
+  };
+  const cls = i => { const t = (en[i] || [""])[0].toLowerCase(); const m = /net profit/.test(t) ? "np" : /sales|revenue/.test(t) ? "rev" : "";
+    const g = /same quarter/.test(t) ? "yoy" : /previous one|previous quarter/.test(t) ? "qoq" : /same period|current period/.test(t) ? "ytd" : ""; return {m, g}; };
+  const GL = {yoy: T2("Quarter vs same quarter last year", "الربع مقابل الربع المماثل من العام السابق"), qoq: T2("Quarter vs previous quarter", "الربع مقابل الربع السابق"), ytd: T2("Year-to-date vs same period last year", "الفترة الحالية مقابل الفترة المماثلة من العام السابق")};
+  const groups = {}, notes = [];
+  rows.forEach((r, i) => { const k = cls(i); if(k.m && k.g){ (groups[k.g] = groups[k.g] || {})[k.m] = r; } else notes.push(r); });
+  const card = (kind, r, g) => {
+    const rev = kind === "rev", ss = sents(r[1]), lead = ss[0] || "", rest = ss.slice(1);
+    const hm = clean(r[1]).match(/(\d[\d,]*(?:\.\d+)?)%\s*\(([^)]*)\)/), d = dirIn(clean(r[1]).slice(0, 220)) || "u";
+    const kpi = hm ? `<div class="mgk ${d}"><b>${d === "d" ? "−" : "+"}${hm[1]}%</b><span>${hl(hm[2])}</span></div>` : "";
+    return `<div class="mgc" style="--ic:var(${rev ? "--c2" : "--c4"})"><div class="mgh"><span class="chip">${icon(rev ? "trend" : "coins")}</span><div class="mgt"><b>${rev ? T2("Revenue drivers", "أسباب التغير في الإيرادات") : T2("Net profit drivers", "أسباب التغير في صافي الربح")}</b><small>${GL[g]}</small></div>${kpi}</div>
+      <p class="mgl">${hl(lead)}</p>${rest.length ? `<ul class="mgb">${rest.map(bullet).join("")}</ul>` : ""}</div>`;
+  };
+  let h = `<div class="aiNote">${T2("Published by Elm on Tadawul with the results announcement of", "نشرته علم على تداول مع إعلان النتائج بتاريخ")} <b>${c.date}</b> — ${T2("shown as released (English).", "معروض كما نُشر (العربية).")} ${srcBox(["ann:" + c.id + "|" + T2("Open the announcement", "افتح الإعلان")], "")}</div>
+    <div class="mgleg"><span><b class="mp u">+</b> ${T2("increase", "زيادة")}</span><span><b class="mp d">−</b> ${T2("decrease", "انخفاض")}</span><span><b class="ma">⃁</b> ${T2("amount", "مبلغ")}</span><span><b class="ml l0">${T2("business line", "قطاع أعمال")}</b></span><span><b class="mtag">${T2("Offsetting", "عامل مقابل")}</b> ${T2("works against the main movement", "يعمل عكس الاتجاه الرئيسي")}</span></div>`;
+  ["yoy", "qoq", "ytd"].forEach(g => { const gr = groups[g]; if(!gr) return;
+    h += `<h3 class="mgs">${GL[g]}</h3><div class="mgrid">${gr.rev ? card("rev", gr.rev, g) : ""}${gr.np ? card("np", gr.np, g) : ""}</div>`; });
+  if(notes.length) h += `<h3 class="mgs">${T2("Notes from the announcement", "ملاحظات من الإعلان")}</h3><div class="mgrid">` + notes.map((r, i) => {
+    const ss = sents(r[1]);
+    return `<div class="mgc" style="--ic:var(${i ? "--c5" : "--c3"})"><div class="mgh"><span class="chip">${icon(i ? "calc" : "layers")}</span><div class="mgt"><b>${esc(r[0])}</b></div></div><ul class="mgb">${ss.map(bullet).join("")}</ul></div>`; }).join("") + "</div>";
+  box.innerHTML = h; refreshLinks(box); applyTips(document);
 }
 function renderInvestor(){
   const ar = window.I18N && I18N.lang === "ar", T2 = (en, a) => ar ? a : en, bnn = x => fm(x / 1000, 2);
