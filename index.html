@@ -1862,8 +1862,11 @@ function openUpd(){
       <details class="usetup" ${ready ? "" : "open"}><summary>${T2("First time on this PC? One-time setup (2 minutes)", "أول مرة على هذا الجهاز؟ إعداد لمرة واحدة (دقيقتان)")}</summary>
         <ol><li>${T2("Install the free", "ثبّت إضافة")} <a class="act" href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey ↗</a> ${T2("extension in Chrome or Edge.", "المجانية في Chrome أو Edge.")}</li>
           <li>${T2("Then install the Elm collector:", "ثم ثبّت أداة جمع بيانات علم:")} <a class="act" href="/api/elm-collector.user.js" target="_blank">${T2("Install collector", "تثبيت أداة الجمع")}</a> ${T2("(click Install on the page that opens).", "(اضغط Install في الصفحة التي تُفتح).")}</li>
-          <li><label><input type="checkbox" id="setupDone" ${ready ? "checked" : ""}> ${T2("I have done this", "أنجزت ذلك")}</label></li></ol></details>
+          <li><label><input type="checkbox" id="setupDone" ${ready ? "checked" : ""}> ${T2("I have done this", "أنجزت ذلك")}</label></li></ol>
+        <p style="margin:8px 0 4px"><b>${T2("No extension? Use the bookmark instead:", "لا تريد إضافة؟ استخدم المفضلة بدلًا منها:")}</b> ${T2("drag this button to your bookmarks bar, press <b>Update everything</b>, then click the bookmark on each Tadawul page it shows (4 clicks). It downloads the file and the portal continues by itself.", "اسحب هذا الزر إلى شريط المفضلة، ثم اضغط <b>تحديث كل شيء</b>، وبعدها اضغط المفضلة في كل صفحة من تداول تظهر (4 نقرات). تنزّل الملف وتكمل البوابة تلقائيًا.")}
+        <a class="act bm" id="bmLink" href="#">⭳ Elm collector</a></p></details>
       <div class="fine">${T2("The collector reads only public pages on your own browser, exactly as you would. Tadawul blocks automated robots, so this runs in your real browser. Keep that Tadawul tab open until the dashboard says it is ready.", "تقرأ الأداة الصفحات العامة فقط على متصفحك أنت كما تفعل بنفسك. تحجب تداول الروبوتات الآلية، لذا تعمل في متصفحك الحقيقي. أبقِ تبويب تداول مفتوحًا حتى تعلن اللوحة الجاهزية.")}</div>`;
+    fetch("/api/bookmarklet").then(r => r.text()).then(c => { const a = $("#bmLink"); if(a) a.href = "javascript:" + encodeURIComponent(c); }).catch(() => {});
     $("#setupDone").onchange = e => { try{ localStorage.setItem(KEY, e.target.checked ? "1" : "0"); }catch(x){} };
     const paint = j => {
       const run = j.state === "running", done = j.state === "ready", err = j.state === "error" || j.state === "cancelled";
