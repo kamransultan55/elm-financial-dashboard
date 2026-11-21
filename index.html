@@ -981,6 +981,31 @@ p.lede{max-width:none}
   .tickerbox .tick{width:100%;justify-content:space-between}
   .tickerbox .tick .mr{padding:0 12px}
 }
+
+/* ===== admin mobile preview ===== */
+#mpBtn{display:none}
+body.owner #mpBtn{display:inline-grid}
+html.in-frame #mpBtn,html.in-frame #updBtn{display:none!important}
+.mdl.mp{padding:0;align-items:stretch;background:rgba(6,10,26,.82)}
+.mdl.mp .mpbox{width:100%;height:100%;display:flex;flex-direction:column}
+.mpbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 20px;color:#fff}
+.mpbar b{font-size:16px;margin-inline-end:6px}
+.mpdev{display:flex;flex-wrap:wrap;gap:8px}
+.mpbar .cb{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.mpbar .cb small{opacity:.7;font-weight:600;margin-inline-start:4px}
+.mpbar .cb.on{background:#35c0f2;color:#06142f;border-color:#35c0f2}
+.mpbar .cx{margin-inline-start:auto;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+.mpstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.mpwrap{position:relative;flex:0 0 auto}
+.mpphone{position:absolute;left:0;top:0;transform-origin:0 0;border:14px solid #0b1020;border-radius:42px;background:#000;box-shadow:0 0 0 2px #3a4468,0 30px 80px rgba(0,0,0,.6);overflow:hidden;box-sizing:content-box}
+.mpphone iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.mpnotch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:110px;height:22px;border-radius:14px;background:#0b1020;z-index:2;pointer-events:none}
+.mpfoot{padding:8px 20px 14px;color:#cfd8ee;font-size:12px;text-align:center}
+@media (max-width:760px){ #mpBtn{display:none!important} }
+.mdl.mp{background:#070d22!important;backdrop-filter:none}
+.mpstage{background:radial-gradient(circle at 50% 40%,#10204a 0%,#070d22 70%)}
+.mdl.mp:not(.on){display:none!important}
+.mdl.mp.on{display:flex}
 </style>
 </head>
 <body>
@@ -1014,6 +1039,7 @@ p.lede{max-width:none}
       <div class="tickerbox">
       <div class="tbtns">
         <button class="btn" id="updBtn" title="Update data">↻ Update data</button>
+        <button class="btn ib" id="mpBtn" title="Mobile preview (admin)" aria-label="Mobile preview"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></svg></button>
         <button class="btn" id="langBtn" title="Language / اللغة" style="font-weight:700">عربي</button>
         <button class="btn ib on" id="discBtn" title="Disclaimer — show / hide" aria-label="Disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
         <button class="btn ib" id="themeBtn" title="Theme — light / dark" aria-label="Theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
@@ -2206,6 +2232,34 @@ function renderMnav(){
   const on = n.querySelector(".on"); if(on && n.scrollWidth > n.clientWidth) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
 }
 if(window.Chart && innerWidth < 700){ Chart.defaults.font.size = 10; Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.padding = 8; }
+
+
+/* ================================================================== ADMIN: mobile preview (phone / tablet frame) */
+if(window.top !== window.self) document.documentElement.classList.add("in-frame");
+(function(){
+  const DEV = [["iPhone", 390, 844], ["Small phone", 360, 740], ["Tablet", 768, 1024]];
+  const m = document.createElement("div"); m.className = "mdl mp"; m.id = "mpMdl"; document.body.appendChild(m);
+  let cur = 0;
+  const fit = () => { const st = m.querySelector(".mpstage"), ph = m.querySelector(".mpphone"); if(!st || !ph) return; const [, w, h] = DEV[cur];
+    const k = Math.min(1, (st.clientHeight - 24) / (h + 28), (st.clientWidth - 24) / (w + 28)); ph.style.width = w + "px"; ph.style.height = h + "px"; ph.style.transform = `scale(${k})`; st.style.setProperty("--k", k); ph.parentElement.style.height = (h + 28) * k + "px"; ph.parentElement.style.width = (w + 28) * k + "px"; };
+  const render = () => {
+    const ar = window.I18N && I18N.lang === "ar", T2 = (e, a) => ar ? a : e, [, w, h] = DEV[cur];
+    m.innerHTML = `<div class="mpbox"><div class="mpbar"><b>${T2("Mobile preview", "معاينة الجوال")}</b>
+      <span class="mpdev">${DEV.map((d, i) => `<button class="cb${i === cur ? " on" : ""}" data-i="${i}">${d[0]} <small>${d[1]}×${d[2]}</small></button>`).join("")}</span>
+      <button class="cb" id="mpReload">↻ ${T2("Reload", "إعادة تحميل")}</button><button class="cx" id="mpX" aria-label="Close">✕</button></div>
+      <div class="mpstage"><div class="mpwrap"><div class="mpphone"><span class="mpnotch"></span><iframe title="preview" src="${location.pathname}?frame=1${location.hash || "#summary"}"></iframe></div></div></div>
+      <div class="mpfoot">${T2("This is your real portal in a phone-sized window — language, theme, tabs and charts all work. Press Esc to close.", "هذه بوابتك الحقيقية في نافذة بحجم الجوال — اللغة والمظهر والتبويبات والرسوم كلها تعمل. اضغط Esc للإغلاق.")}</div></div>`;
+    m.querySelectorAll(".mpdev .cb").forEach(b => { b.onclick = () => { cur = +b.dataset.i; render(); }; });
+    m.querySelector("#mpReload").onclick = () => { const f = m.querySelector("iframe"); f.src = f.src; };
+    m.querySelector("#mpX").onclick = close;
+    fit();
+  };
+  const close = () => { m.classList.remove("on"); m.innerHTML = ""; };
+  m.addEventListener("click", e => { if(e.target === m) close(); });
+  addEventListener("keydown", e => { if(e.key === "Escape" && m.classList.contains("on")) close(); });
+  addEventListener("resize", () => { if(m.classList.contains("on")) fit(); });
+  document.getElementById("mpBtn").onclick = () => { m.classList.add("on"); render(); };
+})();
 
 const RENDER = {summary: () => RENDER_summary(), income: () => RENDER_income(), cost: () => RENDER_cost(), bs: () => RENDER_bs(), div: () => RENDER_div(), px: () => RENDER_px(), fc: () => RENDER_fc(), data: () => RENDER_data(), about: () => renderAbout()};
 var RENDER_summary, RENDER_income, RENDER_cost, RENDER_bs, RENDER_div, RENDER_px, RENDER_fc, RENDER_data;
