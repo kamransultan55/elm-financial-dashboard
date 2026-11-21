@@ -1148,6 +1148,8 @@ function glossFor(text, ar){
 })();
 /* ------------------------------------------------------------------ chart styling: palette-aware tooltips, gradient bars */
 function styleChart(cfg){
+  { const dsAll = cfg.data.datasets || [], kind = d => d.type || cfg.type;      /* combo charts: bars at the back, lines always on top */
+    if(dsAll.some(d => kind(d) === "line") && dsAll.some(d => kind(d) === "bar")) dsAll.forEach(d => { d.order = kind(d) === "line" ? 0 : 2; }); }
   (cfg.data.datasets || []).forEach(ds => { if(ds.label) ds.label = I18N.trCh(ds.label); });
   const sc0 = (cfg.options && cfg.options.scales) || {}; Object.values(sc0).forEach(x => { if(x && x.title && x.title.text) x.title.text = I18N.trCh(x.title.text); });
   const tcb = cfg.options && cfg.options.plugins && cfg.options.plugins.tooltip && cfg.options.plugins.tooltip.callbacks;
@@ -1561,6 +1563,7 @@ RENDER_bs = function(){
     {type: "line", label: I18N.trCh("ROE (annual)"), yAxisID: "y1", data: B.map(r => roeMap[r.period] ? roeMap[r.period].roe : null), borderColor: css("--c3"), backgroundColor: css("--c3"), spanGaps: true, pointRadius: 4},
     {type: "line", label: I18N.trCh("ROA (annual)"), yAxisID: "y1", data: B.map(r => roeMap[r.period] ? roeMap[r.period].roa : null), borderColor: css("--c5"), backgroundColor: css("--c5"), spanGaps: true, pointRadius: 4});
   charts["cLev"].options.scales.y1 = ax("y1", "", pcTick);
+  charts["cLev"].data.datasets.forEach(d => { d.order = (d.type || "bar") === "line" ? 0 : 2; });   /* lines on top of the bars */
   charts["cLev"].update();
   const CF = D.cf_annual;
   mk("cCf", {type: "bar", data: {labels: CF.map(r => "FY" + r.fy), datasets: [
