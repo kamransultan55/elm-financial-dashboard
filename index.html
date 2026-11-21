@@ -719,6 +719,17 @@ html[dir=rtl] .card:not(.kpi){clip-path:polygon(18px 0,100% 0,100% calc(100% - 1
 .card .tablewrap{border-radius:0}
 .lab .card.ctrlcol{position:sticky!important;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
 @media(max-width:1000px){.lab .card.ctrlcol{position:relative!important;max-height:none;overflow:visible}}
+/* ===== readable tables: roomy cells, distinct header, subtle zebra, padding clear of the cut corners ===== */
+table.t th,table.t td{padding:10px 16px}
+table.t th{background:color-mix(in srgb,var(--c4) 14%,var(--panel));color:var(--c4);font-weight:800;font-size:11px;letter-spacing:.6px;border-bottom:2px solid color-mix(in srgb,var(--c4) 55%,var(--line))}
+table.t td{color:var(--ink)}
+table.t tbody tr:nth-child(even):not([class]) td{background:color-mix(in srgb,var(--c4) 5%,var(--panel))}
+table.t tr:hover td{background:color-mix(in srgb,var(--c4) 13%,var(--panel))!important}
+table.t th:first-child,table.t td:first-child{padding-inline-start:22px}
+table.t td:last-child,table.t th:last-child{padding-inline-end:24px}
+.tablewrap:not(.card .tablewrap){padding-bottom:22px}
+.tablewrap:not(.card .tablewrap) table.t tbody tr:last-child td{border-bottom:0}
+table.t th:first-child{background:color-mix(in srgb,var(--c4) 14%,var(--panel))}
 </style>
 </head>
 <body>
