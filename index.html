@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <title>Elm (7203) – Financial Analysis Portal</title>
 <meta name="description" content="Executive and Board financial dashboard for Elm Company (Tadawul 7203): 2022–2026 quarterly & annual results, balance sheet, cash flow, dividends, share price, forecast and scenario lab.">
@@ -801,6 +801,186 @@ p.lede{max-width:none}
 .view > p.lede{margin-bottom:12px!important}
 .srcline .sn{margin-inline-start:6px}
 #discTxt .dseg{padding:0 14px}
+
+/* ============================================================ MOBILE (phones) ============================================================ */
+#mnav{display:none}
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  main{padding:14px 12px 24px}
+  /* --- disclaimer strip: one compact line --- */
+  .disc{padding-block:5px}
+  .disc .wrap{padding-inline:12px;gap:8px}
+  .disc .di{display:none}
+  #discTxt{flex-wrap:nowrap;overflow:hidden;font-size:11.5px;gap:0}
+  #discTxt .dl{font-size:9.5px;padding:1px 8px;margin-inline-end:6px;flex:0 0 auto}
+  #discTxt .dseg{padding:0 8px;gap:5px;flex:0 0 auto;white-space:nowrap}
+  #discTxt .dseg em{display:none}
+  #discTxt .dl + .dseg + .dseg{display:none}
+  #discTxt .dseg i{width:15px;height:15px;font-size:9px}
+  .disc .x{margin-inline-start:auto;padding:2px 8px;font-size:11px}
+  /* --- header --- */
+  header.top{padding:10px 0 0}
+  header.top .wrap{padding-inline:12px}
+  .brand{flex-direction:column;align-items:stretch!important;gap:10px}
+  .brandL{flex-wrap:nowrap;gap:12px;align-items:center}
+  .logo svg{height:36px}
+  .brand h1{font-size:18px;line-height:1.18;margin:0 0 2px}
+  .brand .tagline{font-size:12px;white-space:normal;margin:0 0 2px}
+  .brand .sub{font-size:11px;white-space:normal;line-height:1.35}
+  .tickerbox{width:100%;max-width:none;align-items:stretch!important;gap:8px}
+  .tbtns{justify-content:flex-end;gap:6px}
+  .tbtns .btn{height:34px;font-size:12px;padding:0 10px}.tbtns .btn.ib{width:34px;padding:0}
+  .tickerbox .tick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 0;padding:10px 12px;width:100%;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  html[dir=rtl] .tickerbox .tick{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+  .tick .mr{padding:0 10px!important;min-width:0;white-space:normal}
+  .tick .mr:nth-child(1){grid-column:span 3;padding-inline-start:0!important;border-inline-start:0}
+  .tick .mr:nth-child(2){grid-column:span 3}
+  .tick .mr:nth-child(3){grid-column:span 2;padding-inline-start:0!important;border-inline-start:0;border-top:1px solid var(--btn-bd);padding-top:8px!important}
+  .tick .mr:nth-child(4),.tick .mr:nth-child(5){grid-column:span 2;border-top:1px solid var(--btn-bd);padding-top:8px!important}
+  .tick b#hdrPrice{font-size:22px}.tick .cur{font-size:17px}
+  .tick .mr .mv,.tick .mr b{font-size:12.5px}
+  .tick .mr .ml{font-size:10.5px}
+  nav.tabs{display:none}
+  /* --- bottom tab bar --- */
+  #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;overflow-x:auto;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--hdr-bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.28);scrollbar-width:none}
+  #mnav::-webkit-scrollbar{display:none}
+  #mnav button{flex:0 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;border:0;background:none;color:var(--hdr-muted);font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;border-top:3px solid transparent;margin-top:-6px}
+  #mnav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #mnav button.on{color:#fff;border-top-color:#f16845}
+  :root[data-theme="light"] #mnav button.on{color:var(--hdr-ink)}
+  /* --- section headings / intro --- */
+  h2.sec{font-size:18px;padding-inline-start:10px;border-inline-start-width:4px;margin-top:4px}
+  p.lede{font-size:12.5px;line-height:1.55}
+  .srcline{gap:6px}
+  .srcline .sn{white-space:normal;font-size:11px;padding:4px 12px}
+  /* --- KPI tiles: two per row --- */
+  .grid.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card.kpi{padding:12px 12px 10px}
+  .kpi .top{gap:8px;margin-top:0}
+  .kpi .chip{width:26px;height:26px}.kpi .chip svg{width:15px;height:15px}
+  .kpi .l{font-size:9.5px;letter-spacing:.3px;line-height:1.25}
+  .kpi .v{font-size:19px;margin:8px 0 3px}
+  .kpi .d{font-size:10.5px;line-height:1.4}
+  .kpi .wm{display:none}
+  .kpi .sbox{margin-top:8px;font-size:10px}
+  .grid.kpis{margin-bottom:12px!important}
+  /* --- cards / charts: single column --- */
+  .grid.cols2,.grid.cols3,.lab{grid-template-columns:1fr!important;gap:14px}
+  .card:has(.chart),.card:has(.tablewrap){padding:16px 12px 12px}
+  .card:has(.chart) .chart{min-height:240px}
+  .card:has(.chart) .chart.tall{min-height:280px}
+  .card:has(.chart) .chart.short{min-height:210px}
+  .card:has(.chart) .sbox.chartsrc,.card:has(.tablewrap) .sbox.chartsrc{position:static;max-width:none;justify-content:flex-start;margin:2px 0 6px;top:auto;right:auto;left:auto}
+  html[dir=rtl] .card:has(.chart) .sbox.chartsrc{left:auto;right:auto}
+  .card:has(.chart) .toolbar{position:static;margin:4px 0 8px}
+  .card:has(.chart):has(.toolbar) .note{padding-inline-end:0}
+  .card h3{font-size:14px;line-height:1.3}
+  .card .note{font-size:11.5px}
+  /* --- tables --- */
+  .tframe{padding:8px 6px 10px}
+  table.t th,table.t td{padding:8px 10px;font-size:12px}
+  table.t th:first-child,table.t td:first-child{padding-inline-start:12px}
+  table.t td:last-child,table.t th:last-child{padding-inline-end:12px}
+  .toolbar{gap:8px}
+  .seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}
+  select,input[type=number]{font-size:16px}
+  input[type=range]{height:30px}
+  /* --- forecast lab --- */
+  .lab .card.ctrlcol{position:relative!important;max-height:none;overflow:visible}
+  /* --- insights / commentary / investor --- */
+  .insights{grid-template-columns:1fr!important}
+  .insHead{flex-direction:column;align-items:stretch}
+  #insSeg{overflow-x:auto;max-width:100%}#insSeg button{white-space:nowrap;font-size:12px;padding:8px 12px}
+  .mgcap{padding:12px 14px 8px;font-size:13px}
+  .mcol{padding:12px 14px 8px}
+  .mgk b{font-size:19px}.mgl{font-size:13px}.mgb>li{font-size:12.5px}
+  .mblr{grid-template-columns:20px minmax(0,1fr) 56px;gap:6px 8px}
+  .mblr .mbar{grid-column:2 / -1;grid-row:2}
+  .aiNote.mgnote{padding:12px 14px;gap:10px}
+  .aib{padding:14px 14px 16px}
+  .aibr{flex-wrap:wrap;gap:12px}
+  .aiLogo,.aiLogo svg{width:56px;height:56px}
+  .aibt b{font-size:16px}.aibt span{font-size:12px}
+  .aibadge{margin-inline-start:auto}
+  .icap{padding:14px 14px 8px}.icb{padding:0 14px 6px}
+  /* --- about --- */
+  .abbox{padding:18px 16px;gap:16px}
+  .abbox .ph img{width:120px;height:120px}
+  .abbox h3{font-size:17px}.abbox p{font-size:13.5px;line-height:1.65}
+  .hlg{grid-template-columns:1fr!important}
+  /* --- footer --- */
+  footer#foot{padding:18px 12px 12px}
+  .notice{padding:14px 16px 0}
+  /* --- pop-ups --- */
+  .cmdl{padding:0}
+  .cmdl .cbox{width:100%;height:100dvh;max-height:none;border-radius:0}
+  .cmdl .chead{padding:12px 14px;gap:8px}.cmdl .chead h3{font-size:15px;flex:1 1 100%;order:1}
+  .cmdl .ctools{order:3;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px}.cmdl .ctools .cb{flex:0 0 auto}
+  .cmdl .cx{order:2;margin-inline-start:auto}
+  .cmdl .cbody{padding:8px 10px 4px}
+  .cmdl .cfoot{padding:4px 14px calc(10px + env(safe-area-inset-bottom));font-size:11px}
+  .mdl{padding:0;align-items:flex-end}.mdl .box{width:100%;max-height:92dvh;border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  #tipbox{max-width:86vw}
+  #srcpop{max-width:86vw}
+}
+@media (max-width:380px){
+  .grid.kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi .v{font-size:17px}
+  .brand h1{font-size:16.5px}
+}
+/* price-tile labels are plain text (the .ml pill belongs to commentary business lines) */
+.tick .mr .ml{border:0!important;border-radius:0!important;padding:0!important;font-weight:600}
+@media (max-width:760px){
+  .card.kpi,.hlg .card.kpi{min-height:0!important;padding:12px 12px 10px!important}
+  .disc .di{display:grid}
+  #discTxt .dl{display:none}
+  .disc .wrap > span:first-child{min-width:0;flex:1}
+  #discTxt{min-width:0}
+  .srcline .sl,.srcline a.pill-l{font-size:11px}
+  .srcline .sn{font-size:10.5px;padding:3px 10px;line-height:1.35}
+  .tick .mr .ml{font-size:10px}
+}
+@media (max-width:760px){
+  .disc .di{display:none}
+  #discTxt{font-size:11px}
+  #discTxt .dseg{padding:0 7px;gap:4px}
+  #discTxt .dseg b{font-size:11px}
+  .disc .x{font-size:0!important;padding:3px 9px;min-width:30px}
+  .disc .x::before{content:"✕";font-size:13px;line-height:1}
+}
+@media (max-width:760px){
+  .card.kpi .sbox,.ins .sbox{flex-wrap:wrap!important}
+  .sbox a{white-space:nowrap}
+}
+@media (max-width:760px){
+  .sbox a,.sbox .sm,.srcline a.pill-l{padding:6px 12px;font-size:11px}
+  .card h3 .mx{width:34px;height:32px}
+  .card h3 .info{width:22px;height:22px;line-height:22px}
+  .mdl .act,.cmdl .cb{min-height:38px}
+  .seg button,#insSeg button{min-height:38px}
+}
+@media (max-width:760px){
+  .tframe::after{content:"Swipe sideways to see all columns 94";display:block;margin-top:8px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.2px}
+  html[lang=ar] .tframe::after{content:"اسحب جانبيًا لعرض كل الأعمدة 94"}
+}
+@media (max-width:760px){
+  .aiNote.mgnote{flex-wrap:wrap}
+  .aiNote.mgnote .mgnt{flex:1 1 calc(100% - 56px);min-width:0}
+  .aiNote.mgnote .sbox{flex:1 1 100%;margin-top:2px}
+  #insSeg{display:flex;flex-wrap:wrap;overflow:visible;gap:6px;border:0;background:none;padding:0}
+  #insSeg button{flex:1 1 calc(50% - 6px);border:1px solid var(--line);border-radius:8px;text-align:center}
+  #insSeg button:last-child{flex-basis:100%}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .brand{flex-direction:column;align-items:stretch!important;gap:12px}
+  .brandL{flex-wrap:nowrap}
+  .brand .tagline,.brand .sub{white-space:normal}
+  .tickerbox{width:100%;max-width:none;align-items:stretch!important}
+  .tbtns{justify-content:flex-end}
+  .tickerbox .tick{width:100%;justify-content:space-between}
+  .tickerbox .tick .mr{padding:0 12px}
+}
 </style>
 </head>
 <body>
@@ -1066,6 +1246,7 @@ function buildTabs(){
 function show(id){
   if(!TABS.find(t => t[0] === id)) id = "summary";
   current = id;
+  if(typeof renderMnav === "function") renderMnav();
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + id));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
   if(!rendered[id]){ rendered[id] = true; RENDER[id](); applySources(); if(window.I18N){ applyTips(document); I18N.apply(document.body); } }
@@ -2003,6 +2184,7 @@ $("#updBtn").onclick = openUpd;
     dl.onclick = () => { const a = document.createElement("a"); a.download = (id || "chart") + ".png"; a.href = document.getElementById("cmCanvas").toDataURL("image/png"); a.click(); };
     tools.appendChild(dl);
     document.getElementById("cmFoot").textContent = T2("Values are shown on the chart (hidden automatically when crowded — use Last 12 / 8 / 4) · click a series to hide or show it · hover for exact values · Esc to close", "القيم ظاهرة على الرسم (تُخفى تلقائيًا عند الازدحام — استخدم آخر 12 / 8 / 4) · اضغط على السلسلة لإخفائها أو إظهارها · مرّر المؤشر للقيم الدقيقة · Esc للإغلاق");
+    if(window.matchMedia && matchMedia("(hover: none)").matches){ const f = document.getElementById("cmFoot"); f.textContent = f.textContent.replace(/hover for exact values/, "tap a bar for exact values").replace(/ · Esc to close/, "").replace(/مرّر المؤشر للقيم الدقيقة/, "المس عمودًا لرؤية القيمة الدقيقة").replace(/ · Esc للإغلاق/, ""); }
   }
 })();
 
@@ -2012,6 +2194,19 @@ function frameTables(root){
     const f = document.createElement("div"); f.className = "tframe"; w.parentNode.insertBefore(f, w); f.appendChild(w);
   });
 }
+
+/* ================================================================== MOBILE: bottom tab bar + compact chart text */
+const MN = {summary: ["chart", "Summary", "الملخص"], income: ["bars", "Income", "الدخل"], cost: ["percent", "Margins", "الهوامش"], bs: ["bank", "Balance", "المركز"], div: ["gift", "Dividends", "التوزيعات"],
+            px: ["line", "Price", "السهم"], fc: ["calc", "Forecast", "التوقعات"], data: ["layers", "Data", "البيانات"], about: ["flag", "About", "المطوّر"]};
+function renderMnav(){
+  let n = document.getElementById("mnav"); if(!n){ n = document.createElement("nav"); n.id = "mnav"; n.setAttribute("aria-label", "Sections"); document.body.appendChild(n); }
+  const ar = window.I18N && I18N.lang === "ar";
+  n.innerHTML = TABS.map(([id]) => { const m = MN[id] || ["chart", id, id]; return `<button type="button" data-id="${id}" class="${id === current ? "on" : ""}">${icon(m[0])}<span>${ar ? m[2] : m[1]}</span></button>`; }).join("");
+  n.querySelectorAll("button").forEach(b => { b.onclick = () => { location.hash = b.dataset.id; }; });
+  const on = n.querySelector(".on"); if(on && n.scrollWidth > n.clientWidth) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+}
+if(window.Chart && innerWidth < 700){ Chart.defaults.font.size = 10; Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.padding = 8; }
+
 const RENDER = {summary: () => RENDER_summary(), income: () => RENDER_income(), cost: () => RENDER_cost(), bs: () => RENDER_bs(), div: () => RENDER_div(), px: () => RENDER_px(), fc: () => RENDER_fc(), data: () => RENDER_data(), about: () => renderAbout()};
 var RENDER_summary, RENDER_income, RENDER_cost, RENDER_bs, RENDER_div, RENDER_px, RENDER_fc, RENDER_data;
 /* ------------------------------------------------------------------ hover explanations */
