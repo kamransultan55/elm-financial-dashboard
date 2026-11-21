@@ -1898,8 +1898,27 @@ $("#updBtn").onclick = openUpd;
     const hc = h.cloneNode(true); hc.querySelectorAll(".mx,.info").forEach(x => x.remove());
     document.getElementById("cmT").textContent = hc.textContent.trim();
     const full = {labels: (src.config.data.labels || []).slice(), sets: src.config.data.datasets.map(d => (d.data || []).slice())};
+    let showVals = true;
+    const VL = {id: "valLabels", afterDatasetsDraw(chart){
+      if(!showVals || !chart.$vlOK) return;
+      const sets = chart.data.datasets.filter((d, i) => chart.isDatasetVisible(i)).length, n = chart.data.labels.length;
+      if(!sets || chart.width / (n * sets) < 26) return;                    /* crowded: numbers stay on hover */
+      const ctx = chart.ctx, tcb = chart.options.plugins && chart.options.plugins.tooltip && chart.options.plugins.tooltip.callbacks;
+      ctx.save(); ctx.font = "700 11px Segoe UI, Tahoma, sans-serif"; ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.lineWidth = 4;
+      const ink = css("--ink"), bg = css("--panel");
+      chart.data.datasets.forEach((ds, i) => {
+        if(!chart.isDatasetVisible(i)) return; const meta = chart.getDatasetMeta(i), isLine = (ds.type || meta.type) === "line";
+        meta.data.forEach((el, j) => {
+          const v = ds.data[j]; if(v == null || isNaN(v)) return; let txt = null;
+          if(tcb && tcb.label){ try{ const t = tcb.label.call({chart}, {chart, dataset: ds, datasetIndex: i, dataIndex: j, parsed: {x: j, y: v}, raw: v, formattedValue: String(v), element: el}); const a = Array.isArray(t) ? t[0] : t; if(a) txt = String(a).replace(/^[^:]*:\s*/, ""); }catch(e){} }
+          if(txt && /^-?\d{4,}(\.\d+)?$/.test(txt.trim())) txt = fm(parseFloat(txt), 0);
+          if(!txt) txt = Math.abs(v) >= 1000 ? fm(v, 0) : fm(v, Math.abs(v) < 10 ? 2 : 1);
+          const above = isLine || v >= 0, y = above ? el.y - 7 : el.y + 15;
+          ctx.strokeStyle = bg; ctx.strokeText(txt, el.x, y); ctx.fillStyle = isLine ? css("--c3") : ink; ctx.fillText(txt, el.x, y);
+        }); });
+      ctx.restore(); }};
     const cfg = {type: src.config.type, data: {labels: full.labels.slice(), datasets: src.config.data.datasets.map((d, i) => Object.assign({}, d, {data: full.sets[i].slice()}))},
-                 options: Object.assign({}, src.config.options, {maintainAspectRatio: false, responsive: true, animation: {duration: 350}})};
+                 options: Object.assign({}, src.config.options, {maintainAspectRatio: false, responsive: true, animation: {duration: 350, onComplete: () => { if(big && !big.$vlOK){ big.$vlOK = true; big.draw(); } }}}), plugins: [VL]};
     m.classList.add("on");
     if(big) big.destroy();
     big = new Chart(document.getElementById("cmCanvas"), cfg);
@@ -1911,7 +1930,7 @@ $("#updBtn").onclick = openUpd;
         b.onclick = () => {
           tools.querySelectorAll(".cb.rg").forEach(x => x.classList.remove("on")); b.classList.add("on");
           big.data.labels = k ? full.labels.slice(-k) : full.labels.slice();
-          big.data.datasets.forEach((d, j) => { d.data = k ? full.sets[j].slice(-k) : full.sets[j].slice(); }); big.update();
+          big.data.datasets.forEach((d, j) => { d.data = k ? full.sets[j].slice(-k) : full.sets[j].slice(); }); big.$vlOK = false; big.update();
         };
         b.classList.add("rg"); tools.appendChild(b);
       });
@@ -1921,13 +1940,15 @@ $("#updBtn").onclick = openUpd;
       if(!d.label) return;
       const col = typeof d.borderColor === "string" ? d.borderColor : (typeof d.backgroundColor === "string" ? d.backgroundColor : "#7f8fb5");
       const b = document.createElement("button"); b.className = "cb sc"; b.style.setProperty("--c", col); b.innerHTML = `<i></i>${d.label}`;
-      b.onclick = () => { const vis = big.isDatasetVisible(i); big.setDatasetVisibility(i, !vis); b.classList.toggle("off", vis); big.update(); };
+      b.onclick = () => { const vis = big.isDatasetVisible(i); big.setDatasetVisibility(i, !vis); b.classList.toggle("off", vis); big.$vlOK = false; big.update(); };
       tools.appendChild(b);
     });
+    const vb = document.createElement("button"); vb.className = "cb on"; vb.textContent = T2("Show values", "إظهار القيم");
+    vb.onclick = () => { showVals = !showVals; vb.classList.toggle("on", showVals); big.$vlOK = true; big.update(); }; tools.appendChild(vb);
     const dl = document.createElement("button"); dl.className = "cb"; dl.textContent = T2("⭳ Image", "⭳ صورة");
     dl.onclick = () => { const a = document.createElement("a"); a.download = (id || "chart") + ".png"; a.href = document.getElementById("cmCanvas").toDataURL("image/png"); a.click(); };
     tools.appendChild(dl);
-    document.getElementById("cmFoot").textContent = T2("Click a series to hide or show it · hover the chart for exact values · Esc to close", "اضغط على السلسلة لإخفائها أو إظهارها · مرّر المؤشر على الرسم لرؤية القيم الدقيقة · Esc للإغلاق");
+    document.getElementById("cmFoot").textContent = T2("Values are shown on the chart (hidden automatically when crowded — use Last 12 / 8 / 4) · click a series to hide or show it · hover for exact values · Esc to close", "القيم ظاهرة على الرسم (تُخفى تلقائيًا عند الازدحام — استخدم آخر 12 / 8 / 4) · اضغط على السلسلة لإخفائها أو إظهارها · مرّر المؤشر للقيم الدقيقة · Esc للإغلاق");
   }
 })();
 
