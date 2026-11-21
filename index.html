@@ -1025,6 +1025,24 @@ html.in-frame #mpBtn,html.in-frame #updBtn{display:none!important}
 }
 #hdrChg,.tick .chg{direction:ltr;unicode-bidi:isolate}
 @media (max-width:760px){ .grid.kpis{grid-auto-rows:1fr} }
+/* ===== MOBILE HEADER v2: app-bar row (logo | buttons) full width, then title block, then price tile ===== */
+@media (max-width:760px){
+  header.top{padding:10px 0 16px}
+  .brand{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"logo btns" "text text" "tick tick";align-items:center!important;gap:14px 10px}
+  .brandL,.tickerbox{display:contents!important}
+  .brandL > .logo{grid-area:logo;justify-self:start}
+  .logo svg{height:42px}
+  .tbtns{grid-area:btns;justify-self:end;gap:8px}
+  .tbtns .btn{height:40px;font-size:13px}
+  .tbtns .btn.ib{width:40px}
+  .tbtns #langBtn{min-width:52px;font-weight:800}
+  .brandL > div:not(.logo){grid-area:text;padding-top:12px;border-top:1px solid var(--btn-bd)}
+  .brand h1{font-size:21px;line-height:1.15;margin:0 0 6px;letter-spacing:.1px}
+  .brand .tagline{font-size:12.5px;margin:0 0 3px;white-space:normal}
+  .brand .sub{font-size:11px;opacity:.9}
+  .tickerbox .tick{grid-area:tick;width:100%}
+}
+@media (max-width:760px){ .brand .sub{font-size:10.5px;letter-spacing:-.1px;line-height:1.4} }
 </style>
 </head>
 <body>
