@@ -772,6 +772,17 @@ p.lede{max-width:none}
 .view > .srcline{position:absolute;top:10px;inset-inline-end:16px;margin:0;justify-content:flex-end;flex-wrap:nowrap;z-index:2}
 .srcline .sn{margin-inline-start:6px;padding:4px 14px;border:1px solid color-mix(in srgb,#f16845 60%,transparent);border-inline-start-width:1px;border-radius:999px;background:color-mix(in srgb,#f16845 12%,transparent);color:#f7a573;font-weight:600;font-size:12.5px;white-space:nowrap}
 @media(max-width:1280px){.view > .srcline{position:static;flex-wrap:wrap;margin:0 0 16px}.srcline .sn{white-space:normal}}
+/* sources row centred on the heading line; clear space before the intro and the first cards */
+.view > .srcline{top:-2px}
+.view > h2.sec{margin-bottom:16px}
+.view > p.lede{margin-bottom:22px}
+@media(max-width:1280px){.view > h2.sec{margin-bottom:8px}}
+/* section "Sources:" row uses the same label and chip theme as the tiles' Source row */
+.srcline{gap:6px;font-size:11.5px}
+.srcline .sl{color:var(--muted);font-weight:600}
+.srcline a.pill-l{padding:1px 9px;border:1px solid color-mix(in srgb,var(--c4) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--c4) 8%,transparent);color:var(--c4);font-weight:600;font-size:11.5px;text-decoration:none}
+.srcline a.pill-l:hover{background:color-mix(in srgb,var(--c4) 20%,transparent);text-decoration:none}
+.srcline .sn{font-size:12px}
 </style>
 </head>
 <body>
